@@ -27,7 +27,7 @@ export default function CreateRoomModal({ onClose, onCreate }) {
             </div>
           ))}
         </div>
-        <button onClick={() => { onCreate({ id: "r_" + Date.now(), title: title.trim() || sel.defaultTitle, type: sel.type, typeLabel: sel.typeLabel, online: "1 منضم", followers: 1, bg: sel.bg, icon: sel.icon }); onClose(); }} style={{ width: "100%", padding: "13px", borderRadius: "16px", border: "none", background: "linear-gradient(90deg, #7c3aed, #00b4d8)", color: "#fff", fontWeight: "bold", fontSize: "15px" }}>🚀 إنشاء ودخول الغرفة الجاهزة</button>
+        <button onClick={() => { onCreate({ id: "r_" + Date.now(), title: title.trim() || sel.defaultTitle, type: sel.type, typeLabel: sel.typeLabel, online: "1 منضم", followers: 1, bg: sel.bg, image: sel.image, icon: sel.icon }); onClose(); }} style={{ width: "100%", padding: "13px", borderRadius: "16px", border: "none", background: "linear-gradient(90deg, #7c3aed, #00b4d8)", color: "#fff", fontWeight: "bold", fontSize: "15px" }}>🚀 إنشاء ودخول الغرفة الجاهزة</button>
       </div>
     </div>
   );
