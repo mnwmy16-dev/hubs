@@ -66,7 +66,8 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     if (!container) return;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x9ec5e5);
+    scene.background = window.__globalRealisticSky || new THREE.Color(0x9ec5e5);
+    if (window.__globalRealisticSky) scene.environment = window.__globalRealisticSky;
     const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 15000);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -93,6 +94,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
       scene.environment = tex;
       if (scene.backgroundRotation) scene.backgroundRotation.y = Math.PI * 1.15;
       if (scene.environmentRotation) scene.environmentRotation.y = Math.PI * 1.15;
+      applyGlobalSky(tex);
     });
 
     const draco = new DRACOLoader();
