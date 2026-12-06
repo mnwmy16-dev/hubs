@@ -67,7 +67,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     if (window.__globalRealisticSky) scene.environment = window.__globalRealisticSky;
     const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 15000);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    const renderer = window.__vRenderer || (window.__vRenderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "default" }));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, settings.quality === 'high' ? 2 : 1));
     renderer.shadowMap.enabled = settings.quality === "high";
@@ -87,7 +87,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
 
     new RGBELoader().load('/textures/sky.hdr', (tex) => {
       tex.mapping = THREE.EquirectangularReflectionMapping;
-      scene.background = tex;
+      scene.background = tex; window.__vSky = tex;
       scene.environment = tex;
       if (scene.backgroundRotation) scene.backgroundRotation.y = Math.PI * 1.15;
       if (scene.environmentRotation) scene.environmentRotation.y = Math.PI * 1.15;
