@@ -116,7 +116,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
           const b = new THREE.Box3().setFromObject(c);
           const s = b.getSize(new THREE.Vector3());
           const n = (c.name + (c.material?.name || '')).toLowerCase();
-          if (s.y >= 1500 || s.x >= 99000 || n.includes('sky') || n.includes('cloud') || n.includes('dome')) {
+          if (s.y >= 600 || n.includes('sky') || n.includes('cloud') || n.includes('dome')) {
             c.visible = false;
           } else {
             c.castShadow = true;
