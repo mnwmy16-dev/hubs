@@ -39,6 +39,28 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     }
   }, [actionEvent]);
 
+  const furnGroupRef = useRef(new THREE.Group());
+  const selFurnRef = useRef(null);
+  const addFurn = (t, pos) => {
+    const g = new THREE.Group();
+    const colors = { sofa: 0x6d28d9, table: 0x38bdf8, lights: 0x00f3ff, flowers: 0xf43f5e, cake: 0xf472b6, arch: 0xfbcfe8 };
+    const geo = t === "sofa" ? new THREE.BoxGeometry(2.2, 0.7, 0.9) : t === "arch" ? new THREE.TorusGeometry(1.5, 0.16, 10, 24, Math.PI) : new THREE.CylinderGeometry(0.6, 0.6, 0.8, 16);
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: colors[t] || 0xffffff }));
+    m.position.y = t === "arch" ? 1.5 : 0.4;
+    g.add(m);
+    if (t === "lights") { const l = new THREE.PointLight(0x00f3ff, 2.5, 12); l.position.y = 1.5; g.add(l); }
+    g.position.copy(pos);
+    furnGroupRef.current.add(g);
+    selFurnRef.current = g;
+  };
+  useEffect(() => {
+    if (!furnitureEvent || !playerRef.current) return;
+    if (furnitureEvent.type === "add") addFurn(furnitureEvent.item, playerRef.current.position.clone().add(new THREE.Vector3(0, 0, -2)));
+    else if (furnitureEvent.type === "move" && selFurnRef.current) { selFurnRef.current.position.x += furnitureEvent.dx || 0; selFurnRef.current.position.z += furnitureEvent.dz || 0; }
+    else if (furnitureEvent.type === "rotate" && selFurnRef.current) selFurnRef.current.rotation.y += Math.PI / 4;
+    else if (furnitureEvent.type === "delete" && selFurnRef.current) { furnGroupRef.current.remove(selFurnRef.current); selFurnRef.current = null; }
+  }, [furnitureEvent]);
+
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
@@ -63,6 +85,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     sunLight.position.set(-25, 35, -30);
     sunLight.castShadow = true;
     scene.add(sunLight);
+    scene.add(furnGroupRef.current);
 
     new RGBELoader().load('/textures/sky.hdr', (tex) => {
       tex.mapping = THREE.EquirectangularReflectionMapping;

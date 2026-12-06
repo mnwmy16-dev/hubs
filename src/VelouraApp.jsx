@@ -4,6 +4,7 @@ import MainAppScreens from "./MainAppScreens";
 import RoomControls from "./RoomControls";
 import WeelifeFeatures from "./WeelifeFeatures";
 import World3DScene from "./World3DScene";
+import RoomOwnerSystem from "./RoomOwnerSystem";
 
 export default function VelouraApp() {
   const [currentRoom, setCurrentRoom] = useState(null);
@@ -12,6 +13,7 @@ export default function VelouraApp() {
   const [messages, setMessages] = useState([{ sender: "النظام", text: "أهلاً بك في الغرفة!" }]);
   const [nearChair, setNearChair] = useState(null);
   const [actionEvent, setActionEvent] = useState(null);
+  const [furnitureEvent, setFurnitureEvent] = useState(null);
   const [settings, setSettings] = useState({ volume: 80, sensitivity: 5, runSensitivity: 5, quality: "high" });
 
   const handleJoinRoom = async (room) => {
@@ -67,6 +69,7 @@ export default function VelouraApp() {
         actionEvent={actionEvent}
         onNearChairChange={setNearChair}
         onLoadProgress={handleSceneLoaded}
+        furnitureEvent={furnitureEvent}
         settings={settings}
       />
 
@@ -140,6 +143,7 @@ export default function VelouraApp() {
 
       {!isLoadingRoom && (
         <>
+          <RoomOwnerSystem room={currentRoom} onUpdateRoomName={(t) => setCurrentRoom(p => ({...p, title: t}))} onFurnitureAction={(e) => setFurnitureEvent(e)} onLeaveRoom={async () => { try { await ScreenOrientation.lock({ orientation: "portrait" }); } catch(e){} setCurrentRoom(null); }} />
           <RoomControls
             nearChair={nearChair}
             onSit={() => triggerAction("sit")}

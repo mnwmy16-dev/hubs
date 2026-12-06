@@ -1,76 +1,33 @@
 import React, { useState } from "react";
-
-const modal = {
-  overlay: { position: "fixed", inset: 0, backgroundColor: "rgba(0,0,0,0.6)", backdropFilter: "blur(6px)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 3000, padding: "20px", direction: "rtl" },
-  box: { backgroundColor: "#fff", borderRadius: "20px", width: "100%", maxWidth: "360px", padding: "20px", boxShadow: "0 10px 25px rgba(0,0,0,0.2)", fontFamily: "sans-serif" },
-  title: { fontSize: "18px", fontWeight: "bold", color: "#111827", marginBottom: "16px", textAlign: "center" },
-  label: { display: "block", fontSize: "13px", fontWeight: "bold", color: "#374151", marginBottom: "6px" },
-  input: { width: "100%", padding: "12px", borderRadius: "12px", border: "1px solid #e5e7eb", backgroundColor: "#f9fafb", fontSize: "14px", marginBottom: "14px", boxSizing: "border-box", outline: "none" },
-  typesGrid: { display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px", marginBottom: "16px" },
-  typeCard: (active) => ({
-    padding: "10px 6px", borderRadius: "12px", textAlign: "center", cursor: "pointer", fontSize: "13px", fontWeight: "bold",
-    border: active ? "2px solid #7c3aed" : "1px solid #e5e7eb",
-    backgroundColor: active ? "#f3e8ff" : "#fff",
-    color: active ? "#6d28d9" : "#4b5563"
-  }),
-  imgUpload: { border: "1.5px dashed #cbd5e1", borderRadius: "12px", padding: "12px", textAlign: "center", cursor: "pointer", marginBottom: "16px", color: "#64748b", fontSize: "13px", overflow: "hidden" },
-  btnRow: { display: "flex", gap: "10px" },
-  createBtn: { flex: 2, padding: "12px", borderRadius: "14px", border: "none", background: "linear-gradient(90deg, #9333ea, #7c3aed)", color: "#fff", fontWeight: "bold", fontSize: "14px", cursor: "pointer" },
-  cancelBtn: { flex: 1, padding: "12px", borderRadius: "14px", border: "none", backgroundColor: "#f3f4f6", color: "#4b5563", fontWeight: "bold", fontSize: "14px", cursor: "pointer" }
-};
+const ROOMS = [
+  { id: "beach_house", type: "beach_house", typeLabel: "البيت الشاطئي", defaultTitle: "البيت الشاطئي الملكي", desc: "إطلالة بحرية مفتوحة مع أثاث عصري", bg: "linear-gradient(135deg, #0077b6, #00b4d8)", icon: "🏖️" },
+  { id: "party_villa", type: "party_villa", typeLabel: "فيلا فاخرة", defaultTitle: "فيلا السهر VIP", desc: "مسبح، صالة ضيافة فخمة وإضاءة دافئة", bg: "linear-gradient(135deg, #311042, #86198f)", icon: "🏰" },
+  { id: "night_cafe", type: "night_cafe", typeLabel: "مقهى السهر", defaultTitle: "مقهى الليل والموسيقى", desc: "طاولات قهوة، ركن بار وإضاءة نيون", bg: "linear-gradient(135deg, #1e1b4b, #4c1d95)", icon: "☕" },
+  { id: "wedding_hall", type: "wedding_hall", typeLabel: "صالة أعراس", defaultTitle: "قاعة الأفراح الملكية", desc: "ممر زهور، كوشة مضيئة وطاولات ضيوف", bg: "linear-gradient(135deg, #831843, #db2777)", icon: "💍" },
+  { id: "birthday_room", type: "birthday_room", typeLabel: "غرفة عيد ميلاد", defaultTitle: "حفلة عيد ميلاد سعيد", desc: "كعكة احتفال، بالونات ملونة وهدايا", bg: "linear-gradient(135deg, #9a3412, #ea580c)", icon: "🎂" },
+  { id: "vip_cinema", type: "vip_cinema", typeLabel: "صالة سينما VIP", defaultTitle: "سينما الأصدقاء", desc: "شاشة عرض عملاقة وكنب مريح", bg: "linear-gradient(135deg, #0f172a, #334155)", icon: "🎬" }
+];
 export default function CreateRoomModal({ onClose, onCreate }) {
-  const [name, setName] = useState("");
-  const [roomType, setRoomType] = useState("cafe");
-  const [imagePreview, setImagePreview] = useState(null);
-
-  const roomTypes = [
-    { id: "cafe", label: "مقهى", glb: "night_cafe.glb", defaultBg: "linear-gradient(135deg, #1e1b4b, #4c1d95)" },
-    { id: "house", label: "بيت", glb: "modern_house.glb", defaultBg: "linear-gradient(135deg, #064e3b, #059669)" },
-    { id: "party", label: "حفلات", glb: "party_villa.glb", defaultBg: "linear-gradient(135deg, #311042, #86198f)" }
-  ];
-
-  const handleImageChange = (e) => {
-    const file = e.target.files[0];
-    if (file) setImagePreview(URL.createObjectURL(file));
-  };
-
-  const handleSubmit = () => {
-    if (!name.trim()) return;
-    const selected = roomTypes.find((t) => t.id === roomType);
-    onCreate({
-      id: "room_" + Date.now(),
-      title: name.trim(),
-      type: roomType,
-      typeLabel: selected.label,
-      glbModel: selected.glb,
-      image: imagePreview,
-      bg: selected.defaultBg,
-      online: "1 متصل"
-    });
-    onClose();
-  };
-
+  const [sel, setSel] = useState(ROOMS[0]);
+  const [title, setTitle] = useState("");
   return (
-    <div style={modal.overlay}>
-      <div style={modal.box}>
-        <div style={modal.title}>إنشاء غرفة جديدة</div>
-        <label style={modal.label}>اسم الغرفة</label>
-        <input style={modal.input} placeholder="مثال: مقهى الأصدقاء..." value={name} onChange={(e) => setName(e.target.value)} />
-        <label style={modal.label}>نوع الغرفة</label>
-        <div style={modal.typesGrid}>
-          {roomTypes.map((t) => (
-            <div key={t.id} style={modal.typeCard(roomType === t.id)} onClick={() => setRoomType(t.id)}>{t.label}</div>
+    <div style={{ position: "fixed", inset: 0, zIndex: 9999, background: "rgba(9,5,20,0.85)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl" }}>
+      <div style={{ width: "100%", maxWidth: "450px", maxHeight: "88vh", overflowY: "auto", background: "#160d2c", border: "1px solid #a855f7", borderRadius: "22px", padding: "18px", color: "#fff" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
+          <h3 style={{ margin: 0, fontSize: "18px" }}>✨ اختر غرفة جاهزة للإنشاء</h3>
+          <button onClick={onClose} style={{ background: "rgba(255,255,255,0.1)", border: "none", color: "#fff", width: "30px", height: "30px", borderRadius: "50%" }}>✕</button>
+        </div>
+        <input type="text" placeholder={`اسم الغرفة (${sel.defaultTitle})`} value={title} onChange={(e) => setTitle(e.target.value)} style={{ width: "100%", padding: "11px", borderRadius: "12px", border: "1px solid #7c3aed", background: "rgba(255,255,255,0.08)", color: "#fff", marginBottom: "12px", boxSizing: "border-box" }} />
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginBottom: "14px" }}>
+          {ROOMS.map((r) => (
+            <div key={r.id} onClick={() => setSel(r)} style={{ background: r.bg, borderRadius: "14px", padding: "10px", border: sel.id === r.id ? "2.5px solid #00f3ff" : "2px solid transparent" }}>
+              <div style={{ fontSize: "24px" }}>{r.icon}</div>
+              <div style={{ fontWeight: "bold", fontSize: "13px" }}>{r.typeLabel}</div>
+              <div style={{ fontSize: "10px", opacity: 0.85 }}>{r.desc}</div>
+            </div>
           ))}
         </div>
-        <label style={modal.label}>صورة الغرفة</label>
-        <label style={modal.imgUpload}>
-          <input type="file" accept="image/*" style={{ display: "none" }} onChange={handleImageChange} />
-          {imagePreview ? <img src={imagePreview} alt="preview" style={{ width: "100%", height: "90px", objectFit: "cover", borderRadius: "8px" }} /> : <span>اضغط لاختيار صورة من هاتفك</span>}
-        </label>
-        <div style={modal.btnRow}>
-          <button style={modal.createBtn} onClick={handleSubmit}>إنشاء ودخول</button>
-          <button style={modal.cancelBtn} onClick={onClose}>إلغاء</button>
-        </div>
+        <button onClick={() => { onCreate({ id: "r_" + Date.now(), title: title.trim() || sel.defaultTitle, type: sel.type, typeLabel: sel.typeLabel, online: "1 منضم", followers: 1, bg: sel.bg, icon: sel.icon }); onClose(); }} style={{ width: "100%", padding: "13px", borderRadius: "16px", border: "none", background: "linear-gradient(90deg, #7c3aed, #00b4d8)", color: "#fff", fontWeight: "bold", fontSize: "15px" }}>🚀 إنشاء ودخول الغرفة الجاهزة</button>
       </div>
     </div>
   );
