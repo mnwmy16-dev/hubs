@@ -76,7 +76,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.62;
     container.innerHTML = '';
-    container.appendChild(renderer.domElement);
+    container.innerHTML = ""; container.appendChild(renderer.domElement);
 
     scene.add(new THREE.HemisphereLight(0xffffff, 0x3b6e3c, 1.2));
     const sunLight = new THREE.DirectionalLight(0xfff2d6, 1.1);
