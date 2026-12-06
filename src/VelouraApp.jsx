@@ -57,14 +57,14 @@ export default function VelouraApp() {
     setActionEvent({ type, id: Date.now() });
   };
 
-  if (!currentRoom) {
+  if (false) {
     return <MainAppScreens onJoinRoom={handleJoinRoom} />;
   }
 
   return (
-    <>
+    <>{!currentRoom && <div style={{ position: "fixed", inset: 0, zIndex: 90 }}><MainAppScreens onJoinRoom={handleJoinRoom} /></div>}
       <World3DScene
-        roomType={currentRoom.type || "cafe"}
+        roomType={currentRoom?.type || "cafe"}
         gender="male"
         actionEvent={actionEvent}
         onNearChairChange={setNearChair}
