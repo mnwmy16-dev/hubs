@@ -82,13 +82,14 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
       const box = new THREE.Box3().setFromObject(isl);
       const size = box.getSize(new THREE.Vector3());
       const center = box.getCenter(new THREE.Vector3());
-      const scale = 3000 / (Math.max(size.x, size.z) || 1);
+      const scale = 5000 / (Math.max(size.x, size.z) || 1);
       isl.scale.setScalar(scale);
       isl.position.set(-center.x * scale + 320, -box.min.y * scale - 310, -center.z * scale - 220);
 
       const m = [];
       isl.traverse((c) => {
         if (c.isMesh) {
+          if (c.geometry) c.geometry.computeBoundsTree();
           const b = new THREE.Box3().setFromObject(c);
           const s = b.getSize(new THREE.Vector3());
           const n = (c.name + (c.material?.name || '')).toLowerCase();
@@ -131,6 +132,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
         house.position.set(-hCenter.x * hScale + targetX, -hBox.min.y * hScale + sandY + 2.5, -hCenter.z * hScale + targetZ);
         house.traverse((c) => {
           if (c.isMesh) {
+          if (c.geometry) c.geometry.computeBoundsTree();
             c.castShadow = true;
             c.receiveShadow = true;
             if (c.material) { c.material.side = THREE.FrontSide; c.material.precision = "mediump"; }
@@ -217,7 +219,8 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
 
         let gY = playerRef.current.position.y;
         if (groundRef.current.length > 0) {
-          ray.set(new THREE.Vector3(playerRef.current.position.x, playerRef.current.position.y + 1.1, playerRef.current.position.z), down);
+          ray.far = 15.0;
+        ray.set(new THREE.Vector3(playerRef.current.position.x, playerRef.current.position.y + 1.1, playerRef.current.position.z), down);
           const hits = ray.intersectObjects(groundRef.current, true).filter(h => h.object.visible);
           if (hits.length > 0) gY = hits[0].point.y;
         }
@@ -243,7 +246,8 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
           Math.cos(camAngles.current.yaw) * Math.cos(camAngles.current.pitch)
         ).normalize();
         if (groundRef.current.length > 0) {
-          ray.set(headPos, camDir);
+          ray.far = 5.0;
+        ray.set(headPos, camDir);
           const camHits = ray.intersectObjects(groundRef.current, true).filter(h => h.object.visible);
           if (camHits.length > 0 && camHits[0].distance < dist) {
             dist = Math.max(0.8, camHits[0].distance - 0.35);
