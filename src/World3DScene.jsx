@@ -8,6 +8,22 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
   const mountRef = useRef(null);
   const playerRef = useRef(null);
   const groundRef = useRef([]);
+
+    if (roomType === "party_villa" || roomType === "villa" || roomType === "luxury_villa") {
+      loader.load("/luxury_villa.glb", (vGltf) => {
+        const villa = vGltf.scene;
+        const vb = new THREE.Box3().setFromObject(villa);
+        const vs = vb.getSize(new THREE.Vector3());
+        const vc = vb.getCenter(new THREE.Vector3());
+        const vScale = 55 / (Math.max(vs.x, vs.z) || 1);
+        villa.scale.setScalar(vScale);
+        villa.position.set(-vc.x * vScale, -vb.min.y * vScale - 1.5, -vc.z * vScale - 12);
+        scene.add(villa);
+        villa.traverse((c) => { if (c.isMesh) groundRef.current.push(c); });
+        if (playerRef.current) playerRef.current.position.set(0, 1.5, 6);
+      });
+    }
+
   const oceanMeshRef = useRef(null);
   const doorsRef = useRef([]);
   const joyRef = useRef({ x: 0, y: 0, speed: 0 });
