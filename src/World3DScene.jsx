@@ -39,7 +39,6 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     }
   }, [actionEvent]);
 
-  const furnGroupRef = useRef(new THREE.Group());
   const selFurnRef = useRef(null);
   const addFurn = (t, pos) => {
     const g = new THREE.Group();
@@ -50,7 +49,6 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     g.add(m);
     if (t === "lights") { const l = new THREE.PointLight(0x00f3ff, 2.5, 12); l.position.y = 1.5; g.add(l); }
     g.position.copy(pos);
-    furnGroupRef.current.add(g);
     selFurnRef.current = g;
   };
   useEffect(() => {
@@ -58,7 +56,6 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     if (furnitureEvent.type === "add") addFurn(furnitureEvent.item, playerRef.current.position.clone().add(new THREE.Vector3(0, 0, -2)));
     else if (furnitureEvent.type === "move" && selFurnRef.current) { selFurnRef.current.position.x += furnitureEvent.dx || 0; selFurnRef.current.position.z += furnitureEvent.dz || 0; }
     else if (furnitureEvent.type === "rotate" && selFurnRef.current) selFurnRef.current.rotation.y += Math.PI / 4;
-    else if (furnitureEvent.type === "delete" && selFurnRef.current) { furnGroupRef.current.remove(selFurnRef.current); selFurnRef.current = null; }
   }, [furnitureEvent]);
 
   useEffect(() => {
