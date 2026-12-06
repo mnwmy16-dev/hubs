@@ -304,7 +304,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
 
     const onResize = () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); };
     window.addEventListener('resize', onResize);
-    return () => { cancelAnimationFrame(animId); window.removeEventListener('resize', onResize); renderer.dispose(); if (mountRef.current) mountRef.current.innerHTML = ""; };
+    return () => { cancelAnimationFrame(animId); window.removeEventListener('resize', onResize); renderer.dispose(); renderer.forceContextLoss(); if (mountRef.current) mountRef.current.innerHTML = ""; };
   }, [roomType, gender, settings.quality]);
 
   const onJoyStart = (e) => { e.stopPropagation(); const t = e.changedTouches[0]; joyTouchId.current = t.identifier; const r = e.currentTarget.getBoundingClientRect(); joyCenter.current = { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
