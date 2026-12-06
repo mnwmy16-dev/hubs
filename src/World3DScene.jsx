@@ -4,7 +4,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
 
-export default function World3DScene({ roomType = 'island', gender = 'male', actionEvent, settings = { sensitivity: 5, runSensitivity: 5, quality: 'high' } }) {
+export default function World3DScene({ roomType = 'island', gender = 'male', actionEvent, onNearChairChange, onLoadProgress, furnitureEvent, settings = { sensitivity: 5, runSensitivity: 5, quality: 'high' } }) {
   const mountRef = useRef(null);
   const playerRef = useRef(null);
   const groundRef = useRef([]);
