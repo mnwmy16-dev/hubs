@@ -1,3 +1,4 @@
+import { syncLuxuryVilla } from "./villaLoader";
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -113,7 +114,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     const draco = new DRACOLoader();
     draco.setDecoderPath('/draco/');
     const loader = new GLTFLoader();
-    loader.setDRACOLoader(draco);
+    loader.setDRACOLoader(draco); window.__vScene=scene; window.__vLoader=loader; syncLuxuryVilla(scene,loader,roomType,groundRef,playerRef); if (mountRef.current) { mountRef.current.__scene = scene; mountRef.current.__loader = loader; }
 
     loader.load('/island.glb', (gltf) => {
       const isl = gltf.scene;
@@ -314,7 +315,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
         doorsRef.current.forEach((d) => { d.mesh.visible = !d.open; });
         setNearDoor((prev) => (prev?.mesh === closest?.mesh && prev?.open === closest?.open ? prev : closest ? { ...closest } : null));
       }
-      renderer.render(scene, camera);
+      window.__vCam=camera; renderer.render(scene, camera);
     };
     animate();
 
@@ -337,6 +338,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     if (target) { target.open = !target.open; setNearDoor({ ...target }); }
   };
 
+  useEffect(()=>{syncLuxuryVilla(window.__vScene,window.__vLoader,roomType,groundRef,playerRef);},[roomType]);
   return (
     <div onTouchStart={onScreenStart} onTouchMove={onScreenMove} onTouchEnd={onScreenEnd} style={{ position: 'fixed', inset: 0, width: '100vw', height: '100vh', overflow: 'hidden', zIndex: 0, touchAction: 'none' }}>
       {nearDoor && (
