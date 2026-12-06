@@ -191,7 +191,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
       });
     });
     const avatarPath = gender === 'female' ? '/models/female_1.glb' : '/models/male_1.glb';
-    loader.load(avatarPath, (gltf) => {
+    if (roomType === "party_villa" || roomType === "villa" || roomType === "luxury_villa") { loader.load("/luxury_villa.glb", (v) => { const m = v.scene; const b = new THREE.Box3().setFromObject(m); const sz = b.getSize(new THREE.Vector3()); const c = b.getCenter(new THREE.Vector3()); const sc = 55 / (Math.max(sz.x, sz.z) || 1); m.scale.setScalar(sc); m.position.set(-c.x * sc, -b.min.y * sc - 1.5, -c.z * sc - 12); scene.add(m); }); } loader.load(avatarPath, (gltf) => {
       const wrapper = new THREE.Group();
       const model = gltf.scene;
       const box = new THREE.Box3().setFromObject(model);
