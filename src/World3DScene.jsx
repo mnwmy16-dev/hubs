@@ -121,6 +121,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
         const hCenter = hBox.getCenter(new THREE.Vector3());
         const hScale = 140 / (Math.max(hSize.x, hSize.z) || 1);
         house.scale.setScalar(hScale);
+        if (onLoadProgress) onLoadProgress(100);
         const targetX = -90;
         const targetZ = -20;
         let sandY = 0;
