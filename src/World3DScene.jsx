@@ -106,7 +106,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
       scene.background = tex; window.__vSky = tex;
       scene.environment = tex;
       if (scene.backgroundRotation) scene.backgroundRotation.y = Math.PI * 1.15;
-      if (scene.environmentRotation) scene.environmentRotation.y = Math.PI * 1.15;
+      if (scene.environmentRotation) scene.environmentRotation.y = Math.PI * 1.15; window.__vSky = tex;
       window.__vSky = tex;
     });
 
