@@ -86,7 +86,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     sunLight.position.set(-25, 35, -30);
     sunLight.castShadow = true;
     scene.add(sunLight);
-    scene.add(furnGroupRef.current);
+    
 
     new RGBELoader().load('/textures/sky.hdr', (tex) => {
       tex.mapping = THREE.EquirectangularReflectionMapping;
@@ -94,7 +94,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
       scene.environment = tex;
       if (scene.backgroundRotation) scene.backgroundRotation.y = Math.PI * 1.15;
       if (scene.environmentRotation) scene.environmentRotation.y = Math.PI * 1.15;
-      applyGlobalSky(tex);
+      window.__vSky = tex;
     });
 
     const draco = new DRACOLoader();
