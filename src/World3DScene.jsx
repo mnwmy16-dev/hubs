@@ -128,6 +128,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
       });
       groundRef.current = m;
       scene.add(isl);
+      if (playerRef.current) { playerRef.current.position.set(-90, 6, 2); }
 
       const seaGeo = new THREE.PlaneGeometry(9000, 9000, 64, 64);
       seaGeo.rotateX(-Math.PI / 2);
@@ -161,6 +162,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
             c.receiveShadow = true;
             if (c.material) { c.material.side = THREE.FrontSide; c.material.precision = "mediump"; }
             groundRef.current.push(c);
+          if (playerRef.current) { playerRef.current.position.set(targetX, sandy + 5, targetZ + 24); }
           }
         });
         scene.add(house);
