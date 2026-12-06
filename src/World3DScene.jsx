@@ -9,7 +9,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
   const playerRef = useRef(null);
   const groundRef = useRef([]);
 
-    if (roomType === "party_villa" || roomType === "villa" || roomType === "luxury_villa") {
+    if (false && roomType === "party_villa" || roomType === "villa" || roomType === "luxury_villa") {
       loader.load("/luxury_villa.glb", (vGltf) => {
         const villa = vGltf.scene;
         const vb = new THREE.Box3().setFromObject(villa);
@@ -191,7 +191,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
       });
     });
     const avatarPath = gender === 'female' ? '/models/female_1.glb' : '/models/male_1.glb';
-    if (roomType === "party_villa" || roomType === "villa" || roomType === "luxury_villa") { loader.load("/luxury_villa.glb", (v) => { const m = v.scene; const b = new THREE.Box3().setFromObject(m); const sz = b.getSize(new THREE.Vector3()); const c = b.getCenter(new THREE.Vector3()); const sc = 55 / (Math.max(sz.x, sz.z) || 1); m.scale.setScalar(sc); m.position.set(-c.x * sc - 90, -b.min.y * sc + 8, -c.z * sc - 32); scene.add(m); m.traverse((o) => { if (o.isMesh) groundRef.current.push(o); }); }); } loader.load(avatarPath, (gltf) => {
+    if (false && roomType === "party_villa" || roomType === "villa" || roomType === "luxury_villa") { loader.load("/luxury_villa.glb", (v) => { const m = v.scene; const b = new THREE.Box3().setFromObject(m); const sz = b.getSize(new THREE.Vector3()); const c = b.getCenter(new THREE.Vector3()); const sc = 55 / (Math.max(sz.x, sz.z) || 1); m.scale.setScalar(sc); m.position.set(-c.x * sc - 90, -b.min.y * sc + 8, -c.z * sc - 32); scene.add(m); m.traverse((o) => { if (o.isMesh) groundRef.current.push(o); }); }); } loader.load(avatarPath, (gltf) => {
       const wrapper = new THREE.Group();
       const model = gltf.scene;
       const box = new THREE.Box3().setFromObject(model);
