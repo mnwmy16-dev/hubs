@@ -50,7 +50,9 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, settings.quality === 'high' ? 2 : 1));
-    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.enabled = settings.quality === "high";
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.62;
     container.innerHTML = '';
@@ -71,7 +73,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     });
 
     const draco = new DRACOLoader();
-    draco.setDecoderPath('https://gstatic.com');
+    draco.setDecoderPath('/draco/');
     const loader = new GLTFLoader();
     loader.setDRACOLoader(draco);
 
@@ -80,7 +82,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
       const box = new THREE.Box3().setFromObject(isl);
       const size = box.getSize(new THREE.Vector3());
       const center = box.getCenter(new THREE.Vector3());
-      const scale = 5000 / (Math.max(size.x, size.z) || 1);
+      const scale = 3000 / (Math.max(size.x, size.z) || 1);
       isl.scale.setScalar(scale);
       isl.position.set(-center.x * scale + 320, -box.min.y * scale - 310, -center.z * scale - 220);
 
@@ -95,7 +97,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
           } else {
             c.castShadow = true;
             c.receiveShadow = true;
-            if (c.material) c.material.side = THREE.DoubleSide;
+            if (c.material) { c.material.side = THREE.FrontSide; c.material.precision = "mediump"; }
             m.push(c);
           }
         }
@@ -131,7 +133,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
           if (c.isMesh) {
             c.castShadow = true;
             c.receiveShadow = true;
-            if (c.material) c.material.side = THREE.DoubleSide;
+            if (c.material) { c.material.side = THREE.FrontSide; c.material.precision = "mediump"; }
             groundRef.current.push(c);
           }
         });
