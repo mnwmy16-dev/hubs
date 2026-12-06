@@ -18,7 +18,7 @@ export default function VelouraApp() {
 
   const handleJoinRoom = async (room) => {
     setIsLoadingRoom(true);
-    setLoadProgress(15);
+    setLoadProgress(15); setTimeout(() => { setLoadProgress(100); setIsLoadingRoom(false); }, 2500);
     setCurrentRoom(room);
 
     try {
