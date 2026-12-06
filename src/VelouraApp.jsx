@@ -62,7 +62,7 @@ export default function VelouraApp() {
   }
 
   return (
-    <>{!currentRoom && <div style={{ position: "fixed", inset: 0, zIndex: 90 }}><MainAppScreens onJoinRoom={handleJoinRoom} /></div>}
+    <>{!currentRoom && <div style={{ position: "fixed", inset: 0, zIndex: 99999 }}><MainAppScreens onJoinRoom={handleJoinRoom} /></div>}
       <World3DScene
         roomType={currentRoom?.type || "cafe"}
         gender="male"
@@ -144,7 +144,8 @@ export default function VelouraApp() {
       {!isLoadingRoom && (
         <>
           <RoomOwnerSystem room={currentRoom} onUpdateRoomName={(t) => setCurrentRoom(p => ({...p, title: t}))} onFurnitureAction={(e) => setFurnitureEvent(e)} onLeaveRoom={async () => { try { await ScreenOrientation.lock({ orientation: "portrait" }); } catch(e){} setCurrentRoom(null); }} />
-          <RoomControls
+          {currentRoom && (<>
+      <RoomControls
             nearChair={nearChair}
             onSit={() => triggerAction("sit")}
             onAnim={(animId) => triggerAction(animId)}
@@ -161,6 +162,7 @@ export default function VelouraApp() {
           />
         </>
       )}
-    </>
+    </>)}
+</>
   );
 }
