@@ -36,7 +36,7 @@ export default function AvatarPreview3D({ gender }) {
     let mixer = null;
     let model = null;
     const clock = new THREE.Clock();
-    const modelPath = gender === "female" ? "/models/female_1.glb" : "/models/male_1.glb";
+    const modelPath = gender === "female" ? "./models/female_1.glb" : "./models/male_1.glb";
 
     loader.load(modelPath, (gltf) => {
       model = gltf.scene;

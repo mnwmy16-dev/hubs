@@ -67,7 +67,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x9ec5e5);
-    const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 8000);
+    const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 15000);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
