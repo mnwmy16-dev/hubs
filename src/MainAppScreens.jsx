@@ -1,4 +1,4 @@
-import AvatarPreview3D from "./AvatarPreview3D";
+import AvatarCustomizer from "./AvatarCustomizer";
 import React, { useState } from "react";
 import CreateRoomModal from "./CreateRoomModal";
 
@@ -27,11 +27,11 @@ export default function MainAppScreens({ onJoinRoom }) {
   const [loggedIn, setLoggedIn] = useState(true);
   const [tab, setTab] = useState("rooms");
   const [showCreateModal, setShowCreateModal] = useState(false);
-  const [gender, setGender] = useState("male");
+  const [gender, setGender] = useState(() => localStorage.getItem("veloura_gender") || "male");
   const [userName, setUserName] = useState("مستخدم Veloura");
   const [profilePic, setProfilePic] = useState(null);
   const [coins, setCoins] = useState(1500);
-  const [rooms, setRooms] = useState([
+  const [rooms, setRooms] = useState([{ id: "beach", title: "البيت الشاطئي الاستوائي 🏖️", typeLabel: "شاطئ", glbModel: "beach_house.glb", online: "2.4K متواجد", bg: "linear-gradient(135deg, #0284c7, #06b6d4)" }, 
     { id: "night_cafe", title: "المقهى الليلي", typeLabel: "مقهى", glbModel: "night_cafe.glb", online: "1.2K متصل", bg: "linear-gradient(135deg, #1e1b4b, #4c1d95)" },
     { id: "party_villa", title: "فيلا الحفلات", typeLabel: "حفلات", glbModel: "party_villa.glb", online: "850 متصل", bg: "linear-gradient(135deg, #311042, #86198f)" }
   ]);
@@ -71,22 +71,18 @@ export default function MainAppScreens({ onJoinRoom }) {
       )}
 
       {tab === "avatar" && (
-        <div style={{ ...ui.cardList, alignItems: "center", justifyContent: "space-between" }}>
-          <div style={ui.genderBox}>
-            <button style={ui.genderBtn(gender === "male")} onClick={() => setGender("male")}>ذكر</button>
-            <button style={ui.genderBtn(gender === "female")} onClick={() => setGender("female")}>أنثى</button>
-          </div>
-          <div style={{ display: "flex", gap: "8px" }}>
-            {["ملابس", "شعر", "وجه", "حذاء"].map((cat) => (
-              <button key={cat} style={{ padding: "8px 14px", borderRadius: "20px", border: "1px solid #ddd", background: "#fff", cursor: "pointer" }}>{cat}</button>
-            ))}
-          </div>
-          <AvatarPreview3D gender={gender} />
-          <button style={ui.primaryBtn} onClick={() => setTab("rooms")}>حفظ التعديلات</button>
-        </div>
-      )}
+          <AvatarCustomizer
+            initialGender={gender}
+            onClose={() => setTab("rooms")}
+            onConfirm={(data) => {
+              setGender(data.gender);
+              localStorage.setItem("veloura_gender", data.gender);
+              setTab("rooms");
+            }}
+          />
+        )}
 
-      {tab === "chat" && (
+        {tab === "chat" && (
         <div style={{ ...ui.cardList, alignItems: "center", justifyContent: "center", color: "#6b7280" }}>
           <p>لا توجد رسائل خاصة حالياً</p>
         </div>
