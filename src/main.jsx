@@ -13,7 +13,7 @@ window.__loadCachedAvatar = (gender) => {
   const loader = new GLTFLoader();
   loader.setDRACOLoader(draco);
   loader.register((parser) => new VRMLoaderPlugin(parser));
-  const url = gender === "female" ? "./avatar_a.vrm" : "./models/male_1.glb";
+  const url = gender === "female" ? "./avatar_a.vrm" : (gender === "female_1" ? "./avatar_d.vrm" : (gender === "male_1" ? "./models/male_1.glb" : "./avatar_c.vrm"));
   window.__avatarPromises[gender] = new Promise((resolve) => {
     loader.load(url, (gltf) => {
       if (gltf.userData.vrm) VRMUtils.rotateVRM0(gltf.userData.vrm);
@@ -32,6 +32,8 @@ window.__loadCachedAvatar = (gender) => {
   return window.__avatarPromises[gender];
 };
 window.__loadCachedAvatar("female");
+window.__loadCachedAvatar("female_1");
 window.__loadCachedAvatar("male");
+window.__loadCachedAvatar("male_1");
 
 import React from "react"; import { createRoot } from "react-dom/client"; import VelouraApp from "./VelouraApp"; createRoot(document.getElementById("root")).render(<VelouraApp />);

@@ -193,7 +193,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
       });
     });
     loader.register((parser) => new VRMLoaderPlugin(parser));
-      const avatarPath = gender === 'female' ? '/avatar_a.vrm' : '/models/male_1.glb';
+      const avatarPath = gender === 'female' ? (localStorage.getItem('veloura_female_url') || '/avatar_a.vrm') : (localStorage.getItem('veloura_male_url') || '/avatar_c.vrm');
     if (false && roomType === "party_villa" || roomType === "villa" || roomType === "luxury_villa") { loader.load("/luxury_villa.glb", (v) => { const m = v.scene; const b = new THREE.Box3().setFromObject(m); const sz = b.getSize(new THREE.Vector3()); const c = b.getCenter(new THREE.Vector3()); const sc = 55 / (Math.max(sz.x, sz.z) || 1); m.scale.setScalar(sc); m.position.set(-c.x * sc - 90, -b.min.y * sc + 8, -c.z * sc - 32); scene.add(m); m.traverse((o) => { if (o.isMesh) groundRef.current.push(o); }); }); } if (/villa|فيلا/i.test(roomType || "")) { loader.load("/luxury_villa.glb", (v) => { const m = v.scene; const b = new THREE.Box3().setFromObject(m); const sz = b.getSize(new THREE.Vector3()); const c = b.getCenter(new THREE.Vector3()); const sc = 55 / (Math.max(sz.x, sz.z) || 1); m.scale.setScalar(sc); m.position.set(-c.x * sc - 90, -b.min.y * sc + 8, -c.z * sc - 32); scene.add(m); }); } loader.load(avatarPath, (gltf) => {
       const wrapper = new THREE.Group();
       if (gltf.userData.vrm) { VRMUtils.rotateVRM0(gltf.userData.vrm); }

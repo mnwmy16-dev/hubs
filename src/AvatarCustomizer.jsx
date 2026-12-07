@@ -6,6 +6,23 @@ import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
 
 export default function AvatarCustomizer({ initialGender = "male", onConfirm, onClose }) {
   const [gender, setGender] = useState(initialGender);
+  const [maleIdx, setMaleIdx] = useState(() => Number(localStorage.getItem("veloura_male_idx") || 0));
+  const [femaleIdx, setFemaleIdx] = useState(() => Number(localStorage.getItem("veloura_female_idx") || 0));
+  const stepCharacter = (d) => {
+    window.__slideDir = d;
+    window.__slideStart = performance.now();
+    if (gender === "male") {
+      const next = (maleIdx + d + 2) % 2;
+      setMaleIdx(next);
+      localStorage.setItem("veloura_male_idx", String(next));
+      localStorage.setItem("veloura_male_url", next === 0 ? "/avatar_c.vrm" : "/models/male_1.glb");
+    } else {
+      const next = (femaleIdx + d + 2) % 2;
+      setFemaleIdx(next);
+      localStorage.setItem("veloura_female_idx", String(next));
+      localStorage.setItem("veloura_female_url", next === 0 ? "/avatar_a.vrm" : "/avatar_d.vrm");
+    }
+  };
   const [category, setCategory] = useState("clothes");
   const [shoulderMode, setShoulderMode] = useState("normal");
   const [poseMode, setPoseMode] = useState("stand");
@@ -68,7 +85,7 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setSize(w, h);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(1.25);
     el.innerHTML = "";
     el.appendChild(renderer.domElement);
 
@@ -101,18 +118,19 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
 
     window.__customizerVrm = null;
     window.__customArmZ = 1.18;
-    const applyCached = (entry) => {
-      if (!entry) return;
-      if (entry.vrm) window.__customizerVrm = entry.vrm;
-      const m = entry.scene;
-      scene.add(m);
-      modelRef.current = m;
-    };
-    if (window.__preloadedAvatars && window.__preloadedAvatars[gender]) {
-      applyCached(window.__preloadedAvatars[gender]);
-    } else if (window.__loadCachedAvatar) {
-      window.__loadCachedAvatar(gender).then(applyCached);
-    }
+    const grp = {};
+    const keys = gender === "male" ? ["male", "male_1"] : ["female", "female_1"];
+    keys.forEach((k) => {
+      const attach = (entry) => {
+        if (!entry) return;
+        grp[k] = entry;
+        entry.scene.visible = false;
+        scene.add(entry.scene);
+      };
+      if (window.__preloadedAvatars && window.__preloadedAvatars[k]) attach(window.__preloadedAvatars[k]);
+      else if (window.__loadCachedAvatar) window.__loadCachedAvatar(k).then(attach);
+    });
+    window.__loadedAvatarGroup = grp;
 
     let rotY = 0;
     let dragging = false;
@@ -141,6 +159,21 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
         if (!dragging) rotY += 0.006;
         modelRef.current.rotation.y = rotY;
       }
+      const grp = window.__loadedAvatarGroup || {};
+      const actKey = gender === "male" ? (Number(localStorage.getItem("veloura_male_idx") || 0) === 1 ? "male_1" : "male") : (Number(localStorage.getItem("veloura_female_idx") || 0) === 1 ? "female_1" : "female");
+      Object.keys(grp).forEach((k) => {
+        const entry = grp[k];
+        if (!entry) return;
+        const isAct = k === actKey;
+        entry.scene.visible = isAct;
+        if (isAct) {
+          modelRef.current = entry.scene;
+          window.__customizerVrm = entry.vrm || null;
+          const elapsed = Math.min(1, (performance.now() - (window.__slideStart || 0)) / 650);
+          const ease = 1 - Math.pow(1 - elapsed, 3);
+          entry.scene.position.x = ((window.__slideDir || 0) * 1.6) * (1 - ease);
+        }
+      });
       if (window.__customizerVrm) {
         const v = window.__customizerVrm;
         const t = performance.now() * 0.002;
@@ -171,7 +204,7 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
   }, [gender]);
 
   useEffect(() => {
-    if (!modelRef.current || gender === "female") return;
+    if (!modelRef.current || window.__customizerVrm) return;
     const selItem = items.clothes[selections.clothes] || items.clothes[0];
     localStorage.setItem("veloura_saved_outfit", JSON.stringify(selItem));
     modelRef.current.traverse((c) => {
@@ -219,9 +252,9 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
       </div>
 
       <div style={{ position: "relative", flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <button onClick={() => step(1)} style={{ position: "absolute", right: "18px", zIndex: 10, width: "40px", height: "40px", borderRadius: "50%", border: "2px solid #fff", background: "#6d28d9", color: "#fff", fontSize: "20px", fontWeight: "bold" }}>›</button>
+        <button onClick={() => stepCharacter(1)} style={{ position: "absolute", right: "18px", zIndex: 10, width: "40px", height: "40px", borderRadius: "50%", border: "2px solid #fff", background: "#6d28d9", color: "#fff", fontSize: "20px", fontWeight: "bold" }}>›</button>
         <div ref={mountRef} style={{ width: "100%", height: "100%", minHeight: "220px" }} />
-        <button onClick={() => step(-1)} style={{ position: "absolute", left: "18px", zIndex: 10, width: "40px", height: "40px", borderRadius: "50%", border: "2px solid #fff", background: "#6d28d9", color: "#fff", fontSize: "20px", fontWeight: "bold" }}>‹</button>
+        <button onClick={() => stepCharacter(-1)} style={{ position: "absolute", left: "18px", zIndex: 10, width: "40px", height: "40px", borderRadius: "50%", border: "2px solid #fff", background: "#6d28d9", color: "#fff", fontSize: "20px", fontWeight: "bold" }}>‹</button>
       </div>
 
       <div style={{ background: "rgba(255,255,255,0.92)", borderRadius: "26px 26px 0 0", padding: "12px 16px 14px" }}>
