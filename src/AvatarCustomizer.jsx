@@ -2,10 +2,13 @@ import React, { useState, useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
+import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
 
 export default function AvatarCustomizer({ initialGender = "male", onConfirm, onClose }) {
   const [gender, setGender] = useState(initialGender);
   const [category, setCategory] = useState("clothes");
+  const [shoulderMode, setShoulderMode] = useState("normal");
+  const [poseMode, setPoseMode] = useState("stand");
   const [selections, setSelections] = useState({ clothes: 0, hair: 0, face: 0, shoes: 0, accessories: 0 });
   const mountRef = useRef(null);
   const modelRef = useRef(null);
@@ -20,12 +23,12 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
 
   const items = {
     clothes: [
-      { name: "هودي أسود ملكي", color: "#111827", accent: "#ffffff" },
-      { name: "هودي أبيض ناصع", color: "#f8fafc", accent: "#7c3aed" },
-      { name: "هودي أحمر وأسود", color: "#dc2626", accent: "#111827" },
-      { name: "جاكيت جينز أزرق", color: "#2563eb", accent: "#93c5fd" },
-      { name: "جاكيت شتوي أسود", color: "#090d16", accent: "#38bdf8" },
-      { name: "هودي بيج رملي", color: "#d6bfa9", accent: "#78350f" },
+      { name: "بدلة توكسيدو سوداء", color: "#111317", pants: "#111317", shoes: "#09090b", accent: "#ffffff", icon: "🤵" },
+      { name: "بدلة عمل كحلية", color: "#1b365d", pants: "#1b365d", shoes: "#5c3a21", accent: "#d0e1f9", icon: "👔" },
+      { name: "طقم بيج كلاسيكي", color: "#dccbb5", pants: "#dccbb5", shoes: "#8d6e63", accent: "#ffffff", icon: "🧥" },
+      { name: "ستريت وير أخضر", color: "#163828", pants: "#1e293b", shoes: "#a3e635", accent: "#e2e8f0", icon: "🧥" },
+      { name: "هودي رمادي كارجو", color: "#4b5563", pants: "#18181b", shoes: "#f8fafc", accent: "#374151", icon: "👕" },
+      { name: "قميص كتان صيفي", color: "#e7dec8", pants: "#a88f71", shoes: "#ffffff", accent: "#f5f5f4", icon: "👕" }
     ],
     hair: [
       { name: "أسود كلاسيك", color: "#0f172a" },
@@ -94,29 +97,36 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
     draco.setDecoderPath("./draco/");
     const loader = new GLTFLoader();
     loader.setDRACOLoader(draco);
+    loader.register((parser) => new VRMLoaderPlugin(parser));
 
-    const url = gender === "female" ? "./models/female_1.glb" : "./models/male_1.glb";
-    loader.load(url, (gltf) => {
-      const m = gltf.scene;
-      const box = new THREE.Box3().setFromObject(m);
-      const sz = box.getSize(new THREE.Vector3());
-      const sc = 1.78 / (sz.y || 1.78);
-      m.scale.setScalar(sc);
-      const sb = new THREE.Box3().setFromObject(m);
-      m.position.y = -sb.min.y;
+    window.__customizerVrm = null;
+    window.__customArmZ = 1.18;
+    const applyCached = (entry) => {
+      if (!entry) return;
+      if (entry.vrm) window.__customizerVrm = entry.vrm;
+      const m = entry.scene;
       scene.add(m);
       modelRef.current = m;
-    });
+    };
+    if (window.__preloadedAvatars && window.__preloadedAvatars[gender]) {
+      applyCached(window.__preloadedAvatars[gender]);
+    } else if (window.__loadCachedAvatar) {
+      window.__loadCachedAvatar(gender).then(applyCached);
+    }
 
     let rotY = 0;
     let dragging = false;
-    let lastX = 0;
-    const onDown = (e) => { dragging = true; lastX = e.touches ? e.touches[0].clientX : e.clientX; };
+    let lastX = 0, lastY = 0;
+    const onDown = (e) => { dragging = true; lastX = e.touches ? e.touches[0].clientX : e.clientX;
+      lastY = e.touches ? e.touches[0].clientY : e.clientY; };
     const onMove = (e) => {
       if (!dragging) return;
       const cx = e.touches ? e.touches[0].clientX : e.clientX;
       rotY += (cx - lastX) * 0.015;
       lastX = cx;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      window.__customArmZ = Math.max(-1.4, Math.min(1.35, (window.__customArmZ ?? 1.18) + (cy - lastY) * 0.01));
+      lastY = cy;
     };
     const onUp = () => { dragging = false; };
 
@@ -131,6 +141,25 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
         if (!dragging) rotY += 0.006;
         modelRef.current.rotation.y = rotY;
       }
+      if (window.__customizerVrm) {
+        const v = window.__customizerVrm;
+        const t = performance.now() * 0.002;
+        const az = window.__customPoseZ ?? 1.18;
+        const shScale = window.__customShoulder ?? 1.0;
+        const la = v.humanoid.getNormalizedBoneNode("leftUpperArm");
+        const ra = v.humanoid.getNormalizedBoneNode("rightUpperArm");
+        const sp = v.humanoid.getNormalizedBoneNode("spine");
+        if (la) { la.rotation.z = az + Math.sin(t) * 0.03; la.rotation.x = 0.08; }
+        if (ra) { ra.rotation.z = -az - Math.sin(t) * 0.03; ra.rotation.x = 0.08; }
+        if (sp) sp.rotation.x = Math.sin(t) * 0.02;
+        const lSh = v.humanoid.getRawBoneNode("leftShoulder");
+        const rSh = v.humanoid.getRawBoneNode("rightShoulder");
+        const uCh = v.humanoid.getRawBoneNode("upperChest") || v.humanoid.getRawBoneNode("chest");
+        if (lSh) lSh.scale.set(shScale, 1, 1);
+        if (rSh) rSh.scale.set(shScale, 1, 1);
+        if (uCh) uCh.scale.set(1 + (shScale - 1) * 0.6, 1, 1);
+        v.update(0.016);
+      }
       renderer.render(scene, camera);
     };
     loop();
@@ -142,14 +171,27 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
   }, [gender]);
 
   useEffect(() => {
-    if (!modelRef.current) return;
-    const outfitHex = items.clothes[selections.clothes].color;
+    if (!modelRef.current || gender === "female") return;
+    const selItem = items.clothes[selections.clothes] || items.clothes[0];
+    localStorage.setItem("veloura_saved_outfit", JSON.stringify(selItem));
     modelRef.current.traverse((c) => {
       if (c.isMesh && c.material) {
-        const n = (c.name + (c.material.name || "")).toLowerCase();
-        if (n.includes("shirt") || n.includes("top") || n.includes("hoodie") || n.includes("cloth") || n.includes("body") || n.includes("jacket")) {
-          c.material.color = new THREE.Color(outfitHex);
-        }
+        const n = (c.name + " " + (c.material.name || "")).toLowerCase();
+        if (n.includes("hair") || n.includes("head") || n.includes("face") || n.includes("skin") || n.includes("eye") || n.includes("glass")) return;
+        const mats = Array.isArray(c.material) ? c.material : [c.material];
+        mats.forEach(m => {
+          m.map = null;
+          if (n.includes("pant") || n.includes("jean") || n.includes("leg") || n.includes("trouser") || n.includes("short") || n.includes("bottom")) {
+            m.color = new THREE.Color(selItem.pants || selItem.color);
+          } else if (n.includes("shoe") || n.includes("boot") || n.includes("foot") || n.includes("sneaker")) {
+            m.color = new THREE.Color(selItem.shoes || "#111111");
+          } else if (n.includes("inner") || n.includes("tie") || n.includes("under")) {
+            m.color = new THREE.Color(selItem.accent || "#ffffff");
+          } else {
+            m.color = new THREE.Color(selItem.color);
+          }
+          m.needsUpdate = true;
+        });
       }
     });
   }, [selections]);

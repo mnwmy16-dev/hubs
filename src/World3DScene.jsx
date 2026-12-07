@@ -1,3 +1,4 @@
+import { initAnimations, playActionOnce, updateAnimations } from "./animSystem";
 import { syncLuxuryVilla } from "./villaLoader";
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -191,10 +192,12 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
         }
       });
     });
-    const avatarPath = gender === 'female' ? '/models/female_1.glb' : '/models/male_1.glb';
+    loader.register((parser) => new VRMLoaderPlugin(parser));
+      const avatarPath = gender === 'female' ? '/avatar_a.vrm' : '/models/male_1.glb';
     if (false && roomType === "party_villa" || roomType === "villa" || roomType === "luxury_villa") { loader.load("/luxury_villa.glb", (v) => { const m = v.scene; const b = new THREE.Box3().setFromObject(m); const sz = b.getSize(new THREE.Vector3()); const c = b.getCenter(new THREE.Vector3()); const sc = 55 / (Math.max(sz.x, sz.z) || 1); m.scale.setScalar(sc); m.position.set(-c.x * sc - 90, -b.min.y * sc + 8, -c.z * sc - 32); scene.add(m); m.traverse((o) => { if (o.isMesh) groundRef.current.push(o); }); }); } if (/villa|فيلا/i.test(roomType || "")) { loader.load("/luxury_villa.glb", (v) => { const m = v.scene; const b = new THREE.Box3().setFromObject(m); const sz = b.getSize(new THREE.Vector3()); const c = b.getCenter(new THREE.Vector3()); const sc = 55 / (Math.max(sz.x, sz.z) || 1); m.scale.setScalar(sc); m.position.set(-c.x * sc - 90, -b.min.y * sc + 8, -c.z * sc - 32); scene.add(m); }); } loader.load(avatarPath, (gltf) => {
       const wrapper = new THREE.Group();
-      const model = gltf.scene;
+      if (gltf.userData.vrm) { VRMUtils.rotateVRM0(gltf.userData.vrm); }
+        const model = gltf.userData.vrm ? gltf.userData.vrm.scene : gltf.scene;
       const box = new THREE.Box3().setFromObject(model);
       const size = box.getSize(new THREE.Vector3());
       const center = box.getCenter(new THREE.Vector3());
@@ -249,12 +252,13 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
             playerRef.current.position.z += dirVec.z * v * delta;
           }
 
-          if (avatarMesh) {
+          initAnimations(loader, playerRef.current || avatarMesh); updateAnimations(delta, true, isRunning, avatarMesh);
+        if (false && avatarMesh) {
             const freq = isRunning ? 15 : 8;
             avatarMesh.position.y = Math.abs(Math.sin(elapsed * freq)) * (isRunning ? 0.07 : 0.03);
             avatarMesh.rotation.z = Math.sin(elapsed * freq) * (isRunning ? 0.04 : 0.015);
           }
-        } else if (avatarMesh) {
+        } else if (avatarMesh) { initAnimations(loader, playerRef.current || avatarMesh); updateAnimations(delta, false, false, avatarMesh);
           avatarMesh.position.y = THREE.MathUtils.lerp(avatarMesh.position.y, 0, 0.2);
           avatarMesh.rotation.z = THREE.MathUtils.lerp(avatarMesh.rotation.z, 0, 0.2);
         }
@@ -338,6 +342,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     if (target) { target.open = !target.open; setNearDoor({ ...target }); }
   };
 
+  useEffect(()=>{ if(!actionEvent) return; const t=String(actionEvent.type||actionEvent).toLowerCase(); if(t.includes("jump")){ jumpVelRef.current=6.5; isGroundedRef.current=false; playActionOnce("jump"); } else if(t.includes("punch")||t.includes("hit")){ playActionOnce("punch"); } else if(t.includes("push")){ playActionOnce("push"); } },[actionEvent]);
   useEffect(()=>{syncLuxuryVilla(window.__vScene,window.__vLoader,roomType,groundRef,playerRef);},[roomType]);
   return (
     <div onTouchStart={onScreenStart} onTouchMove={onScreenMove} onTouchEnd={onScreenEnd} style={{ position: 'fixed', inset: 0, width: '100vw', height: '100vh', overflow: 'hidden', zIndex: 0, touchAction: 'none' }}>

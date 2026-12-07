@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
+import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
 
 export default function AvatarPreview3D({ gender }) {
   const mountRef = useRef(null);
@@ -32,14 +33,15 @@ export default function AvatarPreview3D({ gender }) {
     dracoLoader.setDecoderPath("https://gstatic.com");
     const loader = new GLTFLoader();
     loader.setDRACOLoader(dracoLoader);
+    loader.register((parser) => new VRMLoaderPlugin(parser));
 
     let mixer = null;
     let model = null;
     const clock = new THREE.Clock();
-    const modelPath = gender === "female" ? "./models/female_1.glb" : "./models/male_1.glb";
+    const modelPath = gender === "female" ? "./avatar_a.vrm" : "./models/male_1.glb";
 
     loader.load(modelPath, (gltf) => {
-      model = gltf.scene;
+      if (gltf.userData.vrm) { VRMUtils.rotateVRM0(gltf.userData.vrm); model = gltf.userData.vrm.scene; } else { model = gltf.scene; }
       // ضبط الحجم والموقع تلقائياً ليتناسب مع الإطار
       model.scale.set(1, 1, 1); model.position.set(0, 0, 0);
 
