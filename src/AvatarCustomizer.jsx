@@ -8,19 +8,21 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
   const [gender, setGender] = useState(initialGender);
   const [maleIdx, setMaleIdx] = useState(() => Number(localStorage.getItem("veloura_male_idx") || 0));
   const [femaleIdx, setFemaleIdx] = useState(() => Number(localStorage.getItem("veloura_female_idx") || 0));
+  const MALE_AVATARS = ["/avatar_c.vrm", "/avatars/AvatarSample_C.vrm", "/avatars/Sakurada_Fumiriya.vrm", "/avatars/HairSample_Male.vrm", "/avatars/Avatar_Orion.vrm", "/avatars/masc_vroid.vrm"];
+  const FEMALE_AVATARS = ["/avatar_a.vrm", "/avatar_d.vrm", "/avatars/AvatarSample_A.vrm", "/avatars/AvatarSample_B.vrm", "/avatars/Darkness_Shibu.vrm", "/avatars/HairSample_Female.vrm", "/avatars/Sendagaya_Shibu.vrm", "/avatars/Sendagaya_Shino.vrm", "/avatars/Victoria_Rubin.vrm", "/avatars/Vita.vrm", "/avatars/Vivi.vrm", "/avatars/fem_vroid.vrm"];
   const stepCharacter = (d) => {
     window.__slideDir = d;
     window.__slideStart = performance.now();
     if (gender === "male") {
-      const next = (maleIdx + d + 2) % 2;
-      setMaleIdx(next);
+      const next = (maleIdx + d + MALE_AVATARS.length) % MALE_AVATARS.length;
+      setMaleIdx(next); if (window.__attachNearAvatar) window.__attachNearAvatar(next);
       localStorage.setItem("veloura_male_idx", String(next));
-      localStorage.setItem("veloura_male_url", next === 0 ? "/avatar_c.vrm" : "/models/male_1.glb");
+      localStorage.setItem("veloura_male_url", MALE_AVATARS[next]);
     } else {
-      const next = (femaleIdx + d + 2) % 2;
-      setFemaleIdx(next);
+      const next = (femaleIdx + d + FEMALE_AVATARS.length) % FEMALE_AVATARS.length;
+      setFemaleIdx(next); if (window.__attachNearAvatar) window.__attachNearAvatar(next);
       localStorage.setItem("veloura_female_idx", String(next));
-      localStorage.setItem("veloura_female_url", next === 0 ? "/avatar_a.vrm" : "/avatar_d.vrm");
+      localStorage.setItem("veloura_female_url", FEMALE_AVATARS[next]);
     }
   };
   const [category, setCategory] = useState("clothes");
@@ -85,7 +87,7 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setSize(w, h);
-    renderer.setPixelRatio(1.25);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1));
     el.innerHTML = "";
     el.appendChild(renderer.domElement);
 
@@ -119,10 +121,12 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
     window.__customizerVrm = null;
     window.__customArmZ = 1.18;
     const grp = {};
-    const keys = gender === "male" ? ["male", "male_1"] : ["female", "female_1"];
-    keys.forEach((k) => {
+    const keys = gender === "male" ? MALE_AVATARS.map((_, i) => "male_" + i) : FEMALE_AVATARS.map((_, i) => "female_" + i);
+    const curI = Number(localStorage.getItem(gender === "male" ? "veloura_male_idx" : "veloura_female_idx") || 0) % keys.length;
+    const near = [keys[curI], keys[(curI + 1) % keys.length], keys[(curI - 1 + keys.length) % keys.length]];
+    near.forEach((k) => {
       const attach = (entry) => {
-        if (!entry) return;
+        if (!entry || grp[k]) return;
         grp[k] = entry;
         entry.scene.visible = false;
         scene.add(entry.scene);
@@ -130,6 +134,24 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
       if (window.__preloadedAvatars && window.__preloadedAvatars[k]) attach(window.__preloadedAvatars[k]);
       else if (window.__loadCachedAvatar) window.__loadCachedAvatar(k).then(attach);
     });
+    window.__attachNearAvatar = (idx) => {
+      [idx, (idx + 1) % keys.length, (idx - 1 + keys.length) % keys.length].forEach((i) => {
+        const k = keys[i];
+        if (!k || grp[k]) return;
+        if (window.__preloadedAvatars && window.__preloadedAvatars[k]) {
+          grp[k] = window.__preloadedAvatars[k];
+          grp[k].scene.visible = false;
+          scene.add(grp[k].scene);
+        } else if (window.__loadCachedAvatar) {
+          window.__loadCachedAvatar(k).then((entry) => {
+            if (!entry || grp[k]) return;
+            grp[k] = entry;
+            entry.scene.visible = false;
+            scene.add(entry.scene);
+          });
+        }
+      });
+    };
     window.__loadedAvatarGroup = grp;
 
     let rotY = 0;
@@ -160,7 +182,7 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
         modelRef.current.rotation.y = rotY;
       }
       const grp = window.__loadedAvatarGroup || {};
-      const actKey = gender === "male" ? (Number(localStorage.getItem("veloura_male_idx") || 0) === 1 ? "male_1" : "male") : (Number(localStorage.getItem("veloura_female_idx") || 0) === 1 ? "female_1" : "female");
+      const actKey = gender === "male" ? ("male_" + (Number(localStorage.getItem("veloura_male_idx") || 0) % MALE_AVATARS.length)) : ("female_" + (Number(localStorage.getItem("veloura_female_idx") || 0) % FEMALE_AVATARS.length));
       Object.keys(grp).forEach((k) => {
         const entry = grp[k];
         if (!entry) return;

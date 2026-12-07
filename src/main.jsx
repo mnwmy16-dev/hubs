@@ -13,7 +13,11 @@ window.__loadCachedAvatar = (gender) => {
   const loader = new GLTFLoader();
   loader.setDRACOLoader(draco);
   loader.register((parser) => new VRMLoaderPlugin(parser));
-  const url = gender === "female" ? "./avatar_a.vrm" : (gender === "female_1" ? "./avatar_d.vrm" : (gender === "male_1" ? "./models/male_1.glb" : "./avatar_c.vrm"));
+  const URL_MAP = {
+    male_0: "/avatar_c.vrm", male_1: "/avatars/AvatarSample_C.vrm", male_2: "/avatars/Sakurada_Fumiriya.vrm", male_3: "/avatars/HairSample_Male.vrm", male_4: "/avatars/Avatar_Orion.vrm", male_5: "/avatars/masc_vroid.vrm",
+    female_0: "/avatar_a.vrm", female_1: "/avatar_d.vrm", female_2: "/avatars/AvatarSample_A.vrm", female_3: "/avatars/AvatarSample_B.vrm", female_4: "/avatars/Darkness_Shibu.vrm", female_5: "/avatars/HairSample_Female.vrm", female_6: "/avatars/Sendagaya_Shibu.vrm", female_7: "/avatars/Sendagaya_Shino.vrm", female_8: "/avatars/Victoria_Rubin.vrm", female_9: "/avatars/Vita.vrm", female_10: "/avatars/Vivi.vrm", female_11: "/avatars/fem_vroid.vrm"
+  };
+  const url = URL_MAP[gender] || (gender.startsWith("female") ? "/avatar_a.vrm" : "/avatar_c.vrm");
   window.__avatarPromises[gender] = new Promise((resolve) => {
     loader.load(url, (gltf) => {
       if (gltf.userData.vrm) VRMUtils.rotateVRM0(gltf.userData.vrm);
