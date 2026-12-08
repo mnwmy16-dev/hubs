@@ -112,7 +112,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     const renderer = window.__vRenderer || (window.__vRenderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "default" }));
     renderer.setSize(window.innerWidth, window.innerHeight);
     rendererRef.current = renderer;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, settings.quality === 'high' ? 2 : 1));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio === 'high' ? 2 : 1));
     renderer.shadowMap.enabled = settings.quality === "high";
     renderer.shadowMap.autoUpdate = false;
     renderer.shadowMap.needsUpdate = true;
@@ -348,7 +348,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     const onResize = () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); };
     window.addEventListener('resize', onResize);
     return () => { cancelAnimationFrame(animId); if (window.__vRenderer) { window.__vRenderer.setAnimationLoop(null); window.__vRenderer.clear(); } window.removeEventListener('resize', onResize);  if (mountRef.current) mountRef.current.innerHTML = ""; };
-  }, [gender, settings.quality]);
+  }, [gender]);
 
   const onJoyStart = (e) => { e.stopPropagation(); const t = e.changedTouches[0]; joyTouchId.current = t.identifier; const r = e.currentTarget.getBoundingClientRect(); joyCenter.current = { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
   const onJoyMove = (e) => { e.stopPropagation(); for (let i = 0; i < e.changedTouches.length; i++) { const t = e.changedTouches[i]; if (t.identifier === joyTouchId.current) { const dx = t.clientX - joyCenter.current.x; const dy = t.clientY - joyCenter.current.y; const dist = Math.min(Math.hypot(dx, dy), 44); const ang = Math.atan2(dy, dx); const kx = Math.cos(ang) * dist; const ky = Math.sin(ang) * dist; setJoyKnob({ x: kx, y: ky }); joyRef.current = { x: kx / 44, y: ky / 44, speed: dist / 44 }; } } };
