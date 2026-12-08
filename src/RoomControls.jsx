@@ -106,7 +106,7 @@ export default function RoomControls({ nearChair, onSit, onAnim, onJump, onPunch
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "8px" }}>
             <button
               type="button"
-              onClick={() => { setGridOpen(false); setSettingsOpen(true); }}
+              onClick={() => { setGridOpen(false); setSubTab("sound"); setSettingsOpen(true); }}
               style={{ padding: "12px 6px", borderRadius: "14px", background: "rgba(255, 255, 255, 0.16)", border: "1px solid rgba(255, 255, 255, 0.4)", color: "#fff", display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", fontSize: "11px", fontWeight: "bold", cursor: "pointer" }}
             >
               <Icons.Settings />
