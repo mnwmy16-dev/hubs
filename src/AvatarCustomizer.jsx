@@ -3,6 +3,15 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 
+const CatIcon = ({ id, active }) => {
+  const stroke = active ? "#f0abfc" : "#cbd5e1";
+  const style = active ? { filter: "drop-shadow(0 0 6px #e879f9)" } : {};
+  if (id === "clothes") return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={style}><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>;
+  if (id === "hair") return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={style}><path d="M5 17v-3a7 7 0 0 1 14 0v3"/><path d="M4 12c0-5 3.5-8 8-8s8 3 8 8"/><path d="M8 9c2 1.5 6 1.5 8 0"/></svg>;
+  if (id === "face") return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={style}><circle cx="12" cy="11" r="6"/><path d="M6 21v-1a6 6 0 0 1 12 0v1"/></svg>;
+  if (id === "shoes") return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={style}><path d="M3 16l4-7 4 3 4-2 6 6v3H3v-3z"/><path d="M11 12l2 2"/></svg>;
+  return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={style}><circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/><path d="M10 14h4"/><path d="M2 14l2-5"/><path d="M22 14l-2-5"/></svg>;
+};
 export default function AvatarCustomizer({ initialGender = "male", onConfirm, onClose }) {
   const [gender, setGender] = useState(initialGender);
   const [category, setCategory] = useState("clothes");
@@ -155,22 +164,22 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
   }, [selections]);
 
   return (
-    <div style={{ position: "fixed", inset: 0, zIndex: 9999, background: "radial-gradient(circle at 50% 35%, #d8b4fe 0%, #a855f7 45%, #581c87 100%)", color: "#1e1b4b", direction: "rtl", display: "flex", flexDirection: "column", justifyContent: "space-between", fontFamily: "Tahoma, Arial, sans-serif" }}>
+    <div style={{ position: "fixed", inset: 0, zIndex: 9999, background: "radial-gradient(circle at 50% 25%, #361757 0%, #1b0b30 55%, #10061e 100%)", color: "#ffffff", direction: "rtl", display: "flex", flexDirection: "column", justifyContent: "space-between", fontFamily: "Tahoma, Arial, sans-serif" }}>
       <div style={{ padding: "12px 16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <button onClick={onClose} style={{ width: "36px", height: "36px", borderRadius: "50%", border: "1px solid rgba(255,255,255,0.6)", background: "rgba(255,255,255,0.35)", color: "#1e1b4b", fontWeight: "bold", fontSize: "16px" }}>‹</button>
-        <span style={{ fontSize: "20px", fontWeight: "900", color: "#1e1b4b" }}>تخصيص شخصيتك</span>
-        <div style={{ width: "36px", height: "36px", borderRadius: "50%", background: "rgba(255,255,255,0.35)", display: "flex", alignItems: "center", justifyContent: "center" }}>⚙️</div>
+        <button onClick={onClose} style={{ width: "38px", height: "38px", borderRadius: "50%", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(216,180,254,0.3)", color: "#fff", fontSize: "18px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>‹</button>
+        <span style={{ fontSize: "20px", fontWeight: "900", color: "#ffffff" }}>تخصيص شخصيتك</span>
+        <div style={{ width: "38px", height: "38px", borderRadius: "50%", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(216,180,254,0.3)", display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e879f9" strokeWidth="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
       </div>
 
-      <div style={{ display: "flex", margin: "0 auto", background: "rgba(255,255,255,0.45)", borderRadius: "40px", padding: "4px", width: "250px" }}>
+      <div style={{ display: "flex", margin: "0 auto", background: "rgba(42, 18, 72, 0.85)", borderRadius: "40px", padding: "4px", width: "250px" }}>
         <button onClick={() => setGender("male")} style={{ flex: 1, padding: "8px", borderRadius: "35px", border: "none", fontWeight: "bold", background: gender === "male" ? "linear-gradient(90deg, #7c3aed, #6d28d9)" : "transparent", color: gender === "male" ? "#fff" : "#1e1b4b" }}>ذكر</button>
         <button onClick={() => setGender("female")} style={{ flex: 1, padding: "8px", borderRadius: "35px", border: "none", fontWeight: "bold", background: gender === "female" ? "linear-gradient(90deg, #7c3aed, #6d28d9)" : "transparent", color: gender === "female" ? "#fff" : "#1e1b4b" }}>أنثى</button>
       </div>
 
       <div style={{ display: "flex", justifyContent: "center", gap: "8px", padding: "8px 10px 0" }}>
         {categories.map((c) => (
-          <button key={c.id} onClick={() => setCategory(c.id)} style={{ width: "62px", padding: "7px 4px", borderRadius: "16px", border: category === c.id ? "2px solid #fff" : "1px solid rgba(255,255,255,0.5)", background: category === c.id ? "linear-gradient(180deg, #8b5cf6, #6d28d9)" : "rgba(255,255,255,0.75)", color: category === c.id ? "#fff" : "#1e1b4b", display: "flex", flexDirection: "column", alignItems: "center", gap: "2px", fontSize: "11px", fontWeight: "bold" }}>
-            <span style={{ fontSize: "18px" }}>{c.icon}</span>
+          <button key={c.id} onClick={() => setCategory(c.id)} style={{ width: "62px", padding: "7px 4px", borderRadius: "16px", border: category === c.id ? "2px solid #fff" : "1px solid rgba(255,255,255,0.5)", background: category === c.id ? "linear-gradient(180deg, #8b5cf6, #6d28d9)" : "rgba(88, 28, 135, 0.65)", color: category === c.id ? "#fff" : "#1e1b4b", display: "flex", flexDirection: "column", alignItems: "center", gap: "2px", fontSize: "11px", fontWeight: "bold" }}>
+            <CatIcon id={c.id} active={category === c.id} />
             <span>{c.label}</span>
           </button>
         ))}
@@ -182,13 +191,13 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
         <button onClick={() => step(-1)} style={{ position: "absolute", left: "18px", zIndex: 10, width: "40px", height: "40px", borderRadius: "50%", border: "2px solid #fff", background: "#6d28d9", color: "#fff", fontSize: "20px", fontWeight: "bold" }}>‹</button>
       </div>
 
-      <div style={{ background: "rgba(255,255,255,0.92)", borderRadius: "26px 26px 0 0", padding: "12px 16px 14px" }}>
-        <div style={{ fontSize: "14px", fontWeight: "bold", color: "#4c1d95", marginBottom: "8px" }}>اختر {categories.find((c) => c.id === category)?.label}</div>
+      <div style={{ background: "rgba(26, 11, 46, 0.94)", borderRadius: "26px 26px 0 0", padding: "12px 16px 14px" }}>
+        <div style={{ fontSize: "14px", fontWeight: "bold", color: "#f0abfc", marginBottom: "8px" }}>اختر {categories.find((c) => c.id === category)?.label}</div>
         <div style={{ display: "flex", gap: "8px", overflowX: "auto", paddingBottom: "10px" }}>
           {list.map((it, i) => (
             <button key={i} onClick={() => setSelections({ ...selections, [category]: i })} style={{ position: "relative", minWidth: "82px", padding: "10px 6px", borderRadius: "16px", border: idx === i ? "2.5px solid #6d28d9" : "1px solid #ddd6fe", background: idx === i ? "#f3e8ff" : "#faf5ff", display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
               <span style={{ width: "34px", height: "34px", borderRadius: "10px", background: it.color, border: "1px solid rgba(0,0,0,0.15)" }} />
-              <span style={{ fontSize: "10px", fontWeight: "bold", color: "#1e1b4b" }}>{it.name}</span>
+              <span style={{ fontSize: "10px", fontWeight: "bold", color: "#ffffff" }}>{it.name}</span>
 
               {idx === i && <span style={{ position: "absolute", bottom: "4px", left: "4px", width: "16px", height: "16px", borderRadius: "50%", background: "#6d28d9", color: "#fff", fontSize: "10px", display: "flex", alignItems: "center", justifyContent: "center" }}>✓</span>}
             </button>
