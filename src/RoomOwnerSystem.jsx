@@ -49,7 +49,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
 
   return (
     <>
-      <div onClick={() => { if (isOwner) { setEditMode(false); setManage(true); } }} style={{ position: "fixed", top: "12px", left: "12px", zIndex: 800, display: "flex", alignItems: "center", gap: "5px", background: "linear-gradient(135deg, rgba(45,20,78,0.9), rgba(20,9,38,0.95))", backdropFilter: "blur(10px)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "12px", padding: "4px 6px", cursor: isOwner ? "pointer" : "default", boxShadow: "0 6px 20px rgba(0,0,0,0.5)", direction: "ltr", fontFamily: "sans-serif" }}>
+      <div style={{ position: "fixed", top: "12px", left: "12px", zIndex: 800, display: "flex", alignItems: "center", gap: "8px" }}><div onClick={() => { if (isOwner) { setEditMode(false); setManage(true); } }} style={{ display: "flex", alignItems: "center", gap: "5px", background: "linear-gradient(135deg, rgba(45,20,78,0.9), rgba(20,9,38,0.95))", backdropFilter: "blur(10px)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "12px", padding: "4px 6px", cursor: isOwner ? "pointer" : "default", boxShadow: "0 6px 20px rgba(0,0,0,0.5)", direction: "ltr", fontFamily: "sans-serif" }}>
         <div style={{ width: "32px", height: "32px", borderRadius: "9px", background: "rgba(168,85,247,0.28)", border: "1px solid rgba(232,121,249,0.55)", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
           {room?.cover ? <img src={room.cover} alt="room" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <NeonIcon name="crown" color="#fde047" size={16} />}
         </div>
@@ -64,7 +64,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
           <div style={{ fontSize: "11px", fontWeight: "bold", color: "#fff", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{name}</div>
           <div style={{ fontSize: "9px", color: "#4ade80", fontWeight: "bold", marginTop: "2px" }}>{room?.online || room?.players || 24} • {followers}</div>
         </div>
-      </div>
+      </div><button type="button" onClick={onLeaveRoom} title="خروج" style={{ width: "36px", height: "36px", borderRadius: "50%", background: "linear-gradient(135deg, rgba(127,29,29,0.88), rgba(69,10,10,0.95))", border: "1.5px solid rgba(248,113,113,0.65)", boxShadow: "0 4px 14px rgba(239,68,68,0.4)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 }}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fca5a5" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></button></div>
 
       {isOwner && manage && (
         <div style={{ position: "fixed", inset: 0, zIndex: 950, background: "rgba(10, 4, 22, 0.78)", backdropFilter: "blur(10px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl", fontFamily: "sans-serif" }}>
