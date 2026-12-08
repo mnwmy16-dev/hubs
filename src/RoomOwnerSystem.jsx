@@ -36,9 +36,24 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
   const [hideJoinBtn, setHideJoinBtn] = useState(false);
   const [followers, setFollowers] = useState(Number(room?.followers || 1450));
   const [gemsBalance, setGemsBalance] = useState(() => Number(localStorage.getItem("veloura_gems") || 450));
+  const roomKey = "veloura_time_" + (room?.id || "default");
+  const [staySeconds, setStaySeconds] = useState(() => Number(localStorage.getItem(roomKey) || 0));
+  React.useEffect(() => {
+    const iv = setInterval(() => {
+      setStaySeconds((prev) => {
+        const next = prev + 1;
+        try { localStorage.setItem(roomKey, String(next)); } catch {}
+        return next;
+      });
+    }, 1000);
+    return () => clearInterval(iv);
+  }, [roomKey]);
+  const stayHours = Math.floor(staySeconds / 3600);
+  const isActiveVIP = stayHours >= 3;
   const myName = localStorage.getItem("veloura_name") || "أنت";
   const myPic = localStorage.getItem("veloura_pic") || "data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 80 80%22><rect width=%2280%22 height=%2280%22 rx=%2240%22 fill=%22%233b0764%22/><circle cx=%2240%22 cy=%2230%22 r=%2214%22 fill=%22%23f0abfc%22/><path d=%22M16 70c4-15 44-15 48 0%22 fill=%22%23c084fc%22/></svg>";
   const realJoined = joinedMember ? [{ name: myName, role: "نشط الآن في الغرفة", lvl: "VIP", color: "#4ade80", img: myPic }] : [];
+  const realVIPs = isActiveVIP ? [{ name: myName, role: "نشط لأكثر من " + stayHours + " ساعات", lvl: stayHours + " س", color: "#facc15", img: myPic }] : [];
   const realFollowers = followed ? [{ name: myName, img: myPic }] : [];
 
   const handleFollow = (e) => { e.stopPropagation(); setFollowed(true); setFollowers((f) => f + 1); };
@@ -92,9 +107,9 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
             {hubTab === "vip" && (
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                 <div style={{ fontSize: "11px", color: "#fde047", fontWeight: "bold" }}>المميزون النشطون دائماً في الغرفة</div>
-                {realJoined.length === 0 ? (
-                  <div style={{ textAlign: "center", padding: "22px 10px", color: "#cbd5e1", fontSize: "12px", background: "rgba(45, 20, 78, 0.5)", borderRadius: "14px", border: "1px dashed rgba(216,180,254,0.3)" }}>لا يوجد مميزون نشطون حالياً — انضم للغرفة لتظهر هنا</div>
-                ) : realJoined.map((u, i) => (
+                {realVIPs.length === 0 ? (
+                  <div style={{ textAlign: "center", padding: "20px 10px", color: "#cbd5e1", fontSize: "12px", background: "rgba(45, 20, 78, 0.5)", borderRadius: "14px", border: "1px dashed rgba(216,180,254,0.3)" }}>تظهر صور المميزين هنا بعد البقاء 3 ساعات نشطاً في الغرفة (وقتك الحالي: {Math.floor(staySeconds / 60)} دقيقة)</div>
+                ) : realVIPs.map((u, i) => (
                   <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "rgba(65,30,105,0.72)", border: "1px solid rgba(250,204,21,0.45)", borderRadius: "14px", padding: "8px 10px" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                       <img src={u.img} alt={u.name} style={{ width: "40px", height: "40px", borderRadius: "50%", objectFit: "cover", border: "2px solid #facc15" }} />
