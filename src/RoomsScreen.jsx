@@ -126,7 +126,7 @@ export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
                   ‹ دخول
                 </div>
               </div>
-              <Diorama3D type={r.type} />
+              {r.cover ? <img src={r.cover} alt={cleanName} style={{ width: "152px", height: "160px", borderRadius: "16px", objectFit: "cover", border: "1.5px solid " + st.border, flexShrink: 0 }} /> : <Diorama3D type={r.type} />}
             </div>
           );
         })}
