@@ -28,6 +28,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
   const [joinGems, setJoinGems] = useState(Number(room?.joinGems ?? 50));
   const [followed, setFollowed] = useState(false);
   const [joinedMember, setJoinedMember] = useState(false);
+  const [hideJoinBtn, setHideJoinBtn] = useState(false);
   const [followers, setFollowers] = useState(Number(room?.followers || 1450));
   const [gemsBalance, setGemsBalance] = useState(() => Number(localStorage.getItem("veloura_gems") || 450));
 
@@ -40,6 +41,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
       setGemsBalance(next);
       try { localStorage.setItem("veloura_gems", String(next)); } catch {}
       setJoinedMember(true);
+      setTimeout(() => setHideJoinBtn(true), 30000);
     }
   };
 
@@ -51,11 +53,11 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
         </div>
         {!followed ? (
           <button type="button" onClick={handleFollow} style={{ padding: "4px 7px", borderRadius: "9px", background: "linear-gradient(90deg, #a855f7, #7e22ce)", border: "1px solid rgba(240,171,252,0.65)", color: "#fff", fontSize: "10px", fontWeight: "bold", cursor: "pointer", whiteSpace: "nowrap" }}>+ متابعة</button>
-        ) : (
+        ) : !hideJoinBtn ? (
           <button type="button" onClick={handleJoinWithGems} style={{ padding: "4px 8px", borderRadius: "9px", background: joinedMember ? "rgba(34, 197, 94, 0.25)" : "linear-gradient(90deg, #d946ef, #9333ea)", border: joinedMember ? "1px solid rgba(74, 222, 128, 0.6)" : "1px solid rgba(250, 204, 21, 0.65)", color: joinedMember ? "#4ade80" : "#fde047", fontSize: "10px", fontWeight: "bold", cursor: "pointer", display: "flex", alignItems: "center", gap: "4px", whiteSpace: "nowrap" }}>
             {joinedMember ? <span>منضم ✓</span> : <><span>انضمام ({joinGems})</span><NeonIcon name="gem" color="#f0abfc" size={13} /></>}
           </button>
-        )}
+        ) : null}
         <div style={{ maxWidth: "92px", overflow: "hidden", textAlign: "right", direction: "rtl" }}>
           <div style={{ fontSize: "11px", fontWeight: "bold", color: "#fff", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{name}</div>
           <div style={{ fontSize: "9px", color: "#4ade80", fontWeight: "bold", marginTop: "2px" }}>{room?.online || room?.players || 24} • {followers}</div>
