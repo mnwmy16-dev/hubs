@@ -68,6 +68,70 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
         </div>
       </div><button type="button" onClick={onLeaveRoom} title="خروج" style={{ width: "36px", height: "36px", borderRadius: "50%", background: "rgba(255, 255, 255, 0.14)", backdropFilter: "blur(8px)", border: "1.5px solid rgba(255, 255, 255, 0.45)", boxShadow: "0 4px 14px rgba(0,0,0,0.3)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 }}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></button></div>
 
+      {!isOwner && visitorHub && (
+        <div style={{ position: "fixed", inset: 0, zIndex: 2000, background: "rgba(10, 4, 22, 0.8)", backdropFilter: "blur(10px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "14px", direction: "rtl", fontFamily: "sans-serif" }}>
+          <div style={{ width: "92%", maxWidth: "350px", maxHeight: "86vh", overflowY: "auto", background: "radial-gradient(circle at 50% 10%, #341654 0%, #1a0b2e 65%, #110620 100%)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "22px", padding: "14px", color: "#fff", boxShadow: "0 0 35px rgba(168,85,247,0.35)", boxSizing: "border-box" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
+              <span style={{ fontSize: "15px", fontWeight: "900" }}>مجتمع الغرفة والنشطون</span>
+              <button type="button" onClick={() => setVisitorHub(false)} style={{ width: "30px", height: "30px", borderRadius: "50%", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(216,180,254,0.35)", color: "#fff", cursor: "pointer" }}>✕</button>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "6px", marginBottom: "12px" }}>
+              {[
+                { id: "vip", label: "المميزون" },
+                { id: "joined", label: "المنضمون (" + (room?.online || room?.players || 24) + ")" },
+                { id: "followers", label: "المتابعون (" + followers + ")" }
+              ].map((t) => (
+                <button key={t.id} type="button" onClick={() => setHubTab(t.id)} style={{ padding: "7px 4px", borderRadius: "12px", background: hubTab === t.id ? "linear-gradient(90deg, #9333ea, #6b21a8)" : "rgba(42, 18, 72, 0.78)", border: hubTab === t.id ? "1px solid #f0abfc" : "1px solid rgba(216,180,254,0.28)", color: "#fff", fontSize: "11px", fontWeight: "bold", cursor: "pointer" }}>{t.label}</button>
+              ))}
+            </div>
+            {hubTab === "vip" && (
+              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                <div style={{ fontSize: "11px", color: "#fde047", fontWeight: "bold" }}>صور وأسماء المميزين النشطين دائماً</div>
+                {[
+                  { name: "سارة الملكية", role: "نشطة دائماً في الغرفة", lvl: "VIP 9", color: "#e879f9" },
+                  { name: "أمير الليل", role: "تفاعل يومي مستمر", lvl: "VIP 7", color: "#facc15" },
+                  { name: "ليان النور", role: "من أقدم المتفاعلين", lvl: "VIP 6", color: "#38bdf8" }
+                ].map((u, i) => (
+                  <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "rgba(65,30,105,0.72)", border: "1px solid rgba(250,204,21,0.45)", borderRadius: "14px", padding: "8px 10px" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                      <img src={"data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 80 80%22><rect width=%2280%22 height=%2280%22 rx=%2240%22 fill=%22%233b0764%22/><circle cx=%2240%22 cy=%2230%22 r=%2214%22 fill=%22%23f0abfc%22/><path d=%22M16 70c4-15 44-15 48 0%22 fill=%22%23c084fc%22/></svg>"} alt={u.name} style={{ width: "40px", height: "40px", borderRadius: "50%", border: "2px solid " + u.color }} />
+                      <div><div style={{ fontSize: "13px", fontWeight: "bold" }}>{u.name}</div><div style={{ fontSize: "10px", color: "#cbd5e1" }}>{u.role}</div></div>
+                    </div>
+                    <span style={{ padding: "3px 8px", borderRadius: "10px", background: "rgba(250,204,21,0.2)", color: "#fde047", fontSize: "10px", fontWeight: "bold" }}>{u.lvl}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            {hubTab === "joined" && (
+              <div style={{ display: "flex", flexDirection: "column", gap: "7px" }}>
+                {["سارة الملكية", "أمير الليل", "يوسف البغدادي", "مريم الهدى"].map((n, i) => (
+                  <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "rgba(45, 20, 78, 0.72)", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "13px", padding: "7px 10px" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "9px" }}>
+                      <img src={"data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 80 80%22><rect width=%2280%22 height=%2280%22 rx=%2240%22 fill=%22%233b0764%22/><circle cx=%2240%22 cy=%2230%22 r=%2214%22 fill=%22%23f0abfc%22/><path d=%22M16 70c4-15 44-15 48 0%22 fill=%22%23c084fc%22/></svg>"} alt={n} style={{ width: "34px", height: "34px", borderRadius: "50%", border: "1.5px solid #4ade80" }} />
+                      <span style={{ fontSize: "12px", fontWeight: "bold" }}>{n}</span>
+                    </div>
+                    <span style={{ fontSize: "10px", color: "#4ade80", fontWeight: "bold" }}>منضم</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            {hubTab === "followers" && (
+              <div style={{ display: "flex", flexDirection: "column", gap: "7px" }}>
+                {["ليان النور", "كرار العراقي", "نور الزهراء", "علي السلطان"].map((n, i) => (
+                  <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "rgba(45, 20, 78, 0.72)", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "13px", padding: "7px 10px" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "9px" }}>
+                      <img src={"data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 80 80%22><rect width=%2280%22 height=%2280%22 rx=%2240%22 fill=%22%233b0764%22/><circle cx=%2240%22 cy=%2230%22 r=%2214%22 fill=%22%23f0abfc%22/><path d=%22M16 70c4-15 44-15 48 0%22 fill=%22%23c084fc%22/></svg>"} alt={n} style={{ width: "34px", height: "34px", borderRadius: "50%", border: "1.5px solid #e879f9" }} />
+                      <span style={{ fontSize: "12px", fontWeight: "bold" }}>{n}</span>
+                    </div>
+                    <span style={{ fontSize: "10px", color: "#f0abfc", fontWeight: "bold" }}>متابع</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
       {isOwner && manage && (
         <div style={{ position: "fixed", inset: 0, zIndex: 950, background: "rgba(10, 4, 22, 0.78)", backdropFilter: "blur(10px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl", fontFamily: "sans-serif" }}>
           <div style={{ width: "92%", maxWidth: "340px", maxHeight: "86vh", overflowY: "auto", background: "radial-gradient(circle at 50% 10%, #341654 0%, #1a0b2e 65%, #110620 100%)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "22px", padding: "14px", color: "#fff", boxShadow: "0 0 35px rgba(168,85,247,0.35)", boxSizing: "border-box" }}>
