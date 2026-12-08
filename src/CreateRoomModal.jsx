@@ -22,6 +22,7 @@ export default function CreateRoomModal({ onClose, onCreate }) {
   const [name, setName] = useState("");
   const [type, setType] = useState("party_villa");
   const [maxPlayers, setMaxPlayers] = useState(4);
+  const [joinGems, setJoinGems] = useState(50);
   const [cover, setCover] = useState("");
 
   const handleCover = (e) => {
@@ -35,7 +36,7 @@ export default function CreateRoomModal({ onClose, onCreate }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     const chosen = WORLDS.find((w) => w.id === type) || WORLDS[0];
-    if (onCreate) onCreate({ id: "room_" + Date.now(), name: name.trim() || chosen.label, type, players: 1, maxPlayers, cover });
+    if (onCreate) onCreate({ id: "room_" + Date.now(), name: name.trim() || chosen.label, type, players: 1, maxPlayers, cover, joinGems: Number(joinGems) || 0 });
   };
 
   return (
@@ -81,6 +82,15 @@ export default function CreateRoomModal({ onClose, onCreate }) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "8px" }}>
             {[4, 8, 12, 16].map((n) => (
               <button key={n} type="button" onClick={() => setMaxPlayers(n)} style={{ padding: "8px 0", borderRadius: "16px", background: maxPlayers === n ? "linear-gradient(90deg, #9333ea, #6b21a8)" : "rgba(42, 18, 72, 0.78)", border: maxPlayers === n ? "1.5px solid #f0abfc" : "1px solid rgba(216,180,254,0.28)", color: "#fff", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>{n}</button>
+            ))}
+          </div>
+        </div>
+
+        <div style={{ marginBottom: "14px" }}>
+          <div style={{ fontSize: "12px", fontWeight: "bold", color: "#e9d5ff", marginBottom: "6px", borderRight: "3px solid #c084fc", paddingRight: "8px" }}>قيمة الانضمام بالجواهر</div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "8px" }}>
+            {[0, 25, 50, 100].map((g) => (
+              <button key={g} type="button" onClick={() => setJoinGems(g)} style={{ padding: "8px 0", borderRadius: "16px", background: joinGems === g ? "linear-gradient(90deg, #9333ea, #6b21a8)" : "rgba(42, 18, 72, 0.78)", border: joinGems === g ? "1.5px solid #f0abfc" : "1px solid rgba(216,180,254,0.28)", color: "#fde047", fontSize: "12px", fontWeight: "bold", cursor: "pointer" }}>{g === 0 ? "مجاني" : g + " جوهرة"}</button>
             ))}
           </div>
         </div>

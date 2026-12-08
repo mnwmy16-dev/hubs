@@ -10,34 +10,56 @@ const NeonIcon = ({ name, color = "#e879f9", size = 18 }) => {
   if (name === "arch") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M5 21V11a7 7 0 0 1 14 0v10M3 21h18"/></svg>;
   if (name === "users") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>;
   if (name === "star") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>;
+  if (name === "gem") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><polygon points="6 3 18 3 22 9 12 21 2 9 6 3"/></svg>;
   if (name === "logout") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>;
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M2 7l4.5 4.5L12 5l5.5 6.5L22 7l-2 11H4L2 7z"/></svg>;
 };
 
 const ITEMS = [
-  { id: "sofa", name: "كنبة فاخرة" },
-  { id: "table", name: "طاولة" },
-  { id: "lights", name: "إضاءة" },
-  { id: "flowers", name: "زهور" },
-  { id: "cake", name: "كيكة" },
-  { id: "arch", name: "قوس زهور" },
+  { id: "sofa", name: "كنبة فاخرة" }, { id: "table", name: "طاولة" },
+  { id: "lights", name: "إضاءة" }, { id: "flowers", name: "زهور" },
+  { id: "cake", name: "كيكة" }, { id: "arch", name: "قوس زهور" },
 ];
 
 export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAction, onLeaveRoom }) {
   const [manage, setManage] = useState(false);
   const [editMode, setEditMode] = useState(false);
   const [name, setName] = useState((room?.title || room?.name || "غرفة Veloura").replace(/[\u{1F300}-\u{1FAFF}]/gu, "").trim());
+  const [joinGems, setJoinGems] = useState(Number(room?.joinGems ?? 50));
+  const [followed, setFollowed] = useState(false);
+  const [joinedMember, setJoinedMember] = useState(false);
+  const [followers, setFollowers] = useState(Number(room?.followers || 1450));
+  const [gemsBalance, setGemsBalance] = useState(() => Number(localStorage.getItem("veloura_gems") || 450));
+
+  const handleFollow = (e) => { e.stopPropagation(); setFollowed(true); setFollowers((f) => f + 1); };
+  const handleJoinWithGems = (e) => {
+    e.stopPropagation();
+    if (joinedMember) return;
+    if (gemsBalance >= joinGems) {
+      const next = gemsBalance - joinGems;
+      setGemsBalance(next);
+      try { localStorage.setItem("veloura_gems", String(next)); } catch {}
+      setJoinedMember(true);
+    }
+  };
 
   return (
     <>
-      <div onClick={() => { setEditMode(false); setManage(true); }} style={{ position: "fixed", top: "14px", left: "14px", zIndex: 800, display: "flex", alignItems: "center", gap: "9px", background: "linear-gradient(135deg, rgba(45,20,78,0.88), rgba(20,9,38,0.94))", backdropFilter: "blur(8px)", border: "1px solid rgba(216,180,254,0.4)", borderRadius: "24px", padding: "6px 13px", cursor: "pointer", boxShadow: "0 4px 16px rgba(0,0,0,0.45)" }}>
-        <div style={{ width: "34px", height: "34px", borderRadius: "50%", background: "rgba(168,85,247,0.28)", border: "1px solid rgba(232,121,249,0.55)", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
-          {room?.cover ? <img src={room.cover} alt="room" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <NeonIcon name="crown" color="#fde047" size={17} />}
+      <div onClick={() => { setEditMode(false); setManage(true); }} style={{ position: "fixed", top: "12px", left: "12px", zIndex: 800, display: "flex", alignItems: "center", gap: "10px", background: "linear-gradient(135deg, rgba(45,20,78,0.9), rgba(20,9,38,0.95))", backdropFilter: "blur(10px)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "16px", padding: "7px 10px", cursor: "pointer", boxShadow: "0 6px 20px rgba(0,0,0,0.5)", direction: "rtl", fontFamily: "sans-serif" }}>
+        <div style={{ width: "44px", height: "44px", borderRadius: "12px", background: "rgba(168,85,247,0.28)", border: "1px solid rgba(232,121,249,0.55)", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+          {room?.cover ? <img src={room.cover} alt="room" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <NeonIcon name="crown" color="#fde047" size={20} />}
         </div>
-        <div>
-          <div style={{ fontSize: "12px", fontWeight: "bold", color: "#fff" }}>{name}</div>
-          <div style={{ fontSize: "10px", color: "#4ade80", fontWeight: "bold" }}>{room?.online || room?.players || 24} منضم • {room?.followers || 1450}</div>
+        <div style={{ minWidth: "78px" }}>
+          <div style={{ fontSize: "13px", fontWeight: "bold", color: "#fff", whiteSpace: "nowrap" }}>{name}</div>
+          <div style={{ fontSize: "10px", color: "#4ade80", fontWeight: "bold", marginTop: "2px" }}>{room?.online || room?.players || 24} منضم • {followers}</div>
         </div>
+        {!followed ? (
+          <button type="button" onClick={handleFollow} style={{ padding: "7px 12px", borderRadius: "12px", background: "linear-gradient(90deg, #a855f7, #7e22ce)", border: "1px solid rgba(240,171,252,0.65)", color: "#fff", fontSize: "11px", fontWeight: "bold", cursor: "pointer", whiteSpace: "nowrap" }}>+ متابعة</button>
+        ) : (
+          <button type="button" onClick={handleJoinWithGems} style={{ padding: "7px 11px", borderRadius: "12px", background: joinedMember ? "rgba(34, 197, 94, 0.25)" : "linear-gradient(90deg, #d946ef, #9333ea)", border: joinedMember ? "1px solid rgba(74, 222, 128, 0.6)" : "1px solid rgba(250, 204, 21, 0.65)", color: joinedMember ? "#4ade80" : "#fde047", fontSize: "11px", fontWeight: "bold", cursor: "pointer", display: "flex", alignItems: "center", gap: "4px", whiteSpace: "nowrap" }}>
+            {joinedMember ? <span>منضم ✓</span> : <><span>انضمام ({joinGems})</span><NeonIcon name="gem" color="#f0abfc" size={13} /></>}
+          </button>
+        )}
       </div>
 
       {manage && (
@@ -59,16 +81,28 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
 
               <div style={{ background: "rgba(45, 20, 78, 0.75)", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "16px", padding: "12px 8px" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", fontSize: "18px", fontWeight: "900", color: "#fde047" }}>
-                  <span>{room?.followers || 1450}</span>
+                  <span>{followers}</span>
                   <NeonIcon name="star" color="#fde047" size={18} />
                 </div>
                 <div style={{ fontSize: "11px", color: "#cbd5e1", marginTop: "4px" }}>المتابعون</div>
               </div>
             </div>
 
-            <div style={{ display: "flex", gap: "8px", marginBottom: "14px" }}>
-              <input value={name} onChange={(e) => setName(e.target.value)} style={{ flex: 1, padding: "10px 12px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.32)", background: "rgba(38, 16, 66, 0.78)", color: "#fff", fontSize: "13px", outline: "none" }} />
-              <button type="button" onClick={() => { if (name.trim()) onUpdateRoomName(name.trim()); setManage(false); }} style={{ padding: "0 16px", borderRadius: "14px", border: "1px solid rgba(232,121,249,0.5)", background: "linear-gradient(90deg, #9333ea, #6b21a8)", color: "#fff", fontWeight: "bold", fontSize: "13px", cursor: "pointer" }}>حفظ</button>
+            <div style={{ marginBottom: "10px" }}>
+              <div style={{ fontSize: "11px", color: "#e9d5ff", marginBottom: "4px" }}>اسم الغرفة</div>
+              <div style={{ display: "flex", gap: "8px" }}>
+                <input value={name} onChange={(e) => setName(e.target.value)} style={{ flex: 1, padding: "10px 12px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.32)", background: "rgba(38, 16, 66, 0.78)", color: "#fff", fontSize: "13px", outline: "none" }} />
+                <button type="button" onClick={() => { if (name.trim()) onUpdateRoomName(name.trim()); setManage(false); }} style={{ padding: "0 16px", borderRadius: "14px", border: "1px solid rgba(232,121,249,0.5)", background: "linear-gradient(90deg, #9333ea, #6b21a8)", color: "#fff", fontWeight: "bold", fontSize: "13px", cursor: "pointer" }}>حفظ</button>
+              </div>
+            </div>
+
+            <div style={{ marginBottom: "14px" }}>
+              <div style={{ fontSize: "11px", color: "#e9d5ff", marginBottom: "5px" }}>قيمة الانضمام بالجواهر (رصيدك: {gemsBalance})</div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "6px" }}>
+                {[0, 25, 50, 100].map((g) => (
+                  <button key={g} type="button" onClick={() => setJoinGems(g)} style={{ padding: "7px 0", borderRadius: "12px", background: joinGems === g ? "linear-gradient(90deg, #9333ea, #6b21a8)" : "rgba(42, 18, 72, 0.78)", border: joinGems === g ? "1px solid #f0abfc" : "1px solid rgba(216,180,254,0.28)", color: "#fde047", fontSize: "11px", fontWeight: "bold", cursor: "pointer" }}>{g === 0 ? "مجاني" : g}</button>
+                ))}
+              </div>
             </div>
 
             <button type="button" onClick={() => { setManage(false); setEditMode(true); }} style={{ width: "100%", padding: "13px", borderRadius: "18px", border: "1px solid rgba(232,121,249,0.55)", background: "linear-gradient(90deg, #a855f7, #7e22ce)", boxShadow: "0 4px 16px rgba(168,85,247,0.45)", color: "#fff", fontWeight: "bold", fontSize: "14px", marginBottom: "10px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
