@@ -25,6 +25,8 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
   const myId = localStorage.getItem("veloura_uid") || "";
   const isOwner = Boolean(room?.isMine || (room?.ownerId && room.ownerId === myId));
   const [manage, setManage] = useState(false);
+  const [visitorHub, setVisitorHub] = useState(false);
+  const [hubTab, setHubTab] = useState("vip");
   const [editMode, setEditMode] = useState(false);
   const [name, setName] = useState((room?.title || room?.name || "غرفة Veloura").replace(/[\u{1F300}-\u{1FAFF}]/gu, "").trim());
   const [joinGems, setJoinGems] = useState(Number(room?.joinGems ?? 50));
@@ -49,7 +51,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
 
   return (
     <>
-      <div style={{ position: "fixed", top: "12px", left: "12px", zIndex: 800, display: "flex", alignItems: "center", gap: "8px" }}><div onClick={() => { if (isOwner) { setEditMode(false); setManage(true); } }} style={{ display: "flex", alignItems: "center", gap: "5px", background: "linear-gradient(135deg, rgba(45,20,78,0.9), rgba(20,9,38,0.95))", backdropFilter: "blur(10px)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "12px", padding: "4px 6px", cursor: isOwner ? "pointer" : "default", boxShadow: "0 6px 20px rgba(0,0,0,0.5)", direction: "ltr", fontFamily: "sans-serif" }}>
+      <div style={{ position: "fixed", top: "12px", left: "12px", zIndex: 1500, display: "flex", alignItems: "center", gap: "8px" }}><div onClick={() => { if (isOwner) { setEditMode(false); setManage(true); } }} style={{ display: "flex", alignItems: "center", gap: "5px", background: "linear-gradient(135deg, rgba(45,20,78,0.9), rgba(20,9,38,0.95))", backdropFilter: "blur(10px)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "12px", padding: "4px 6px", cursor: isOwner ? "pointer" : "default", boxShadow: "0 6px 20px rgba(0,0,0,0.5)", direction: "ltr", fontFamily: "sans-serif" }}>
         <div style={{ width: "32px", height: "32px", borderRadius: "9px", background: "rgba(168,85,247,0.28)", border: "1px solid rgba(232,121,249,0.55)", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
           {room?.cover ? <img src={room.cover} alt="room" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <NeonIcon name="crown" color="#fde047" size={16} />}
         </div>
@@ -96,7 +98,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
               <div style={{ fontSize: "11px", color: "#e9d5ff", marginBottom: "4px" }}>اسم الغرفة</div>
               <div style={{ display: "flex", gap: "8px" }}>
                 <input value={name} onChange={(e) => setName(e.target.value)} style={{ flex: 1, padding: "10px 12px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.32)", background: "rgba(38, 16, 66, 0.78)", color: "#fff", fontSize: "13px", outline: "none" }} />
-                <button type="button" onClick={() => { if (name.trim()) onUpdateRoomName(name.trim()); setManage(false); }} style={{ padding: "0 16px", borderRadius: "14px", border: "1px solid rgba(232,121,249,0.5)", background: "linear-gradient(90deg, #9333ea, #6b21a8)", color: "#fff", fontWeight: "bold", fontSize: "13px", cursor: "pointer" }}>حفظ</button>
+                <button type="button" onClick={() => { if (isOwner) { setEditMode(false); setManage(true); } else { setVisitorHub(true); } }} style={{ padding: "0 16px", borderRadius: "14px", border: "1px solid rgba(232,121,249,0.5)", background: "linear-gradient(90deg, #9333ea, #6b21a8)", color: "#fff", fontWeight: "bold", fontSize: "13px", cursor: "pointer" }}>حفظ</button>
               </div>
             </div>
 
