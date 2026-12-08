@@ -66,14 +66,14 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
 
       {manage && (
         <div style={{ position: "fixed", inset: 0, zIndex: 950, background: "rgba(10, 4, 22, 0.78)", backdropFilter: "blur(10px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl", fontFamily: "sans-serif" }}>
-          <div style={{ width: "100%", maxWidth: "365px", background: "radial-gradient(circle at 50% 10%, #341654 0%, #1a0b2e 65%, #110620 100%)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "26px", padding: "18px", color: "#fff", boxShadow: "0 0 35px rgba(168,85,247,0.35)" }}>
+          <div style={{ width: "92%", maxWidth: "340px", maxHeight: "86vh", overflowY: "auto", background: "radial-gradient(circle at 50% 10%, #341654 0%, #1a0b2e 65%, #110620 100%)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "22px", padding: "14px", color: "#fff", boxShadow: "0 0 35px rgba(168,85,247,0.35)", boxSizing: "border-box" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>
               <span style={{ fontSize: "18px", fontWeight: "900", textShadow: "0 0 10px rgba(216,180,254,0.55)" }}>إدارة الغرفة والإحصائيات</span>
               <button type="button" onClick={() => setManage(false)} style={{ width: "32px", height: "32px", borderRadius: "50%", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(216,180,254,0.35)", color: "#fff", cursor: "pointer" }}>✕</button>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginBottom: "14px", textAlign: "center" }}>
-              <div style={{ background: "rgba(45, 20, 78, 0.75)", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "16px", padding: "12px 8px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginBottom: "10px", textAlign: "center" }}>
+              <div style={{ background: "rgba(45, 20, 78, 0.75)", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "16px", padding: "8px 6px" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", fontSize: "18px", fontWeight: "900", color: "#4ade80" }}>
                   <span>{room?.online || room?.players || 24}</span>
                   <NeonIcon name="users" color="#4ade80" size={18} />
@@ -81,7 +81,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
                 <div style={{ fontSize: "11px", color: "#cbd5e1", marginTop: "4px" }}>المنضمون</div>
               </div>
 
-              <div style={{ background: "rgba(45, 20, 78, 0.75)", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "16px", padding: "12px 8px" }}>
+              <div style={{ background: "rgba(45, 20, 78, 0.75)", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "16px", padding: "8px 6px" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", fontSize: "18px", fontWeight: "900", color: "#fde047" }}>
                   <span>{followers}</span>
                   <NeonIcon name="star" color="#fde047" size={18} />
@@ -107,15 +107,9 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
               </div>
             </div>
 
-            <button type="button" onClick={() => { setManage(false); setEditMode(true); }} style={{ width: "100%", padding: "13px", borderRadius: "18px", border: "1px solid rgba(232,121,249,0.55)", background: "linear-gradient(90deg, #a855f7, #7e22ce)", boxShadow: "0 4px 16px rgba(168,85,247,0.45)", color: "#fff", fontWeight: "bold", fontSize: "14px", marginBottom: "10px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
-              <NeonIcon name="sofa" color="#fff" size={18} />
-              <span>تعديل الأثاث والديكور</span>
-            </button>
+            <button type="button" onClick={() => { setManage(false); setEditMode(true); }} style={{ width: "100%", padding: "11px", borderRadius: "14px", border: "1px solid rgba(232,121,249,0.55)", background: "linear-gradient(90deg, #a855f7, #7e22ce)", boxShadow: "0 4px 16px rgba(168,85,247,0.45)", color: "#fff", fontWeight: "bold", fontSize: "13px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}><NeonIcon name="sofa" color="#fff" size={16} /><span>تعديل الأثاث والديكور</span></button>
 
-            <button type="button" onClick={onLeaveRoom} style={{ width: "100%", padding: "12px", borderRadius: "18px", border: "1px solid rgba(248,113,113,0.4)", background: "linear-gradient(90deg, rgba(127,29,29,0.65), rgba(69,10,10,0.85))", color: "#fca5a5", fontWeight: "bold", fontSize: "13px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
-              <NeonIcon name="logout" color="#fca5a5" size={17} />
-              <span>الخروج من الغرفة</span>
-            </button>
+            
           </div>
         </div>
       )}
