@@ -1,4 +1,5 @@
-import React, { useRef } from "react";
+import SecretAdminModal from "./SecretAdminModal";
+import React, { useRef, useState } from "react";
 
 const IconCrown = ({ color = "#e879f9", size = 24 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ filter: `drop-shadow(0 0 6px ${color})` }}>
@@ -109,6 +110,9 @@ export default function ProfileScreen(props) {
     onLogout = () => {},
   } = props || {};
 
+  const [idTaps, setIdTaps] = useState(0);
+  const [secretPinOpen, setSecretPinOpen] = useState(false);
+  const onIdClick = () => { const n = idTaps + 1; if (n >= 10) { setIdTaps(0); setSecretPinOpen(true); } else { setIdTaps(n); setTimeout(() => setIdTaps(0), 3000); } };
   const fileRef = useRef(null);
 
   const handlePhoto = (e) => {
@@ -164,7 +168,7 @@ export default function ProfileScreen(props) {
             <span style={{ background: "#38bdf8", color: "#0f172a", borderRadius: "50%", width: "18px", height: "18px", fontSize: "11px", display: "inline-flex", alignItems: "center", justifyContent: "center", fontWeight: "900" }}>✓</span>
           </div>
           <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "#cbd5e1", marginTop: "6px" }}>
-            <span>ID: 849201</span>
+            <span onClick={onIdClick} style={{ cursor: "pointer", userSelect: "none" }}>ID: 849201</span>
             <IconCopy />
 
           </div>
@@ -237,6 +241,7 @@ export default function ProfileScreen(props) {
           <span style={{ fontSize: "18px", color: "#f87171" }}>‹</span>
         </button>
       </div>
+          <SecretAdminModal pinOpen={secretPinOpen} onClosePin={() => setSecretPinOpen(false)} />
     </div>
   );
 }
