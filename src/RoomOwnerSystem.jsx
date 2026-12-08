@@ -22,6 +22,8 @@ const ITEMS = [
 ];
 
 export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAction, onLeaveRoom }) {
+  const myId = localStorage.getItem("veloura_uid") || "";
+  const isOwner = Boolean(room?.isMine || (room?.ownerId && room.ownerId === myId));
   const [manage, setManage] = useState(false);
   const [editMode, setEditMode] = useState(false);
   const [name, setName] = useState((room?.title || room?.name || "غرفة Veloura").replace(/[\u{1F300}-\u{1FAFF}]/gu, "").trim());
@@ -47,7 +49,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
 
   return (
     <>
-      <div onClick={() => { setEditMode(false); setManage(true); }} style={{ position: "fixed", top: "12px", left: "12px", zIndex: 800, display: "flex", alignItems: "center", gap: "5px", background: "linear-gradient(135deg, rgba(45,20,78,0.9), rgba(20,9,38,0.95))", backdropFilter: "blur(10px)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "12px", padding: "4px 6px", cursor: "pointer", boxShadow: "0 6px 20px rgba(0,0,0,0.5)", direction: "ltr", fontFamily: "sans-serif" }}>
+      <div onClick={() => { if (isOwner) { setEditMode(false); setManage(true); } }} style={{ position: "fixed", top: "12px", left: "12px", zIndex: 800, display: "flex", alignItems: "center", gap: "5px", background: "linear-gradient(135deg, rgba(45,20,78,0.9), rgba(20,9,38,0.95))", backdropFilter: "blur(10px)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "12px", padding: "4px 6px", cursor: isOwner ? "pointer" : "default", boxShadow: "0 6px 20px rgba(0,0,0,0.5)", direction: "ltr", fontFamily: "sans-serif" }}>
         <div style={{ width: "32px", height: "32px", borderRadius: "9px", background: "rgba(168,85,247,0.28)", border: "1px solid rgba(232,121,249,0.55)", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
           {room?.cover ? <img src={room.cover} alt="room" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <NeonIcon name="crown" color="#fde047" size={16} />}
         </div>
@@ -64,7 +66,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
         </div>
       </div>
 
-      {manage && (
+      {isOwner && manage && (
         <div style={{ position: "fixed", inset: 0, zIndex: 950, background: "rgba(10, 4, 22, 0.78)", backdropFilter: "blur(10px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl", fontFamily: "sans-serif" }}>
           <div style={{ width: "92%", maxWidth: "340px", maxHeight: "86vh", overflowY: "auto", background: "radial-gradient(circle at 50% 10%, #341654 0%, #1a0b2e 65%, #110620 100%)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "22px", padding: "14px", color: "#fff", boxShadow: "0 0 35px rgba(168,85,247,0.35)", boxSizing: "border-box" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>
@@ -114,7 +116,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
         </div>
       )}
 
-      {editMode && (
+      {isOwner && editMode && (
         <div style={{ position: "fixed", bottom: "12px", left: "50%", transform: "translateX(-50%)", zIndex: 920, width: "92%", maxWidth: "540px", background: "rgba(22, 9, 43, 0.94)", backdropFilter: "blur(12px)", border: "1.5px solid rgba(216,180,254,0.4)", borderRadius: "20px", padding: "12px", color: "#fff", direction: "rtl", fontFamily: "sans-serif", boxShadow: "0 10px 30px rgba(0,0,0,0.6)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
             <span style={{ fontSize: "13px", fontWeight: "bold", color: "#f0abfc" }}>أدوات الأثاث والديكور</span>

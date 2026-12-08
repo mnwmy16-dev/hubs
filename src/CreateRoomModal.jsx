@@ -34,9 +34,10 @@ export default function CreateRoomModal({ onClose, onCreate }) {
   };
 
   const handleSubmit = (e) => {
+    const myId = localStorage.getItem("veloura_uid") || (() => { const id = "u_" + Date.now(); localStorage.setItem("veloura_uid", id); return id; })();
     e.preventDefault();
     const chosen = WORLDS.find((w) => w.id === type) || WORLDS[0];
-    if (onCreate) onCreate({ id: "room_" + Date.now(), name: name.trim() || chosen.label, type, players: 1, maxPlayers, cover, joinGems: Number(joinGems) || 0 });
+    if (onCreate) onCreate({ id: "room_" + Date.now(), name: name.trim() || chosen.label, type, players: 1, maxPlayers, cover, ownerId: myId, isMine: true, joinGems: Number(joinGems) || 0 });
   };
 
   return (
