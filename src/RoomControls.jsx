@@ -178,7 +178,7 @@ export default function RoomControls({ nearChair, onSit, onAnim, onJump, onPunch
                     <button
                       key={q.id}
                       type="button"
-                      onClick={() => onUpdateSettings({ ...settings, quality: q.id })}
+                      onPointerDown={() => onUpdateSettings({ ...settings, quality: q.id })} onClick={() => onUpdateSettings({ ...settings, quality: q.id })}
                       style={{ padding: "8px 4px", borderRadius: "11px", background: active ? "linear-gradient(90deg, #9333ea, #6b21a8)" : "rgba(26, 11, 46, 0.8)", border: active ? "1.5px solid #f0abfc" : "1px solid rgba(216,180,254,0.28)", color: active ? "#fff" : "#cbd5e1", fontSize: "12px", fontWeight: "bold", cursor: "pointer" }}
                     >
                       {q.label}

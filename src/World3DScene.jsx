@@ -7,6 +7,7 @@ import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
 
 export default function World3DScene({ roomType = 'island', gender = 'male', actionEvent, onNearChairChange, onLoadProgress, furnitureEvent, settings = { sensitivity: 5, runSensitivity: 5, quality: 'high' } }) {
   const mountRef = useRef(null);
+  const rendererRef = useRef(null);
   const playerRef = useRef(null);
   const groundRef = useRef([]);
 
@@ -39,6 +40,26 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
   const camTouchId = useRef(null);
   const joyCenter = useRef({ x: 0, y: 0 });
   const lastCamPos = useRef({ x: 0, y: 0 });
+
+  
+  useEffect(() => {
+    const r = rendererRef.current;
+    if (!r) return;
+    const dpr = window.devicePixelRatio || 1;
+    if (settings.quality === "high") {
+      r.setPixelRatio(Math.min(dpr, 2));
+      r.shadowMap.enabled = true;
+      r.toneMappingExposure = 1.15;
+    } else if (settings.quality === "med") {
+      r.setPixelRatio(1);
+      r.shadowMap.enabled = false;
+      r.toneMappingExposure = 1.0;
+    } else {
+      r.setPixelRatio(0.65);
+      r.shadowMap.enabled = false;
+      r.toneMappingExposure = 0.85;
+    }
+  }, [settings.quality]);
 
   useEffect(() => {
     sensRef.current = settings.sensitivity || 5;
@@ -86,6 +107,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
 
     const renderer = window.__vRenderer || (window.__vRenderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "default" }));
     renderer.setSize(window.innerWidth, window.innerHeight);
+    rendererRef.current = renderer;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, settings.quality === 'high' ? 2 : 1));
     renderer.shadowMap.enabled = settings.quality === "high";
     renderer.shadowMap.autoUpdate = false;
