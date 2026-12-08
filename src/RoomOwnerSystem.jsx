@@ -45,20 +45,20 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
 
   return (
     <>
-      <div onClick={() => { setEditMode(false); setManage(true); }} style={{ position: "fixed", top: "12px", left: "12px", zIndex: 800, display: "flex", alignItems: "center", gap: "6px", background: "linear-gradient(135deg, rgba(45,20,78,0.9), rgba(20,9,38,0.95))", backdropFilter: "blur(10px)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "12px", padding: "4px 8px", cursor: "pointer", boxShadow: "0 6px 20px rgba(0,0,0,0.5)", direction: "ltr", fontFamily: "sans-serif" }}>
+      <div onClick={() => { setEditMode(false); setManage(true); }} style={{ position: "fixed", top: "12px", left: "12px", zIndex: 800, display: "flex", alignItems: "center", gap: "5px", background: "linear-gradient(135deg, rgba(45,20,78,0.9), rgba(20,9,38,0.95))", backdropFilter: "blur(10px)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "12px", padding: "4px 6px", cursor: "pointer", boxShadow: "0 6px 20px rgba(0,0,0,0.5)", direction: "ltr", fontFamily: "sans-serif" }}>
         <div style={{ width: "32px", height: "32px", borderRadius: "9px", background: "rgba(168,85,247,0.28)", border: "1px solid rgba(232,121,249,0.55)", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
           {room?.cover ? <img src={room.cover} alt="room" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <NeonIcon name="crown" color="#fde047" size={16} />}
         </div>
         {!followed ? (
-          <button type="button" onClick={handleFollow} style={{ padding: "4px 9px", borderRadius: "9px", background: "linear-gradient(90deg, #a855f7, #7e22ce)", border: "1px solid rgba(240,171,252,0.65)", color: "#fff", fontSize: "10px", fontWeight: "bold", cursor: "pointer", whiteSpace: "nowrap" }}>+ متابعة</button>
+          <button type="button" onClick={handleFollow} style={{ padding: "4px 7px", borderRadius: "9px", background: "linear-gradient(90deg, #a855f7, #7e22ce)", border: "1px solid rgba(240,171,252,0.65)", color: "#fff", fontSize: "10px", fontWeight: "bold", cursor: "pointer", whiteSpace: "nowrap" }}>+ متابعة</button>
         ) : (
           <button type="button" onClick={handleJoinWithGems} style={{ padding: "4px 8px", borderRadius: "9px", background: joinedMember ? "rgba(34, 197, 94, 0.25)" : "linear-gradient(90deg, #d946ef, #9333ea)", border: joinedMember ? "1px solid rgba(74, 222, 128, 0.6)" : "1px solid rgba(250, 204, 21, 0.65)", color: joinedMember ? "#4ade80" : "#fde047", fontSize: "10px", fontWeight: "bold", cursor: "pointer", display: "flex", alignItems: "center", gap: "4px", whiteSpace: "nowrap" }}>
             {joinedMember ? <span>منضم ✓</span> : <><span>انضمام ({joinGems})</span><NeonIcon name="gem" color="#f0abfc" size={13} /></>}
           </button>
         )}
-        <div style={{ minWidth: "58px", textAlign: "right", direction: "rtl" }}>
-          <div style={{ fontSize: "11px", fontWeight: "bold", color: "#fff", whiteSpace: "nowrap" }}>{name}</div>
-          <div style={{ fontSize: "9px", color: "#4ade80", fontWeight: "bold", marginTop: "2px" }}>{room?.online || room?.players || 24} منضم • {followers}</div>
+        <div style={{ maxWidth: "92px", overflow: "hidden", textAlign: "right", direction: "rtl" }}>
+          <div style={{ fontSize: "11px", fontWeight: "bold", color: "#fff", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{name}</div>
+          <div style={{ fontSize: "9px", color: "#4ade80", fontWeight: "bold", marginTop: "2px" }}>{room?.online || room?.players || 24} • {followers}</div>
         </div>
       </div>
 
