@@ -41,7 +41,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
       setGemsBalance(next);
       try { localStorage.setItem("veloura_gems", String(next)); } catch {}
       setJoinedMember(true);
-      setTimeout(() => setHideJoinBtn(true), 30000);
+      setTimeout(() => setHideJoinBtn(true), 5000);
     }
   };
 
