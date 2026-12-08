@@ -1,3 +1,4 @@
+import { buildRealisticInteriorAndAvatar } from "./villaRealism";
 import * as THREE from "three";
 
 export function syncLuxuryVilla(scene, loader, roomType, groundRef, playerRef) {
@@ -69,6 +70,7 @@ export function syncLuxuryVilla(scene, loader, roomType, groundRef, playerRef) {
     }
 
     sc.add(v);
+    buildRealisticInteriorAndAvatar(sc, v, groundRef, playerRef);
 
     const yardGroup = new THREE.Group();
     yardGroup.name = "__villa_yard_barrier";
@@ -142,32 +144,7 @@ export function syncLuxuryVilla(scene, loader, roomType, groundRef, playerRef) {
       saveCfg();
     };
 
-    const oldBar = document.getElementById("__yard_ctrl_bar");
-    if (oldBar) oldBar.remove();
-
-    const bar = document.createElement("div");
-    bar.id = "__yard_ctrl_bar";
-    bar.style.cssText = "position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;background:rgba(15,23,42,0.86);padding:6px 8px;border-radius:14px;border:1px solid rgba(255,255,255,0.22);backdrop-filter:blur(6px);max-width:92vw;";
-    const mkBtn = (txt, bg, fn) => {
-      const b = document.createElement("button");
-      b.textContent = txt;
-      b.style.cssText = `background:${bg};color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:5px 8px;font-size:11px;font-weight:bold;cursor:pointer;`;
-      b.onclick = fn;
-      return b;
-    };
-    bar.appendChild(mkBtn("حجم البيت +", "#7c3aed", () => adjustAll(0, 0, 0, 0, 0.12)));
-    bar.appendChild(mkBtn("حجم البيت -", "#7c3aed", () => adjustAll(0, 0, 0, 0, -0.12)));
-    bar.appendChild(mkBtn("تدوير البيت 🔄", "#0369a1", () => adjustAll(0, 0, Math.PI / 8, 0, 0)));
-    bar.appendChild(mkBtn("تقديم البيت ⬆️", "#0369a1", () => adjustAll(0, 0, 0, -2, 0)));
-    bar.appendChild(mkBtn("إرجاع البيت ⬇️", "#0369a1", () => adjustAll(0, 0, 0, 2, 0)));
-    bar.appendChild(mkBtn("أرضية ⬆️", "#1e293b", () => adjustAll(0.25, 0, 0, 0, 0)));
-    bar.appendChild(mkBtn("أرضية ⬇️", "#1e293b", () => adjustAll(-0.25, 0, 0, 0, 0)));
-    bar.appendChild(mkBtn("أرضية +", "#1e293b", () => adjustAll(0, 0.15, 0, 0, 0)));
-    bar.appendChild(mkBtn("أرضية -", "#1e293b", () => adjustAll(0, -0.15, 0, 0, 0)));
-    bar.appendChild(mkBtn("حفظ وإخفاء ✅", "#15803d", () => { saveCfg(); bar.remove(); }));
-    document.body.appendChild(bar);
-
-    if (playerRef?.current) {
+        if (playerRef?.current) {
       playerRef.current.position.set(-90, (saved?.yy ?? floorY) + 0.15, 22);
     }
   });
