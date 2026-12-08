@@ -27,6 +27,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
   const [manage, setManage] = useState(false);
   const [visitorHub, setVisitorHub] = useState(false);
   const [hubTab, setHubTab] = useState("vip");
+  
   const [editMode, setEditMode] = useState(false);
   const [name, setName] = useState((room?.title || room?.name || "غرفة Veloura").replace(/[\u{1F300}-\u{1FAFF}]/gu, "").trim());
   const [joinGems, setJoinGems] = useState(Number(room?.joinGems ?? 50));
@@ -35,6 +36,10 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
   const [hideJoinBtn, setHideJoinBtn] = useState(false);
   const [followers, setFollowers] = useState(Number(room?.followers || 1450));
   const [gemsBalance, setGemsBalance] = useState(() => Number(localStorage.getItem("veloura_gems") || 450));
+  const myName = localStorage.getItem("veloura_name") || "أنت";
+  const myPic = localStorage.getItem("veloura_pic") || "data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 80 80%22><rect width=%2280%22 height=%2280%22 rx=%2240%22 fill=%22%233b0764%22/><circle cx=%2240%22 cy=%2230%22 r=%2214%22 fill=%22%23f0abfc%22/><path d=%22M16 70c4-15 44-15 48 0%22 fill=%22%23c084fc%22/></svg>";
+  const realJoined = joinedMember ? [{ name: myName, role: "نشط الآن في الغرفة", lvl: "VIP", color: "#4ade80", img: myPic }] : [];
+  const realFollowers = followed ? [{ name: myName, img: myPic }] : [];
 
   const handleFollow = (e) => { e.stopPropagation(); setFollowed(true); setFollowers((f) => f + 1); };
   const handleJoinWithGems = (e) => {
@@ -51,7 +56,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
 
   return (
     <>
-      <div style={{ position: "fixed", top: "12px", left: "12px", zIndex: 1500, display: "flex", alignItems: "center", gap: "8px" }}><div onClick={() => { if (isOwner) { setEditMode(false); setManage(true); } }} style={{ display: "flex", alignItems: "center", gap: "5px", background: "linear-gradient(135deg, rgba(45,20,78,0.9), rgba(20,9,38,0.95))", backdropFilter: "blur(10px)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "12px", padding: "4px 6px", cursor: isOwner ? "pointer" : "default", boxShadow: "0 6px 20px rgba(0,0,0,0.5)", direction: "ltr", fontFamily: "sans-serif" }}>
+      <div style={{ position: "fixed", top: "12px", left: "12px", zIndex: 1500, display: "flex", alignItems: "center", gap: "8px" }}><div onClick={() => { if (isOwner) { setEditMode(false); setManage(true); } else { setVisitorHub(true); } }} style={{ display: "flex", alignItems: "center", gap: "5px", background: "linear-gradient(135deg, rgba(45,20,78,0.9), rgba(20,9,38,0.95))", backdropFilter: "blur(10px)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "12px", padding: "4px 6px", cursor: isOwner ? "pointer" : "default", boxShadow: "0 6px 20px rgba(0,0,0,0.5)", direction: "ltr", fontFamily: "sans-serif" }}>
         <div style={{ width: "32px", height: "32px", borderRadius: "9px", background: "rgba(168,85,247,0.28)", border: "1px solid rgba(232,121,249,0.55)", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
           {room?.cover ? <img src={room.cover} alt="room" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <NeonIcon name="crown" color="#fde047" size={16} />}
         </div>
@@ -86,15 +91,13 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
             </div>
             {hubTab === "vip" && (
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                <div style={{ fontSize: "11px", color: "#fde047", fontWeight: "bold" }}>صور وأسماء المميزين النشطين دائماً</div>
-                {[
-                  { name: "سارة الملكية", role: "نشطة دائماً في الغرفة", lvl: "VIP 9", color: "#e879f9" },
-                  { name: "أمير الليل", role: "تفاعل يومي مستمر", lvl: "VIP 7", color: "#facc15" },
-                  { name: "ليان النور", role: "من أقدم المتفاعلين", lvl: "VIP 6", color: "#38bdf8" }
-                ].map((u, i) => (
+                <div style={{ fontSize: "11px", color: "#fde047", fontWeight: "bold" }}>المميزون النشطون دائماً في الغرفة</div>
+                {realJoined.length === 0 ? (
+                  <div style={{ textAlign: "center", padding: "22px 10px", color: "#cbd5e1", fontSize: "12px", background: "rgba(45, 20, 78, 0.5)", borderRadius: "14px", border: "1px dashed rgba(216,180,254,0.3)" }}>لا يوجد مميزون نشطون حالياً — انضم للغرفة لتظهر هنا</div>
+                ) : realJoined.map((u, i) => (
                   <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "rgba(65,30,105,0.72)", border: "1px solid rgba(250,204,21,0.45)", borderRadius: "14px", padding: "8px 10px" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                      <img src={"data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 80 80%22><rect width=%2280%22 height=%2280%22 rx=%2240%22 fill=%22%233b0764%22/><circle cx=%2240%22 cy=%2230%22 r=%2214%22 fill=%22%23f0abfc%22/><path d=%22M16 70c4-15 44-15 48 0%22 fill=%22%23c084fc%22/></svg>"} alt={u.name} style={{ width: "40px", height: "40px", borderRadius: "50%", border: "2px solid " + u.color }} />
+                      <img src={u.img} alt={u.name} style={{ width: "40px", height: "40px", borderRadius: "50%", objectFit: "cover", border: "2px solid #facc15" }} />
                       <div><div style={{ fontSize: "13px", fontWeight: "bold" }}>{u.name}</div><div style={{ fontSize: "10px", color: "#cbd5e1" }}>{u.role}</div></div>
                     </div>
                     <span style={{ padding: "3px 8px", borderRadius: "10px", background: "rgba(250,204,21,0.2)", color: "#fde047", fontSize: "10px", fontWeight: "bold" }}>{u.lvl}</span>
@@ -104,11 +107,13 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
             )}
             {hubTab === "joined" && (
               <div style={{ display: "flex", flexDirection: "column", gap: "7px" }}>
-                {["سارة الملكية", "أمير الليل", "يوسف البغدادي", "مريم الهدى"].map((n, i) => (
+                {realJoined.length === 0 ? (
+                  <div style={{ textAlign: "center", padding: "22px 10px", color: "#cbd5e1", fontSize: "12px", background: "rgba(45, 20, 78, 0.5)", borderRadius: "14px", border: "1px dashed rgba(216,180,254,0.3)" }}>لا يوجد منضمون حالياً</div>
+                ) : realJoined.map((u, i) => (
                   <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "rgba(45, 20, 78, 0.72)", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "13px", padding: "7px 10px" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "9px" }}>
-                      <img src={"data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 80 80%22><rect width=%2280%22 height=%2280%22 rx=%2240%22 fill=%22%233b0764%22/><circle cx=%2240%22 cy=%2230%22 r=%2214%22 fill=%22%23f0abfc%22/><path d=%22M16 70c4-15 44-15 48 0%22 fill=%22%23c084fc%22/></svg>"} alt={n} style={{ width: "34px", height: "34px", borderRadius: "50%", border: "1.5px solid #4ade80" }} />
-                      <span style={{ fontSize: "12px", fontWeight: "bold" }}>{n}</span>
+                      <img src={u.img} alt={u.name} style={{ width: "34px", height: "34px", borderRadius: "50%", objectFit: "cover", border: "1.5px solid #4ade80" }} />
+                      <span style={{ fontSize: "12px", fontWeight: "bold" }}>{u.name}</span>
                     </div>
                     <span style={{ fontSize: "10px", color: "#4ade80", fontWeight: "bold" }}>منضم</span>
                   </div>
@@ -117,11 +122,13 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
             )}
             {hubTab === "followers" && (
               <div style={{ display: "flex", flexDirection: "column", gap: "7px" }}>
-                {["ليان النور", "كرار العراقي", "نور الزهراء", "علي السلطان"].map((n, i) => (
+                {realFollowers.length === 0 ? (
+                  <div style={{ textAlign: "center", padding: "22px 10px", color: "#cbd5e1", fontSize: "12px", background: "rgba(45, 20, 78, 0.5)", borderRadius: "14px", border: "1px dashed rgba(216,180,254,0.3)" }}>لا يوجد متابعون حالياً</div>
+                ) : realFollowers.map((u, i) => (
                   <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "rgba(45, 20, 78, 0.72)", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "13px", padding: "7px 10px" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "9px" }}>
-                      <img src={"data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 80 80%22><rect width=%2280%22 height=%2280%22 rx=%2240%22 fill=%22%233b0764%22/><circle cx=%2240%22 cy=%2230%22 r=%2214%22 fill=%22%23f0abfc%22/><path d=%22M16 70c4-15 44-15 48 0%22 fill=%22%23c084fc%22/></svg>"} alt={n} style={{ width: "34px", height: "34px", borderRadius: "50%", border: "1.5px solid #e879f9" }} />
-                      <span style={{ fontSize: "12px", fontWeight: "bold" }}>{n}</span>
+                      <img src={u.img} alt={u.name} style={{ width: "34px", height: "34px", borderRadius: "50%", objectFit: "cover", border: "1.5px solid #e879f9" }} />
+                      <span style={{ fontSize: "12px", fontWeight: "bold" }}>{u.name}</span>
                     </div>
                     <span style={{ fontSize: "10px", color: "#f0abfc", fontWeight: "bold" }}>متابع</span>
                   </div>
@@ -183,26 +190,26 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
       )}
 
       {isOwner && editMode && (
-        <div style={{ position: "fixed", bottom: "12px", left: "50%", transform: "translateX(-50%)", zIndex: 920, width: "92%", maxWidth: "540px", background: "rgba(22, 9, 43, 0.94)", backdropFilter: "blur(12px)", border: "1.5px solid rgba(216,180,254,0.4)", borderRadius: "20px", padding: "12px", color: "#fff", direction: "rtl", fontFamily: "sans-serif", boxShadow: "0 10px 30px rgba(0,0,0,0.6)" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-            <span style={{ fontSize: "13px", fontWeight: "bold", color: "#f0abfc" }}>أدوات الأثاث والديكور</span>
-            <button type="button" onClick={() => setEditMode(false)} style={{ background: "rgba(168,85,247,0.35)", border: "1px solid rgba(232,121,249,0.5)", color: "#fff", padding: "4px 12px", borderRadius: "12px", fontSize: "10px", fontWeight: "bold", cursor: "pointer" }}>إنهاء</button>
+        <div style={{ position: "fixed", bottom: "74px", left: "50%", transform: "translateX(-50%)", zIndex: 1200, width: "64%", maxWidth: "330px", background: "rgba(22, 9, 43, 0.92)", backdropFilter: "blur(10px)", border: "1px solid rgba(216,180,254,0.45)", borderRadius: "16px", padding: "8px 10px", color: "#fff", direction: "rtl", fontFamily: "sans-serif", boxShadow: "0 8px 24px rgba(0,0,0,0.6)" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
+            <span style={{ fontSize: "11px", fontWeight: "bold", color: "#f0abfc" }}>الأثاث والديكور</span>
+            <button type="button" onClick={() => setEditMode(false)} style={{ background: "linear-gradient(90deg, #9333ea, #6b21a8)", border: "1px solid #f0abfc", color: "#fff", padding: "2px 10px", borderRadius: "10px", fontSize: "10px", fontWeight: "bold", cursor: "pointer" }}>إنهاء</button>
           </div>
-          <div style={{ display: "flex", gap: "7px", overflowX: "auto", marginBottom: "9px", paddingBottom: "2px" }}>
+          <div style={{ display: "flex", gap: "5px", overflowX: "auto", marginBottom: "6px", paddingBottom: "2px" }}>
             {ITEMS.map((it) => (
-              <button key={it.id} type="button" onClick={() => onFurnitureAction({ type: "add", item: it.id, name: it.name, id: Date.now() })} style={{ minWidth: "70px", background: "rgba(45, 20, 78, 0.8)", border: "1px solid rgba(216,180,254,0.3)", borderRadius: "12px", padding: "7px 4px", color: "#fff", fontSize: "11px", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}>
-                <NeonIcon name={it.id} color="#e879f9" size={18} />
+              <button key={it.id} type="button" onClick={() => onFurnitureAction({ type: "add", item: it.id, name: it.name, id: Date.now() })} style={{ minWidth: "54px", background: "rgba(45, 20, 78, 0.85)", border: "1px solid rgba(216,180,254,0.3)", borderRadius: "10px", padding: "5px 3px", color: "#fff", fontSize: "9px", display: "flex", flexDirection: "column", alignItems: "center", gap: "3px", cursor: "pointer", flexShrink: 0 }}>
+                <NeonIcon name={it.id} color="#e879f9" size={14} />
                 <span>{it.name}</span>
               </button>
             ))}
           </div>
-          <div style={{ display: "flex", justifyContent: "center", gap: "6px", flexWrap: "wrap" }}>
-            <button type="button" onClick={() => onFurnitureAction({ type: "move", dx: 0.6, dz: 0, id: Date.now() })} style={{ padding: "5px 10px", borderRadius: "10px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(53,24,88,0.8)", color: "#fff", fontSize: "11px", cursor: "pointer" }}>يمين</button>
-            <button type="button" onClick={() => onFurnitureAction({ type: "move", dx: 0, dz: 0.6, id: Date.now() })} style={{ padding: "5px 10px", borderRadius: "10px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(53,24,88,0.8)", color: "#fff", fontSize: "11px", cursor: "pointer" }}>أمام</button>
-            <button type="button" onClick={() => onFurnitureAction({ type: "move", dx: -0.6, dz: 0, id: Date.now() })} style={{ padding: "5px 10px", borderRadius: "10px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(53,24,88,0.8)", color: "#fff", fontSize: "11px", cursor: "pointer" }}>يسار</button>
-            <button type="button" onClick={() => onFurnitureAction({ type: "move", dx: 0, dz: -0.6, id: Date.now() })} style={{ padding: "5px 10px", borderRadius: "10px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(53,24,88,0.8)", color: "#fff", fontSize: "11px", cursor: "pointer" }}>خلف</button>
-            <button type="button" onClick={() => onFurnitureAction({ type: "rotate", id: Date.now() })} style={{ padding: "5px 10px", borderRadius: "10px", border: "1px solid rgba(250,204,21,0.4)", background: "rgba(120,53,15,0.6)", color: "#fde047", fontSize: "11px", cursor: "pointer" }}>تدوير</button>
-            <button type="button" onClick={() => onFurnitureAction({ type: "delete", id: Date.now() })} style={{ padding: "5px 10px", borderRadius: "10px", border: "1px solid rgba(248,113,113,0.45)", background: "rgba(127,29,29,0.7)", color: "#fca5a5", fontSize: "11px", cursor: "pointer" }}>حذف</button>
+          <div style={{ display: "flex", justifyContent: "center", gap: "4px", flexWrap: "wrap" }}>
+            <button type="button" onClick={() => onFurnitureAction({ type: "move", dx: 0.6, dz: 0, id: Date.now() })} style={{ padding: "3px 7px", borderRadius: "8px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(53,24,88,0.85)", color: "#fff", fontSize: "10px", cursor: "pointer" }}>يمين</button>
+            <button type="button" onClick={() => onFurnitureAction({ type: "move", dx: 0, dz: 0.6, id: Date.now() })} style={{ padding: "3px 7px", borderRadius: "8px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(53,24,88,0.85)", color: "#fff", fontSize: "10px", cursor: "pointer" }}>أمام</button>
+            <button type="button" onClick={() => onFurnitureAction({ type: "move", dx: -0.6, dz: 0, id: Date.now() })} style={{ padding: "3px 7px", borderRadius: "8px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(53,24,88,0.85)", color: "#fff", fontSize: "10px", cursor: "pointer" }}>يسار</button>
+            <button type="button" onClick={() => onFurnitureAction({ type: "move", dx: 0, dz: -0.6, id: Date.now() })} style={{ padding: "3px 7px", borderRadius: "8px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(53,24,88,0.85)", color: "#fff", fontSize: "10px", cursor: "pointer" }}>خلف</button>
+            <button type="button" onClick={() => onFurnitureAction({ type: "rotate", id: Date.now() })} style={{ padding: "3px 7px", borderRadius: "8px", border: "1px solid rgba(250,204,21,0.45)", background: "rgba(120,53,15,0.65)", color: "#fde047", fontSize: "10px", cursor: "pointer" }}>تدوير</button>
+            <button type="button" onClick={() => onFurnitureAction({ type: "delete", id: Date.now() })} style={{ padding: "3px 7px", borderRadius: "8px", border: "1px solid rgba(248,113,113,0.45)", background: "rgba(127,29,29,0.75)", color: "#fca5a5", fontSize: "10px", cursor: "pointer" }}>حذف</button>
           </div>
         </div>
       )}
