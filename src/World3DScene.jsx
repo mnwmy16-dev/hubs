@@ -44,21 +44,25 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
   
   useEffect(() => {
     const r = rendererRef.current;
-    if (!r) return;
+    const el = mountRef.current;
+    if (!r || !el) return;
+    const w = el.clientWidth || window.innerWidth;
+    const h = el.clientHeight || window.innerHeight;
     const dpr = window.devicePixelRatio || 1;
     if (settings.quality === "high") {
       r.setPixelRatio(Math.min(dpr, 2));
       r.shadowMap.enabled = true;
-      r.toneMappingExposure = 1.15;
+      r.toneMappingExposure = 1.25;
     } else if (settings.quality === "med") {
-      r.setPixelRatio(1);
+      r.setPixelRatio(0.85);
       r.shadowMap.enabled = false;
       r.toneMappingExposure = 1.0;
     } else {
-      r.setPixelRatio(0.65);
+      r.setPixelRatio(0.42);
       r.shadowMap.enabled = false;
-      r.toneMappingExposure = 0.85;
+      r.toneMappingExposure = 0.78;
     }
+    r.setSize(w, h, false);
   }, [settings.quality]);
 
   useEffect(() => {
