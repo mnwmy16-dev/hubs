@@ -93,11 +93,21 @@ export default function MainAppScreens({ onJoinRoom }) {
         <ProfileScreen username={userName} setUsername={setUserName} pic={profilePic} setPic={setProfilePic} coins={coins} setCoins={setCoins} onEditAvatar={() => setTab("avatar")} onLogout={() => setLoggedIn(false)} />
       )}
 
-      <div style={ui.navBar}>
-        <button style={ui.navItem(tab === "rooms")} onClick={() => setTab("rooms")}><span>الغرف</span></button>
-        <button style={ui.navItem(tab === "avatar")} onClick={() => setTab("avatar")}><span>الشخصيات</span></button>
-        <button style={ui.navItem(tab === "chat")} onClick={() => setTab("chat")}><span>الرسائل</span></button>
-        <button style={ui.navItem(tab === "profile")} onClick={() => setTab("profile")}><span>ملفي</span></button>
+      <div style={{ position: "fixed", bottom: 0, left: 0, right: 0, height: "68px", background: "rgba(22, 9, 43, 0.92)", backdropFilter: "blur(14px)", borderTop: "1px solid rgba(216, 180, 254, 0.25)", display: "flex", justifyContent: "space-around", alignItems: "center", zIndex: 50, boxShadow: "0 -6px 24px rgba(0,0,0,0.5)", direction: "rtl" }}>
+        {[
+          { id: "rooms", label: "الغرف", d: "M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" },
+          { id: "avatar", label: "الشخصيات", d: "M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" },
+          { id: "chat", label: "الرسائل", d: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" },
+          { id: "profile", label: "ملفي", d: "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" },
+        ].map((t) => {
+          const active = tab === t.id;
+          return (
+            <button key={t.id} onClick={() => setTab(t.id)} style={{ background: active ? "rgba(168,85,247,0.22)" : "transparent", border: active ? "1px solid rgba(216,180,254,0.35)" : "1px solid transparent", borderRadius: "14px", padding: "6px 14px", display: "flex", flexDirection: "column", alignItems: "center", gap: "3px", color: active ? "#f0abfc" : "#94a3b8", cursor: "pointer", transition: "all 0.2s" }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={active ? "#e879f9" : "#94a3b8"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={active ? { filter: "drop-shadow(0 0 6px #e879f9)" } : {}}><path d={t.d} /></svg>
+              <span style={{ fontSize: "11px", fontWeight: active ? "bold" : "normal" }}>{t.label}</span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );
