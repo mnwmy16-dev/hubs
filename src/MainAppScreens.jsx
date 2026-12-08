@@ -90,7 +90,7 @@ export default function MainAppScreens({ onJoinRoom }) {
       )}
 
       {tab === "profile" && (
-        <ProfileScreen username={username} setUsername={setUsername} pic={profilePic} setPic={setProfilePic} coins={coins} setCoins={setCoins} onEditAvatar={() => setTab("avatar")} onLogout={() => { localStorage.removeItem("veloura_user"); window.location.reload(); }} />
+        <ProfileScreen username={userName} setUsername={setUserName} pic={profilePic} setPic={setProfilePic} coins={coins} setCoins={setCoins} onEditAvatar={() => setTab("avatar")} onLogout={() => { setLoggedIn(false); }} />
       )}
 
       <div style={ui.navBar}>
