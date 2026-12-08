@@ -1,3 +1,4 @@
+import ProfileScreen from "./ProfileScreen";
 import AvatarCustomizer from "./AvatarCustomizer";
 import React, { useState } from "react";
 import CreateRoomModal from "./CreateRoomModal";
@@ -89,42 +90,7 @@ export default function MainAppScreens({ onJoinRoom }) {
       )}
 
       {tab === "profile" && (
-        <div style={ui.cardList}>
-          <div style={ui.profileHeader}>
-            <label style={ui.avatarCircle}>
-              <input type="file" accept="image/*" style={{ display: "none" }} onChange={handlePicUpload} />
-              {profilePic ? (
-                <img src={profilePic} alt="profile" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-              ) : (
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
-              )}
-            </label>
-            <div style={{ fontSize: "12px", color: "#7c3aed", marginTop: "6px" }}>اضغط على الصورة لتغييرها</div>
-            <h3 style={{ margin: "8px 0 2px", color: "#111827" }}>{userName}</h3>
-            <span style={{ fontSize: "12px", color: "#9ca3af" }}>ID: 849201</span>
-
-            <div style={ui.statsRow}>
-              <div style={ui.statItem}><strong style={{ color: "#111827", fontSize: "16px" }}>128</strong><span>الأصدقاء</span></div>
-              <div style={ui.statItem}><strong style={{ color: "#111827", fontSize: "16px" }}>450</strong><span>المتابعين</span></div>
-              <div style={ui.statItem}><strong style={{ color: "#7c3aed", fontSize: "16px" }}>{coins}</strong><span>العملات</span></div>
-            </div>
-          </div>
-
-          <div style={ui.menuList}>
-            <button style={ui.menuRow} onClick={() => { const n = prompt("أدخل اسمك الجديد:", userName); if (n) setUserName(n); }}>
-              <span>تعديل الاسم</span><span style={{ color: "#9ca3af" }}>◀</span>
-            </button>
-            <button style={ui.menuRow} onClick={() => setTab("avatar")}>
-              <span>تعديل الشخصية والملابس</span><span style={{ color: "#9ca3af" }}>◀</span>
-            </button>
-            <button style={ui.menuRow} onClick={() => setCoins(coins + 500)}>
-              <span>شحن العملات (تجريبي +500)</span><span style={{ color: "#7c3aed", fontWeight: "bold" }}>+500</span>
-            </button>
-            <button style={{ ...ui.menuRow, borderBottom: "none", color: "#ef4444" }} onClick={() => setLoggedIn(false)}>
-              <span>تسجيل الخروج</span><span>◀</span>
-            </button>
-          </div>
-        </div>
+        <ProfileScreen username={username} setUsername={setUsername} pic={profilePic} setPic={setProfilePic} coins={coins} setCoins={setCoins} onEditAvatar={() => setTab("avatar")} onLogout={() => { localStorage.removeItem("veloura_user"); window.location.reload(); }} />
       )}
 
       <div style={ui.navBar}>
