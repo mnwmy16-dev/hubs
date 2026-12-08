@@ -13,6 +13,33 @@ const CatIcon = ({ id, active }) => {
   return <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.7" style={st}><circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/><path d="M10 14h4M2 14l2-5M22 14l-2-5"/></svg>;
 };
 
+const CornerOrnament = ({ pos }) => {
+  const tr = pos === "tr" ? "scale(-1,1)" : pos === "bl" ? "scale(1,-1)" : pos === "br" ? "scale(-1,-1)" : "none";
+  const st = { position: "absolute", width: "36px", height: "36px", pointerEvents: "none", transform: tr,
+    top: pos.startsWith("t") ? "-4px" : "auto", bottom: pos.startsWith("b") ? "-4px" : "auto",
+    left: pos.endsWith("l") ? "-4px" : "auto", right: pos.endsWith("r") ? "-4px" : "auto" };
+  return (
+    <svg viewBox="0 0 60 60" style={st} fill="none">
+      <path d="M4 54 C4 24, 14 14, 54 4 C34 16, 22 24, 18 46 C14 30, 24 18, 42 14" stroke="#fde047" strokeWidth="2.2" strokeLinecap="round"/>
+      <circle cx="16" cy="16" r="3" fill="#d4af37"/>
+      <path d="M10 34 C18 32, 24 26, 26 18" stroke="#d4af37" strokeWidth="1.5"/>
+    </svg>
+  );
+};
+const PalaceBackdrop = () => (
+  <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.24, pointerEvents: "none" }}>
+    <defs>
+      <pattern id="royalWall" width="100" height="160" patternUnits="userSpaceOnUse">
+        <rect x="8" y="10" width="84" height="140" rx="8" fill="none" stroke="#d4af37" strokeWidth="1.2"/>
+        <rect x="14" y="16" width="72" height="128" rx="4" fill="none" stroke="#fde047" strokeWidth="0.6" strokeDasharray="4 3"/>
+        <path d="M35 65 L40 75 L50 62 L60 75 L65 65 L62 85 L38 85 Z" fill="none" stroke="#fde047" strokeWidth="1.4"/>
+        <circle cx="50" cy="56" r="2.5" fill="#d4af37"/>
+        <path d="M25 35 Q50 20 75 35 M25 125 Q50 140 75 125" fill="none" stroke="#d4af37" strokeWidth="1.1"/>
+      </pattern>
+    </defs>
+    <rect width="400" height="800" fill="url(#royalWall)"/>
+  </svg>
+);
 export default function AvatarCustomizer({ initialGender = "male", onConfirm, onClose }) {
   const [gender, setGender] = useState(initialGender);
   const [category, setCategory] = useState("clothes");
@@ -126,7 +153,7 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 9999, background: "radial-gradient(circle at 50% 28%, #280f45 0%, #140624 60%, #090212 100%)", color: "#fff", display: "flex", flexDirection: "column", justifyContent: "space-between", fontFamily: "sans-serif", direction: "rtl" }}>
       {/* Palace Subtle Gold Lines */}
-      <div style={{ position: "absolute", inset: 0, backgroundImage: "repeating-linear-gradient(90deg, rgba(212,175,55,0.06) 0px, rgba(212,175,55,0.06) 1px, transparent 1px, transparent 64px)", pointerEvents: "none" }} />
+      <PalaceBackdrop />
 
       {/* Royal Header */}
       <div style={{ padding: "14px 16px 6px", display: "flex", justifyContent: "space-between", alignItems: "center", zIndex: 10 }}>
