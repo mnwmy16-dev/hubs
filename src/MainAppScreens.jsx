@@ -57,7 +57,7 @@ export default function MainAppScreens({ onJoinRoom }) {
         {tab === "rooms" && <button style={ui.newRoomBtn} onClick={() => setShowCreateModal(true)}>+ إنشاء غرفة</button>}
       </div>)}
 
-      {tab === "rooms" && <RoomsScreen rooms={rooms} onJoinRoom={onJoinRoom} onOpenCreate={() => setModal(true)} />}
+      {tab === "rooms" && <RoomsScreen rooms={rooms} onJoinRoom={onJoinRoom} onOpenCreate={() => setShowCreateModal(true)} />}
       {tab === "chat" && <ChatScreen />}
 
       {tab === "profile" && (
