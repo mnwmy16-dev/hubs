@@ -16,6 +16,8 @@ const CatIcon = ({ id, active }) => {
 export default function AvatarCustomizer({ initialGender = "male", onConfirm, onClose }) {
   const [gender, setGender] = useState(initialGender);
   const [category, setCategory] = useState("clothes");
+  const [shopOpen, setShopOpen] = useState(false);
+  const [coins, setCoins] = useState(() => Number(localStorage.getItem("veloura_coins") || 1500));
   const [selections, setSelections] = useState({ clothes: 0, hair: 0, face: 0, shoes: 0, accessories: 0 });
   const mountRef = useRef(null), modelRef = useRef(null), outfitMeshesRef = useRef([]);
 
@@ -120,7 +122,7 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
       <div style={{ padding: "16px 16px 0", display: "flex", justifyContent: "space-between", alignItems: "center", zIndex: 10 }}>
         <button type="button" onClick={onClose} style={{ width: "38px", height: "38px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", border: "1px solid rgba(216,180,254,0.28)", color: "#fff", fontSize: "20px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>‹</button>
         <span style={{ fontSize: "22px", fontWeight: "900", color: "#fff", textShadow: "0 0 12px rgba(216,180,254,0.55)" }}>تخصيص شخصيتك</span>
-        <div style={{ width: "38px" }} />
+        <button type="button" onClick={() => setShopOpen(true)} style={{ padding: "8px 13px", borderRadius: "20px", background: "linear-gradient(135deg, rgba(88,28,135,0.75), rgba(45,20,78,0.9))", border: "1px solid rgba(232,121,249,0.5)", boxShadow: "0 0 14px rgba(217,70,239,0.35)", color: "#f0abfc", fontSize: "12px", fontWeight: "bold", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f0abfc" strokeWidth="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>المتجر</span></button>
       </div>
 
       {/* Compact Gender Pill on Left */}
@@ -168,6 +170,7 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
           <span>✓</span>
         </button>
       </div>
+      {shopOpen && (<div style={{ position: "fixed", inset: 0, zIndex: 10000, background: "rgba(11, 4, 24, 0.86)", backdropFilter: "blur(10px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "18px", direction: "rtl" }}><div style={{ width: "100%", maxWidth: "360px", background: "linear-gradient(145deg, #2b1147, #160829)", border: "1.5px solid rgba(216,180,254,0.38)", borderRadius: "24px", padding: "18px", boxShadow: "0 16px 40px rgba(0,0,0,0.65)" }}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}><span style={{ fontSize: "18px", fontWeight: "900", color: "#fff" }}>متجر الأزياء VIP</span><div style={{ display: "flex", alignItems: "center", gap: "8px" }}><span style={{ padding: "4px 10px", borderRadius: "14px", background: "rgba(168,85,247,0.28)", border: "1px solid rgba(250,204,21,0.45)", color: "#fde047", fontSize: "12px", fontWeight: "bold" }}>{coins} عملة</span><button type="button" onClick={() => setShopOpen(false)} style={{ width: "30px", height: "30px", borderRadius: "50%", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(216,180,254,0.3)", color: "#fff", cursor: "pointer" }}>✕</button></div></div><div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>{[{"name":"طقم النخبة البنفسجي","price":300,"color":"#7e22ce"},{"name":"سترة الليل الملكية","price":450,"color":"#1e1b4b"},{"name":"تاج الهولوغرام","price":600,"color":"#d946ef"},{"name":"حذاء النيون المضيء","price":250,"color":"#38bdf8"}].map((p, i) => (<div key={i} style={{ background: "rgba(45, 20, 78, 0.75)", border: "1px solid rgba(216,180,254,0.25)", borderRadius: "16px", padding: "12px 10px", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}><div style={{ width: "46px", height: "46px", borderRadius: "12px", background: p.color, border: "1px solid rgba(255,255,255,0.25)" }} /><div style={{ fontSize: "12px", fontWeight: "bold", color: "#fff", textAlign: "center" }}>{p.name}</div><button type="button" onClick={() => { if (coins >= p.price) { const nc = coins - p.price; setCoins(nc); localStorage.setItem("veloura_coins", String(nc)); } }} style={{ width: "100%", padding: "7px", borderRadius: "12px", border: "1px solid rgba(232,121,249,0.5)", background: coins >= p.price ? "linear-gradient(90deg, #9333ea, #6b21a8)" : "rgba(255,255,255,0.08)", color: "#fff", fontSize: "11px", fontWeight: "bold", cursor: "pointer" }}>{coins >= p.price ? "شراء (" + p.price + ")" : "رصيد غير كافٍ"}</button></div>))}</div></div></div>)}
     </div>
   );
 }
