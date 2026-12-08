@@ -25,6 +25,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
   const myId = localStorage.getItem("veloura_uid") || "";
   const isOwner = Boolean(room?.isMine || (room?.ownerId && room.ownerId === myId));
   const [manage, setManage] = useState(false);
+  const [confirmExit, setConfirmExit] = useState(false);
   const [visitorHub, setVisitorHub] = useState(false);
   const [hubTab, setHubTab] = useState("vip");
   
@@ -86,7 +87,23 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
           <div style={{ fontSize: "11px", fontWeight: "bold", color: "#fff", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{name}</div>
           <div style={{ fontSize: "9px", color: "#4ade80", fontWeight: "bold", marginTop: "2px" }}>{room?.online || room?.players || 24} • {followers}</div>
         </div>
-      </div><button type="button" onClick={onLeaveRoom} title="خروج" style={{ width: "36px", height: "36px", borderRadius: "50%", background: "rgba(255, 255, 255, 0.14)", backdropFilter: "blur(8px)", border: "1.5px solid rgba(255, 255, 255, 0.45)", boxShadow: "0 4px 14px rgba(0,0,0,0.3)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 }}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></button></div>
+      </div><button type="button" onClick={() => setConfirmExit(true)} title="خروج" style={{ width: "36px", height: "36px", borderRadius: "50%", background: "rgba(255, 255, 255, 0.14)", backdropFilter: "blur(8px)", border: "1.5px solid rgba(255, 255, 255, 0.45)", boxShadow: "0 4px 14px rgba(0,0,0,0.3)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 }}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></button></div>
+
+      {confirmExit && (
+        <div style={{ position: "fixed", inset: 0, zIndex: 2500, background: "rgba(10, 4, 22, 0.82)", backdropFilter: "blur(10px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl", fontFamily: "sans-serif" }}>
+          <div style={{ width: "88%", maxWidth: "310px", background: "radial-gradient(circle at 50% 10%, #341654 0%, #1a0b2e 65%, #110620 100%)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "22px", padding: "18px 16px", color: "#fff", textAlign: "center", boxShadow: "0 0 35px rgba(168,85,247,0.4)" }}>
+            <div style={{ width: "44px", height: "44px", borderRadius: "50%", background: "rgba(239,68,68,0.18)", border: "1px solid rgba(248,113,113,0.5)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 10px" }}>
+              <NeonIcon name="logout" color="#fca5a5" size={20} />
+            </div>
+            <div style={{ fontSize: "16px", fontWeight: "900", marginBottom: "6px" }}>تأكيد الخروج</div>
+            <div style={{ fontSize: "12px", color: "#cbd5e1", marginBottom: "16px" }}>هل أنت متأكد أنك تريد الخروج من الغرفة؟</div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+              <button type="button" onClick={onLeaveRoom} style={{ padding: "10px", borderRadius: "14px", border: "1px solid rgba(248,113,113,0.6)", background: "linear-gradient(90deg, #dc2626, #991b1b)", color: "#fff", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>نعم، خروج</button>
+              <button type="button" onClick={() => setConfirmExit(false)} style={{ padding: "10px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.35)", background: "rgba(45, 20, 78, 0.85)", color: "#e9d5ff", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>إلغاء</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {!isOwner && visitorHub && (
         <div style={{ position: "fixed", inset: 0, zIndex: 2000, background: "rgba(10, 4, 22, 0.8)", backdropFilter: "blur(10px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "14px", direction: "rtl", fontFamily: "sans-serif" }}>
