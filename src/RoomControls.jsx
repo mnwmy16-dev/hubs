@@ -63,7 +63,9 @@ const styles = {
 };
 export default function RoomControls({ nearChair, onSit, onAnim, onJump, onPunch, onPush, messages = [], onSend, settings, onUpdateSettings }) {
   const [emotesOpen, setEmotesOpen] = useState(false);
+  const [gridOpen, setGridOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [subTab, setSubTab] = useState("sound");
   const [chatOpen, setChatOpen] = useState(false);
   const [text, setText] = useState("");
 
@@ -88,7 +90,7 @@ export default function RoomControls({ nearChair, onSit, onAnim, onJump, onPunch
       <div style={styles.topBar}>
         <button style={{ ...styles.btn, ...styles.topIcon }} onClick={() => { setEmotesOpen(!emotesOpen); setSettingsOpen(false); }}><Icons.Dance /></button>
         <button style={{ ...styles.btn, ...styles.topIcon }}><Icons.Bell /></button>
-        <button style={{ ...styles.btn, ...styles.topIcon }} onClick={() => { setSettingsOpen(!settingsOpen); setEmotesOpen(false); }}><Icons.Settings /></button>
+        <button style={{ ...styles.btn, ...styles.topIcon }} onClick={() => { setGridOpen(!gridOpen); setSettingsOpen(false); setEmotesOpen(false); }} title="القائمة"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
       </div>
 
       {emotesOpen && (
@@ -99,31 +101,93 @@ export default function RoomControls({ nearChair, onSit, onAnim, onJump, onPunch
         </div>
       )}
 
+      {gridOpen && (
+        <div style={{ position: "fixed", top: "64px", right: "14px", zIndex: 1300, width: "185px", background: "rgba(255, 255, 255, 0.14)", backdropFilter: "blur(12px)", border: "1.5px solid rgba(255, 255, 255, 0.42)", borderRadius: "18px", padding: "10px", boxShadow: "0 8px 24px rgba(0,0,0,0.35)", direction: "rtl" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "8px" }}>
+            <button
+              type="button"
+              onClick={() => { setGridOpen(false); setSettingsOpen(true); }}
+              style={{ padding: "12px 6px", borderRadius: "14px", background: "rgba(255, 255, 255, 0.16)", border: "1px solid rgba(255, 255, 255, 0.4)", color: "#fff", display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", fontSize: "11px", fontWeight: "bold", cursor: "pointer" }}
+            >
+              <Icons.Settings />
+              <span>الإعدادات</span>
+            </button>
+          </div>
+        </div>
+      )}
+
       {settingsOpen && (
-        <div style={styles.settingsPanel}>
-          <div style={{ fontWeight: "bold", fontSize: "15px", marginBottom: "12px", textAlign: "center" }}>إعدادات اللعبة</div>
-          <div style={{ marginBottom: "12px" }}>
-            <div style={{ fontSize: "12px", marginBottom: "4px" }}>مستوى الصوت: {settings.volume}%</div>
-            <input type="range" min="0" max="100" value={settings.volume} onChange={(e) => onUpdateSettings({ ...settings, volume: Number(e.target.value) })} style={{ width: "100%" }} />
+        <div style={{ position: "fixed", top: "64px", right: "14px", zIndex: 1350, width: "265px", background: "radial-gradient(circle at 50% 10%, #341654 0%, #1a0b2e 65%, #110620 100%)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "20px", padding: "14px", color: "#fff", direction: "rtl", boxShadow: "0 10px 30px rgba(0,0,0,0.6)" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
+            <span style={{ fontSize: "14px", fontWeight: "900" }}>الإعدادات</span>
+            <button type="button" onClick={() => setSettingsOpen(false)} style={{ width: "26px", height: "26px", borderRadius: "50%", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(216,180,254,0.35)", color: "#fff", cursor: "pointer", fontSize: "12px" }}>✕</button>
           </div>
-          <div style={{ display: "flex", gap: "10px", marginBottom: "12px", direction: "ltr" }}>
-            <div style={{ flex: 1 }}>
-              <div style={{ fontSize: "11px", marginBottom: "4px", textAlign: "left" }}>حساسية الركض: {settings.runSensitivity ?? 5}</div>
-              <input type="range" min="1" max="10" value={settings.runSensitivity ?? 5} onChange={(e) => onUpdateSettings({ ...settings, runSensitivity: Number(e.target.value) })} style={{ width: "100%" }} />
-            </div>
-            <div style={{ flex: 1 }}>
-              <div style={{ fontSize: "11px", marginBottom: "4px", textAlign: "right" }}>حساسية الكاميرا: {settings.sensitivity}</div>
-              <input type="range" min="1" max="10" value={settings.sensitivity} onChange={(e) => onUpdateSettings({ ...settings, sensitivity: Number(e.target.value) })} style={{ width: "100%" }} />
-            </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginBottom: "12px" }}>
+            <button
+              type="button"
+              onClick={() => setSubTab("sound")}
+              style={{ padding: "9px 6px", borderRadius: "13px", background: subTab === "sound" ? "linear-gradient(90deg, #9333ea, #6b21a8)" : "rgba(45, 20, 78, 0.8)", border: subTab === "sound" ? "1.5px solid #f0abfc" : "1px solid rgba(216,180,254,0.28)", color: "#fff", fontSize: "12px", fontWeight: "bold", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "6px" }}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span>الصوت</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setSubTab("graphics")}
+              style={{ padding: "9px 6px", borderRadius: "13px", background: subTab === "graphics" ? "linear-gradient(90deg, #9333ea, #6b21a8)" : "rgba(45, 20, 78, 0.8)", border: subTab === "graphics" ? "1.5px solid #f0abfc" : "1px solid rgba(216,180,254,0.28)", color: "#fff", fontSize: "12px", fontWeight: "bold", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "6px" }}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              <span>الرسومات</span>
+            </button>
           </div>
-          <div>
-            <div style={{ fontSize: "12px", marginBottom: "6px" }}>جودة الرسومات:</div>
-            <div style={{ display: "flex", gap: "6px" }}>
-              {[{ id: "low", label: "منخفضة" }, { id: "med", label: "متوسطة" }, { id: "high", label: "عالية" }].map((q) => (
-                <button key={q.id} style={styles.qBtn(settings.quality === q.id)} onClick={() => onUpdateSettings({ ...settings, quality: q.id })}>{q.label}</button>
-              ))}
+
+          {subTab === "sound" && (
+            <div style={{ background: "rgba(45, 20, 78, 0.65)", border: "1px solid rgba(216,180,254,0.25)", borderRadius: "14px", padding: "10px" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "12px", marginBottom: "8px" }}>
+                <span>مستوى الصوت</span>
+                <span style={{ color: "#f0abfc", fontWeight: "bold" }}>{settings.volume}%</span>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value={settings.volume}
+                onChange={(e) => onUpdateSettings({ ...settings, volume: Number(e.target.value) })}
+                style={{ width: "100%", accentColor: "#d946ef" }}
+              />
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px", marginTop: "8px" }}>
+                <button type="button" onClick={() => onUpdateSettings({ ...settings, volume: 0 })} style={{ padding: "6px", borderRadius: "10px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(255,255,255,0.08)", color: "#fff", fontSize: "11px", cursor: "pointer" }}>كتم الصوت</button>
+                <button type="button" onClick={() => onUpdateSettings({ ...settings, volume: 85 })} style={{ padding: "6px", borderRadius: "10px", border: "1px solid rgba(232,121,249,0.5)", background: "rgba(168,85,247,0.3)", color: "#f0abfc", fontSize: "11px", cursor: "pointer" }}>تشغيل (85%)</button>
+              </div>
             </div>
-          </div>
+          )}
+
+          {subTab === "graphics" && (
+            <div style={{ background: "rgba(45, 20, 78, 0.65)", border: "1px solid rgba(216,180,254,0.25)", borderRadius: "14px", padding: "10px" }}>
+              <div style={{ fontSize: "11px", color: "#cbd5e1", marginBottom: "8px" }}>اختر جودة الرسومات الثلاثية الأبعاد:</div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "6px" }}>
+                {[
+                  { id: "high", label: "عالي" },
+                  { id: "med", label: "متوسط" },
+                  { id: "low", label: "منخفض" }
+                ].map((q) => {
+                  const active = settings.quality === q.id;
+                  return (
+                    <button
+                      key={q.id}
+                      type="button"
+                      onClick={() => onUpdateSettings({ ...settings, quality: q.id })}
+                      style={{ padding: "8px 4px", borderRadius: "11px", background: active ? "linear-gradient(90deg, #9333ea, #6b21a8)" : "rgba(26, 11, 46, 0.8)", border: active ? "1.5px solid #f0abfc" : "1px solid rgba(216,180,254,0.28)", color: active ? "#fff" : "#cbd5e1", fontSize: "12px", fontWeight: "bold", cursor: "pointer" }}
+                    >
+                      {q.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
