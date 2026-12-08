@@ -50,10 +50,10 @@ export default function MainAppScreens({ onJoinRoom }) {
   return (
     <div style={ui.screen}>
       {showCreateModal && <CreateRoomModal onClose={() => setShowCreateModal(false)} onCreate={handleRoomCreated} />}
-      <div style={ui.header}>
+      {tab !== "profile" && (<div style={ui.header}>
         <span>{tab === "rooms" ? "الغرف المتاحة" : tab === "avatar" ? "تخصيص شخصيتك" : tab === "chat" ? "الرسائل" : "ملفي"}</span>
         {tab === "rooms" && <button style={ui.newRoomBtn} onClick={() => setShowCreateModal(true)}>+ إنشاء غرفة</button>}
-      </div>
+      </div>)}
 
       {tab === "rooms" && (
         <div style={ui.cardList}>
@@ -90,7 +90,7 @@ export default function MainAppScreens({ onJoinRoom }) {
       )}
 
       {tab === "profile" && (
-        <ProfileScreen username={userName} setUsername={setUserName} pic={profilePic} setPic={setProfilePic} coins={coins} setCoins={setCoins} onEditAvatar={() => setTab("avatar")} onLogout={() => { setLoggedIn(false); }} />
+        <ProfileScreen username={userName} setUsername={setUserName} pic={profilePic} setPic={setProfilePic} coins={coins} setCoins={setCoins} onEditAvatar={() => setTab("avatar")} onLogout={() => setLoggedIn(false)} />
       )}
 
       <div style={ui.navBar}>

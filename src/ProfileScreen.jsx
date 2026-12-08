@@ -1,8 +1,105 @@
 import React, { useRef } from "react";
 
+const IconCrown = ({ color = "#e879f9", size = 24 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ filter: `drop-shadow(0 0 6px ${color})` }}>
+    <path d="M2 7l4.5 4.5L12 5l5.5 6.5L22 7l-2 11H4L2 7z" />
+    <path d="M4 21h16" />
+  </svg>
+);
+
+const IconBell = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2e8f0" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+  </svg>
+);
+
+const IconGear = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2e8f0" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="3" />
+    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+  </svg>
+);
+
+const IconCamera = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b21a8" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+    <circle cx="12" cy="13" r="4" />
+  </svg>
+);
+
+const IconCopy = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+  </svg>
+);
+
+const IconUser = () => (
+  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c084fc" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+    <circle cx="12" cy="7" r="4" />
+  </svg>
+);
+
+const IconCoin = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="#eab308" stroke="#fef08a" strokeWidth="1.6">
+    <circle cx="12" cy="12" r="9" />
+    <text x="12" y="16" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#422006" stroke="none">S</text>
+  </svg>
+);
+
+const IconDiamond = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="url(#diaGrad)" stroke="#e879f9" strokeWidth="1.4" strokeLinejoin="round">
+    <defs>
+      <linearGradient id="diaGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#f0abfc" />
+        <stop offset="100%" stopColor="#9333ea" />
+      </linearGradient>
+    </defs>
+    <polygon points="6 3 18 3 22 9 12 21 2 9 6 3" />
+  </svg>
+);
+
+const IconStar = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="url(#starGrad)" stroke="#fde047" strokeWidth="1.4" strokeLinejoin="round">
+    <defs>
+      <linearGradient id="starGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stopColor="#fef08a" />
+        <stop offset="100%" stopColor="#ca8a04" />
+      </linearGradient>
+    </defs>
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+  </svg>
+);
+
+const IconShirt = () => (
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#c084fc" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ filter: "drop-shadow(0 0 5px rgba(192,132,252,0.6))" }}>
+    <path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" />
+  </svg>
+);
+
+const IconGift = () => (
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#facc15" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ filter: "drop-shadow(0 0 5px rgba(250,204,21,0.55))" }}>
+    <polyline points="20 12 20 22 4 22 4 12" />
+    <rect x="2" y="7" width="20" height="5" />
+    <line x1="12" y1="22" x2="12" y2="7" />
+    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+  </svg>
+);
+
+const IconLogout = () => (
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#f87171" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ filter: "drop-shadow(0 0 5px rgba(248,113,113,0.5))" }}>
+    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+    <polyline points="16 17 21 12 16 7" />
+    <line x1="21" y1="12" x2="9" y2="12" />
+  </svg>
+);
+
 export default function ProfileScreen(props) {
   const {
-    username = "مستخدم Veloura",
+    username = "Veloura",
     setUsername = () => {},
     pic = null,
     setPic = () => {},
@@ -40,81 +137,103 @@ export default function ProfileScreen(props) {
   };
 
   return (
-    <div style={{ flex: 1, overflowY: "auto", padding: "16px 16px 95px", background: "radial-gradient(circle at 50% 18%, #341654 0%, #1a0b2e 55%, #0f061c 100%)", color: "#fff", fontFamily: "sans-serif", direction: "rtl", boxSizing: "border-box" }}>
+    <div style={{ flex: 1, overflowY: "auto", padding: "18px 16px 95px", background: "radial-gradient(circle at 50% 16%, #361757 0%, #1b0b30 55%, #10061e 100%)", color: "#fff", fontFamily: "sans-serif", direction: "rtl", boxSizing: "border-box" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "18px", padding: "0 4px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           <div>
-            <div style={{ fontSize: "24px", fontWeight: "900", color: "#fff", textShadow: "0 0 14px rgba(216,180,254,0.6)" }}>Veloura</div>
+            <div style={{ fontSize: "24px", fontWeight: "900", color: "#fff", textShadow: "0 0 14px rgba(216,180,254,0.65)" }}>Veloura</div>
             <div style={{ fontSize: "11px", color: "#cbd5e1" }}>Social Game</div>
           </div>
-          <span style={{ fontSize: "28px" }}>👑</span>
+          <IconCrown color="#e879f9" size={28} />
         </div>
         <div style={{ display: "flex", gap: "10px" }}>
-          <button type="button" style={{ position: "relative", width: "38px", height: "38px", borderRadius: "50%", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(216,180,254,0.28)", color: "#fff", fontSize: "16px", cursor: "pointer" }}>
-            🔔
+          <button type="button" style={{ position: "relative", width: "38px", height: "38px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", border: "1px solid rgba(216,180,254,0.28)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+            <IconBell />
             <span style={{ position: "absolute", top: "-3px", right: "-3px", background: "#ef4444", color: "#fff", fontSize: "10px", fontWeight: "bold", width: "17px", height: "17px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>3</span>
           </button>
-          <button type="button" style={{ width: "38px", height: "38px", borderRadius: "50%", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(216,180,254,0.28)", color: "#fff", fontSize: "16px", cursor: "pointer" }}>⚙️</button>
+          <button type="button" style={{ width: "38px", height: "38px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", border: "1px solid rgba(216,180,254,0.28)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+            <IconGear />
+          </button>
         </div>
       </div>
 
-      <div style={{ borderRadius: "22px", padding: "22px 18px", background: "linear-gradient(135deg, rgba(65,30,105,0.65), rgba(32,14,56,0.85))", border: "1.5px solid rgba(216,180,254,0.35)", boxShadow: "0 12px 30px rgba(0,0,0,0.45)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", marginBottom: "16px" }}>
+      <div style={{ borderRadius: "22px", padding: "22px 18px", background: "linear-gradient(135deg, rgba(65,30,105,0.62), rgba(32,14,56,0.85))", border: "1.5px solid rgba(216,180,254,0.35)", boxShadow: "0 12px 30px rgba(0,0,0,0.45), inset 0 0 24px rgba(168,85,247,0.16)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", marginBottom: "16px" }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <span style={{ fontSize: "21px", fontWeight: "bold", color: "#fff" }}>{username}</span>
             <span style={{ background: "#38bdf8", color: "#0f172a", borderRadius: "50%", width: "18px", height: "18px", fontSize: "11px", display: "inline-flex", alignItems: "center", justifyContent: "center", fontWeight: "900" }}>✓</span>
           </div>
-          <div style={{ fontSize: "12px", color: "#cbd5e1", marginTop: "6px" }}>ID: 849201 📋</div>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", marginTop: "10px", padding: "5px 14px", borderRadius: "20px", background: "linear-gradient(90deg, rgba(161,128,48,0.42), rgba(113,86,28,0.55))", border: "1px solid rgba(250,204,21,0.55)", fontSize: "12px", fontWeight: "bold", color: "#fde047" }}>
-            <span>👑</span>
-            <span>مستخدم مميز</span>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "#cbd5e1", marginTop: "6px" }}>
+            <span>ID: 849201</span>
+            <IconCopy />
+
+          </div>
+          <div>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", marginTop: "10px", padding: "5px 14px", borderRadius: "20px", background: "linear-gradient(90deg, rgba(161,128,48,0.42), rgba(113,86,28,0.55))", border: "1px solid rgba(250,204,21,0.55)", fontSize: "12px", fontWeight: "bold", color: "#fde047" }}>
+              <IconCrown color="#fde047" size={14} />
+              <span>مستخدم مميز</span>
+            </div>
           </div>
         </div>
 
         <div style={{ position: "relative", width: "92px", height: "92px", flexShrink: 0 }}>
           <div onClick={() => fileRef.current && fileRef.current.click()} style={{ width: "92px", height: "92px", borderRadius: "50%", padding: "3px", cursor: "pointer", background: "linear-gradient(135deg, #facc15, #e879f9, #a855f7)", boxShadow: "0 0 22px rgba(217,70,239,0.65)" }}>
-            <div style={{ width: "100%", height: "100%", borderRadius: "50%", overflow: "hidden", background: "#1a0b2e", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "34px" }}>
-              {pic ? <img src={pic} alt="avatar" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : "😎"}
+            <div style={{ width: "100%", height: "100%", borderRadius: "50%", overflow: "hidden", background: "#1a0b2e", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              {pic ? <img src={pic} alt="avatar" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <IconUser />}
             </div>
           </div>
-          <button type="button" onClick={() => fileRef.current && fileRef.current.click()} style={{ position: "absolute", bottom: "-4px", left: "50%", transform: "translateX(-50%)", width: "28px", height: "28px", borderRadius: "50%", background: "#f8fafc", border: "2px solid #9333ea", color: "#6b21a8", fontSize: "13px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>📷</button>
+          <button type="button" onClick={() => fileRef.current && fileRef.current.click()} style={{ position: "absolute", bottom: "-4px", left: "50%", transform: "translateX(-50%)", width: "28px", height: "28px", borderRadius: "50%", background: "#f8fafc", border: "2px solid #9333ea", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <IconCamera />
+          </button>
           <input ref={fileRef} type="file" accept="image/*" onChange={handlePhoto} style={{ display: "none" }} />
         </div>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "10px", marginBottom: "16px" }}>
-        <div onClick={handleTopup} style={{ background: "linear-gradient(180deg, rgba(53,24,88,0.8), rgba(29,12,52,0.92))", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "16px", padding: "14px 8px", textAlign: "center", cursor: "pointer" }}>
-          <div style={{ fontSize: "17px", fontWeight: "900" }}>🪙 {coins} +</div>
+        <div onClick={handleTopup} style={{ background: "linear-gradient(180deg, rgba(53,24,88,0.8), rgba(29,12,52,0.92))", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "16px", padding: "14px 8px", display: "flex", flexDirection: "column", alignItems: "center", cursor: "pointer" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+            <IconCoin />
+            <span style={{ fontSize: "16px", fontWeight: "900" }}>{coins}</span>
+            <span style={{ width: "18px", height: "18px", borderRadius: "50%", background: "rgba(168,85,247,0.45)", border: "1px solid rgba(216,180,254,0.5)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "bold" }}>+</span>
+          </div>
           <div style={{ fontSize: "12px", color: "#cbd5e1", marginTop: "6px" }}>العملات</div>
         </div>
-        <div style={{ background: "linear-gradient(180deg, rgba(53,24,88,0.8), rgba(29,12,52,0.92))", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "16px", padding: "14px 8px", textAlign: "center" }}>
-          <div style={{ fontSize: "17px", fontWeight: "900" }}>💎 450</div>
+
+        <div style={{ background: "linear-gradient(180deg, rgba(53,24,88,0.8), rgba(29,12,52,0.92))", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "16px", padding: "14px 8px", display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            <IconDiamond />
+            <span style={{ fontSize: "16px", fontWeight: "900" }}>450</span>
+          </div>
           <div style={{ fontSize: "12px", color: "#cbd5e1", marginTop: "6px" }}>المتابعين ‹</div>
         </div>
-        <div style={{ background: "linear-gradient(180deg, rgba(53,24,88,0.8), rgba(29,12,52,0.92))", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "16px", padding: "14px 8px", textAlign: "center" }}>
-          <div style={{ fontSize: "17px", fontWeight: "900" }}>⭐ 128</div>
+
+        <div style={{ background: "linear-gradient(180deg, rgba(53,24,88,0.8), rgba(29,12,52,0.92))", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "16px", padding: "14px 8px", display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            <IconStar />
+            <span style={{ fontSize: "16px", fontWeight: "900" }}>128</span>
+          </div>
           <div style={{ fontSize: "12px", color: "#cbd5e1", marginTop: "6px" }}>الأصدقاء ‹</div>
         </div>
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "11px" }}>
         <button type="button" onClick={handleRename} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "15px 18px", borderRadius: "16px", background: "linear-gradient(90deg, rgba(53,24,88,0.82), rgba(29,12,52,0.95))", border: "1px solid rgba(216,180,254,0.3)", color: "#fff", fontSize: "15px", fontWeight: "bold", cursor: "pointer" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}><span style={{ fontSize: "20px" }}>👑</span><span>تعديل الاسم</span></div>
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}><IconCrown color="#fde047" size={21} /><span>تعديل الاسم</span></div>
           <span style={{ fontSize: "18px", color: "#c084fc" }}>‹</span>
         </button>
 
         <button type="button" onClick={onEditAvatar} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "15px 18px", borderRadius: "16px", background: "linear-gradient(90deg, rgba(53,24,88,0.82), rgba(29,12,52,0.95))", border: "1px solid rgba(216,180,254,0.3)", color: "#fff", fontSize: "15px", fontWeight: "bold", cursor: "pointer" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}><span style={{ fontSize: "20px" }}>👕</span><span>تعديل الشخصية والملابس</span></div>
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}><IconShirt /><span>تعديل الشخصية والملابس</span></div>
           <span style={{ fontSize: "18px", color: "#c084fc" }}>‹</span>
         </button>
 
         <button type="button" onClick={handleTopup} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "15px 18px", borderRadius: "16px", background: "linear-gradient(90deg, rgba(53,24,88,0.82), rgba(29,12,52,0.95))", border: "1px solid rgba(216,180,254,0.3)", color: "#fff", fontSize: "15px", fontWeight: "bold", cursor: "pointer" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}><span style={{ fontSize: "20px" }}>🎁</span><span>شحن العملات (تجريبي +500)</span></div>
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}><IconGift /><span>شحن العملات (تجريبي +500)</span></div>
           <span style={{ fontSize: "18px", color: "#c084fc" }}>‹</span>
         </button>
 
         <button type="button" onClick={onLogout} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "15px 18px", borderRadius: "16px", background: "linear-gradient(90deg, rgba(88,24,42,0.75), rgba(48,14,32,0.92))", border: "1px solid rgba(248,113,113,0.38)", color: "#fca5a5", fontSize: "15px", fontWeight: "bold", cursor: "pointer" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}><span style={{ fontSize: "20px" }}>🚪</span><span>تسجيل الخروج</span></div>
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}><IconLogout /><span>تسجيل الخروج</span></div>
           <span style={{ fontSize: "18px", color: "#f87171" }}>‹</span>
         </button>
       </div>
