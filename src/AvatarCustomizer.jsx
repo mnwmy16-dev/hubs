@@ -124,60 +124,104 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
     dir.position.set(2, 4, 3);
     scene.add(dir);
 
-    // Glowing Under-Character Purple Pedestal & Aura
-    const underLight = new THREE.PointLight(0xd946ef, 5.5, 4.5);
-    underLight.position.set(0, 0.25, 0.2);
+    // Realistic Dark Metallic Pedestal with Twin Neon Rings & Volumetric Glow
+    const underLight = new THREE.PointLight(0xa855f7, 1.4, 3.0);
+    underLight.position.set(0, 0.12, 0.35);
     scene.add(underLight);
 
     const baseStep = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.95, 1.05, 0.08, 48),
-      new THREE.MeshStandardMaterial({ color: 0x1e0b36, roughness: 0.25, metalness: 0.75, emissive: 0x4c1d95, emissiveIntensity: 0.45 })
+      new THREE.CylinderGeometry(0.96, 1.06, 0.07, 64),
+      new THREE.MeshStandardMaterial({ color: 0x120621, roughness: 0.25, metalness: 0.85 })
     );
-    baseStep.position.y = -0.06;
+    baseStep.position.y = -0.055;
     scene.add(baseStep);
 
     const topDisc = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.8, 0.85, 0.06, 48),
-      new THREE.MeshStandardMaterial({ color: 0x2e1065, roughness: 0.2, metalness: 0.65, emissive: 0x7e22ce, emissiveIntensity: 0.55 })
+      new THREE.CylinderGeometry(0.82, 0.86, 0.05, 64),
+      new THREE.MeshStandardMaterial({ color: 0x19092e, roughness: 0.2, metalness: 0.8 })
     );
     topDisc.position.y = -0.01;
     scene.add(topDisc);
 
     const outerRing = new THREE.Mesh(
-      new THREE.TorusGeometry(0.94, 0.018, 16, 64),
-      new THREE.MeshBasicMaterial({ color: 0xe879f9 })
+      new THREE.TorusGeometry(0.96, 0.012, 16, 80),
+      new THREE.MeshBasicMaterial({ color: 0xc084fc })
     );
     outerRing.rotation.x = Math.PI / 2;
     outerRing.position.y = -0.02;
     scene.add(outerRing);
 
     const innerRing = new THREE.Mesh(
-      new THREE.TorusGeometry(0.78, 0.022, 16, 64),
-      new THREE.MeshBasicMaterial({ color: 0xf0abfc })
+      new THREE.TorusGeometry(0.81, 0.015, 16, 80),
+      new THREE.MeshBasicMaterial({ color: 0xf3e8ff })
     );
     innerRing.rotation.x = Math.PI / 2;
-    innerRing.position.y = 0.025;
+    innerRing.position.y = 0.018;
     scene.add(innerRing);
 
-    // Radial Floor Glow Canvas Texture
+    // 8 Glowing Rim Nodes on the Pedestal
+    const dotGeo = new THREE.SphereGeometry(0.016, 12, 12);
+    const dotMat = new THREE.MeshBasicMaterial({ color: 0xfaf5ff });
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const dot = new THREE.Mesh(dotGeo, dotMat);
+      dot.position.set(Math.cos(a) * 0.9, -0.01, Math.sin(a) * 0.9);
+      scene.add(dot);
+    }
+
+    // Soft Upward Volumetric Light Beam
+    const beamCanvas = document.createElement("canvas");
+    beamCanvas.width = 128;
+    beamCanvas.height = 256;
+    const bctx = beamCanvas.getContext("2d");
+    const bgrad = bctx.createLinearGradient(0, 256, 0, 0);
+    bgrad.addColorStop(0, "rgba(192, 132, 252, 0.32)");
+    bgrad.addColorStop(0.5, "rgba(147, 51, 234, 0.10)");
+    bgrad.addColorStop(1, "rgba(88, 28, 135, 0)");
+    bctx.fillStyle = bgrad;
+    bctx.fillRect(0, 0, 128, 256);
+    const beamTex = new THREE.CanvasTexture(beamCanvas);
+    const lightBeam = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.05, 0.82, 1.35, 48, 1, true),
+      new THREE.MeshBasicMaterial({ map: beamTex, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending })
+    );
+    lightBeam.position.y = 0.68;
+    scene.add(lightBeam);
+
+    // Soft Floor Halo
     const glowCanvas = document.createElement("canvas");
     glowCanvas.width = 256;
     glowCanvas.height = 256;
     const gctx = glowCanvas.getContext("2d");
-    const grad = gctx.createRadialGradient(128, 128, 10, 128, 128, 125);
-    grad.addColorStop(0, "rgba(232, 121, 249, 0.85)");
-    grad.addColorStop(0.45, "rgba(168, 85, 247, 0.4)");
-    grad.addColorStop(1, "rgba(88, 28, 135, 0)");
+    const grad = gctx.createRadialGradient(128, 128, 30, 128, 128, 126);
+    grad.addColorStop(0, "rgba(168, 85, 247, 0.45)");
+    grad.addColorStop(0.6, "rgba(126, 34, 206, 0.18)");
+    grad.addColorStop(1, "rgba(17, 7, 36, 0)");
     gctx.fillStyle = grad;
     gctx.fillRect(0, 0, 256, 256);
     const glowTex = new THREE.CanvasTexture(glowCanvas);
     const floorGlow = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.8, 2.8),
+      new THREE.PlaneGeometry(2.7, 2.7),
       new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })
     );
     floorGlow.rotation.x = -Math.PI / 2;
-    floorGlow.position.y = -0.09;
+    floorGlow.position.y = -0.095;
     scene.add(floorGlow);
+
+    // Floating Neon Particles
+    const pCount = 28;
+    const pPos = new Float32Array(pCount * 3);
+    for (let i = 0; i < pCount; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const rad = 0.4 + Math.random() * 0.65;
+      pPos[i * 3] = Math.cos(ang) * rad;
+      pPos[i * 3 + 1] = 0.05 + Math.random() * 1.3;
+      pPos[i * 3 + 2] = Math.sin(ang) * rad;
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+    const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xf0abfc, size: 0.028, transparent: true, opacity: 0.75 }));
+    scene.add(particles);
 
     const draco = new DRACOLoader();
     draco.setDecoderPath("/draco/");
@@ -224,7 +268,7 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
         modelRef.current.rotation.y = roty;
       }
       innerRing.scale.setScalar(1 + Math.sin(t * 2.6) * 0.025);
-      underLight.intensity = 5.0 + Math.sin(t * 3) * 0.8;
+      underLight.intensity = 1.3 + Math.sin(t * 2.5) * 0.25; particles.rotation.y = t * 0.15;
       renderer.render(scene, camera);
     };
     loop();
