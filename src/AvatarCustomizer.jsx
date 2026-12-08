@@ -71,32 +71,17 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
       const nb = new THREE.Box3().setFromObject(m); m.position.y = -nb.min.y + 0.02;
 
       const outfitMeshes = [];
-      const hoodieMat = new THREE.MeshStandardMaterial({ color: items.clothes[selections.clothes].color, roughness: 0.65 });
-      const pantsMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.75 });
-      const shoeMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 });
       outfitMeshesRef.current = outfitMeshes;
-
       m.traverse((obj) => {
         if (obj.isBone) {
           const bn = obj.name.toLowerCase();
-          if (bn.includes("leftarm") && !bn.includes("fore")) obj.rotation.z = 1.18;
-          if (bn.includes("rightarm") && !bn.includes("fore")) obj.rotation.z = -1.18;
-          if (bn.includes("spine1")) {
-            const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.175, 0.44, 24), hoodieMat);
-            torso.position.set(0, 0.12, 0); obj.add(torso); outfitMeshes.push(torso);
+          if ((bn.includes("arm") || bn.includes("upperarm")) && !bn.includes("fore") && !bn.includes("hand")) {
+            if (bn.includes("l_") || bn.includes("left") || bn.endsWith("_l")) obj.rotation.z = 1.25;
+            if (bn.includes("r_") || bn.includes("right") || bn.endsWith("_r")) obj.rotation.z = -1.25;
           }
-          if (bn.includes("arm") && !bn.includes("hand")) {
-            const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.052, 0.24, 16), hoodieMat);
-            sleeve.position.set(0, 0.11, 0); obj.add(sleeve); outfitMeshes.push(sleeve);
-          }
-          if (bn.includes("upleg") || bn.includes("leg")) {
-            const pant = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.064, 0.36, 16), pantsMat);
-            pant.position.set(0, 0.17, 0); obj.add(pant);
-          }
-          if (bn.includes("foot")) {
-            const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.06, 0.21), shoeMat);
-            shoe.position.set(0, 0.02, 0.05); obj.add(shoe);
-          }
+        }
+        if (obj.isMesh && obj.material) {
+          outfitMeshes.push(obj);
         }
       });
       scene.add(m); modelRef.current = m;
@@ -122,7 +107,10 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
   useEffect(() => {
     const hex = items.clothes[selections.clothes].color;
     outfitMeshesRef.current.forEach((mesh) => {
-      if (mesh.material) mesh.material.color = new THREE.Color(hex);
+      const n = (mesh.name + (mesh.material?.name || "")).toLowerCase();
+      if (!n.includes("eye") && !n.includes("teeth") && !n.includes("hair") && !n.includes("head") && !n.includes("face")) {
+        mesh.material.color = new THREE.Color(hex);
+      }
     });
   }, [selections]);
 
