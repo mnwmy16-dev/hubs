@@ -1,3 +1,4 @@
+import ChatScreen from "./ChatScreen";
 import ProfileScreen from "./ProfileScreen";
 import AvatarCustomizer from "./AvatarCustomizer";
 import React, { useState } from "react";
@@ -50,7 +51,7 @@ export default function MainAppScreens({ onJoinRoom }) {
   return (
     <div style={ui.screen}>
       {showCreateModal && <CreateRoomModal onClose={() => setShowCreateModal(false)} onCreate={handleRoomCreated} />}
-      {tab !== "profile" && (<div style={ui.header}>
+      {tab !== "profile" && tab !== "chat" && (<div style={ui.header}>
         <span>{tab === "rooms" ? "الغرف المتاحة" : tab === "avatar" ? "تخصيص شخصيتك" : tab === "chat" ? "الرسائل" : "ملفي"}</span>
         {tab === "rooms" && <button style={ui.newRoomBtn} onClick={() => setShowCreateModal(true)}>+ إنشاء غرفة</button>}
       </div>)}
@@ -83,11 +84,7 @@ export default function MainAppScreens({ onJoinRoom }) {
           />
         )}
 
-        {tab === "chat" && (
-        <div style={{ ...ui.cardList, alignItems: "center", justifyContent: "center", color: "#6b7280" }}>
-          <p>لا توجد رسائل خاصة حالياً</p>
-        </div>
-      )}
+        {tab === "chat" && <ChatScreen />}
 
       {tab === "profile" && (
         <ProfileScreen username={userName} setUsername={setUserName} pic={profilePic} setPic={setProfilePic} coins={coins} setCoins={setCoins} onEditAvatar={() => setTab("avatar")} onLogout={() => setLoggedIn(false)} />
