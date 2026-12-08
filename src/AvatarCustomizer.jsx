@@ -195,7 +195,7 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
         <div style={{ fontSize: "14px", fontWeight: "bold", color: "#f0abfc", marginBottom: "8px" }}>اختر {categories.find((c) => c.id === category)?.label}</div>
         <div style={{ display: "flex", gap: "8px", overflowX: "auto", paddingBottom: "10px" }}>
           {list.map((it, i) => (
-            <button key={i} onClick={() => setSelections({ ...selections, [category]: i })} style={{ position: "relative", minWidth: "82px", padding: "10px 6px", borderRadius: "16px", border: idx === i ? "2.5px solid #6d28d9" : "1px solid #ddd6fe", background: idx === i ? "#f3e8ff" : "#faf5ff", display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
+            <button key={i} onClick={() => setSelections({ ...selections, [category]: i })} style={{ position: "relative", minWidth: "82px", padding: "10px 6px", borderRadius: "16px", border: idx === i ? "2px solid #e879f9" : "1px solid rgba(216,180,254,0.28)", background: idx === i ? "#f3e8ff" : "rgba(42, 18, 72, 0.85)", display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
               <span style={{ width: "34px", height: "34px", borderRadius: "10px", background: it.color, border: "1px solid rgba(0,0,0,0.15)" }} />
               <span style={{ fontSize: "10px", fontWeight: "bold", color: "#ffffff" }}>{it.name}</span>
 
