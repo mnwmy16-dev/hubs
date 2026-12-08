@@ -1,60 +1,110 @@
 import React, { useState } from "react";
+
+const NeonIcon = ({ name, color = "#e879f9", size = 18 }) => {
+  const st = { filter: `drop-shadow(0 0 5px ${color})` };
+  if (name === "sofa") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 11h20v6H2z"/><path d="M5 17v3M19 17v3"/></svg>;
+  if (name === "table") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><ellipse cx="12" cy="8" rx="9" ry="3"/><path d="M12 11v9M8 20h8"/></svg>;
+  if (name === "lights") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>;
+  if (name === "flowers") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><circle cx="12" cy="9" r="3"/><path d="M12 12v10M8 17c2-2 6-2 8 0"/></svg>;
+  if (name === "cake") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M12 7v4M12 4v1"/></svg>;
+  if (name === "arch") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M5 21V11a7 7 0 0 1 14 0v10M3 21h18"/></svg>;
+  if (name === "users") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>;
+  if (name === "star") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>;
+  if (name === "logout") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>;
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M2 7l4.5 4.5L12 5l5.5 6.5L22 7l-2 11H4L2 7z"/></svg>;
+};
+
 const ITEMS = [
-  { id: "sofa", name: "كنبة", icon: "🛋️" }, { id: "table", name: "طاولة", icon: "🪑" },
-  { id: "lights", name: "إضاءة", icon: "💡" }, { id: "flowers", name: "زهور", icon: "💐" },
-  { id: "cake", name: "كعكة", icon: "🎂" }, { id: "arch", name: "قوس زهور", icon: "🌸" }
+  { id: "sofa", name: "كنبة فاخرة" },
+  { id: "table", name: "طاولة" },
+  { id: "lights", name: "إضاءة" },
+  { id: "flowers", name: "زهور" },
+  { id: "cake", name: "كيكة" },
+  { id: "arch", name: "قوس زهور" },
 ];
+
 export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAction, onLeaveRoom }) {
   const [manage, setManage] = useState(false);
   const [editMode, setEditMode] = useState(false);
-  const [name, setName] = useState(room?.title || "غرفة Veloura");
+  const [name, setName] = useState((room?.title || room?.name || "غرفة Veloura").replace(/[\u{1F300}-\u{1FAFF}]/gu, "").trim());
+
   return (
     <>
-      <div onClick={() => { setEditMode(false); setManage(true); }} style={{ position: "fixed", top: "14px", left: "14px", zIndex: 800, display: "flex", alignItems: "center", gap: "8px", background: "rgba(18,12,36,0.82)", border: "1px solid #00f3ff", borderRadius: "30px", padding: "5px 12px 5px 6px", color: "#fff", direction: "rtl" }}>
-        <div style={{ width: "34px", height: "34px", borderRadius: "50%", background: room?.bg || "#7c3aed", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "17px" }}>{room?.icon || "🏖️"}</div>
+      <div onClick={() => { setEditMode(false); setManage(true); }} style={{ position: "fixed", top: "14px", left: "14px", zIndex: 800, display: "flex", alignItems: "center", gap: "9px", background: "linear-gradient(135deg, rgba(45,20,78,0.88), rgba(20,9,38,0.94))", backdropFilter: "blur(8px)", border: "1px solid rgba(216,180,254,0.4)", borderRadius: "24px", padding: "6px 13px", cursor: "pointer", boxShadow: "0 4px 16px rgba(0,0,0,0.45)" }}>
+        <div style={{ width: "34px", height: "34px", borderRadius: "50%", background: "rgba(168,85,247,0.28)", border: "1px solid rgba(232,121,249,0.55)", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          {room?.cover ? <img src={room.cover} alt="room" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <NeonIcon name="crown" color="#fde047" size={17} />}
+        </div>
         <div>
-          <div style={{ fontSize: "12px", fontWeight: "bold" }}>{room?.title || "البيت الشاطئي"}</div>
-          <div style={{ fontSize: "10px", color: "#4ade80" }}>● {room?.online || "24 منضم"} | ⭐ {room?.followers || 1450}</div>
+          <div style={{ fontSize: "12px", fontWeight: "bold", color: "#fff" }}>{name}</div>
+          <div style={{ fontSize: "10px", color: "#4ade80", fontWeight: "bold" }}>{room?.online || room?.players || 24} منضم • {room?.followers || 1450}</div>
         </div>
       </div>
+
       {manage && (
-        <div style={{ position: "fixed", inset: 0, zIndex: 950, background: "rgba(0,0,0,0.65)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl" }}>
-          <div style={{ width: "100%", maxWidth: "350px", background: "#180f30", border: "1px solid #00f3ff", borderRadius: "20px", padding: "16px", color: "#fff" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-              <b style={{ color: "#00f3ff" }}>⚙️ إدارة الغرفة والإحصائيات</b>
-              <button onClick={() => setManage(false)} style={{ background: "rgba(255,255,255,0.1)", border: "none", color: "#fff", borderRadius: "50%", width: "26px", height: "26px" }}>✕</button>
+        <div style={{ position: "fixed", inset: 0, zIndex: 950, background: "rgba(10, 4, 22, 0.78)", backdropFilter: "blur(10px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl", fontFamily: "sans-serif" }}>
+          <div style={{ width: "100%", maxWidth: "365px", background: "radial-gradient(circle at 50% 10%, #341654 0%, #1a0b2e 65%, #110620 100%)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "26px", padding: "18px", color: "#fff", boxShadow: "0 0 35px rgba(168,85,247,0.35)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>
+              <span style={{ fontSize: "18px", fontWeight: "900", textShadow: "0 0 10px rgba(216,180,254,0.55)" }}>إدارة الغرفة والإحصائيات</span>
+              <button type="button" onClick={() => setManage(false)} style={{ width: "32px", height: "32px", borderRadius: "50%", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(216,180,254,0.35)", color: "#fff", cursor: "pointer" }}>✕</button>
             </div>
-            <div style={{ display: "flex", gap: "8px", marginBottom: "12px", textAlign: "center" }}>
-              <div style={{ flex: 1, background: "rgba(255,255,255,0.07)", padding: "8px", borderRadius: "12px" }}><b style={{ color: "#4ade80" }}>👥 {room?.online || "24"}</b><div style={{ fontSize: "11px" }}>المنضمون</div></div>
-              <div style={{ flex: 1, background: "rgba(255,255,255,0.07)", padding: "8px", borderRadius: "12px" }}><b style={{ color: "#facc15" }}>⭐ {room?.followers || 1450}</b><div style={{ fontSize: "11px" }}>المتابعون</div></div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginBottom: "14px", textAlign: "center" }}>
+              <div style={{ background: "rgba(45, 20, 78, 0.75)", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "16px", padding: "12px 8px" }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", fontSize: "18px", fontWeight: "900", color: "#4ade80" }}>
+                  <span>{room?.online || room?.players || 24}</span>
+                  <NeonIcon name="users" color="#4ade80" size={18} />
+                </div>
+                <div style={{ fontSize: "11px", color: "#cbd5e1", marginTop: "4px" }}>المنضمون</div>
+              </div>
+
+              <div style={{ background: "rgba(45, 20, 78, 0.75)", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "16px", padding: "12px 8px" }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", fontSize: "18px", fontWeight: "900", color: "#fde047" }}>
+                  <span>{room?.followers || 1450}</span>
+                  <NeonIcon name="star" color="#fde047" size={18} />
+                </div>
+                <div style={{ fontSize: "11px", color: "#cbd5e1", marginTop: "4px" }}>المتابعون</div>
+              </div>
             </div>
-            <div style={{ display: "flex", gap: "6px", marginBottom: "12px" }}>
-              <input value={name} onChange={(e) => setName(e.target.value)} style={{ flex: 1, padding: "8px", borderRadius: "10px", border: "1px solid #555", background: "#0f0920", color: "#fff" }} />
-              <button onClick={() => { if (name.trim()) onUpdateRoomName(name.trim()); setManage(false); }} style={{ padding: "8px 12px", borderRadius: "10px", border: "none", background: "#7c3aed", color: "#fff" }}>حفظ</button>
+
+            <div style={{ display: "flex", gap: "8px", marginBottom: "14px" }}>
+              <input value={name} onChange={(e) => setName(e.target.value)} style={{ flex: 1, padding: "10px 12px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.32)", background: "rgba(38, 16, 66, 0.78)", color: "#fff", fontSize: "13px", outline: "none" }} />
+              <button type="button" onClick={() => { if (name.trim()) onUpdateRoomName(name.trim()); setManage(false); }} style={{ padding: "0 16px", borderRadius: "14px", border: "1px solid rgba(232,121,249,0.5)", background: "linear-gradient(90deg, #9333ea, #6b21a8)", color: "#fff", fontWeight: "bold", fontSize: "13px", cursor: "pointer" }}>حفظ</button>
             </div>
-            <button onClick={() => { setManage(false); setEditMode(true); }} style={{ width: "100%", padding: "11px", borderRadius: "12px", border: "none", background: "linear-gradient(90deg, #00b4d8, #7c3aed)", color: "#fff", fontWeight: "bold", marginBottom: "8px" }}>🛋️ تعديل الأثاث والديكور</button>
-            <button onClick={onLeaveRoom} style={{ width: "100%", padding: "9px", borderRadius: "12px", border: "1px solid #ef4444", background: "rgba(239,68,68,0.15)", color: "#fca5a5" }}>🚪 الخروج من الغرفة</button>
+
+            <button type="button" onClick={() => { setManage(false); setEditMode(true); }} style={{ width: "100%", padding: "13px", borderRadius: "18px", border: "1px solid rgba(232,121,249,0.55)", background: "linear-gradient(90deg, #a855f7, #7e22ce)", boxShadow: "0 4px 16px rgba(168,85,247,0.45)", color: "#fff", fontWeight: "bold", fontSize: "14px", marginBottom: "10px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+              <NeonIcon name="sofa" color="#fff" size={18} />
+              <span>تعديل الأثاث والديكور</span>
+            </button>
+
+            <button type="button" onClick={onLeaveRoom} style={{ width: "100%", padding: "12px", borderRadius: "18px", border: "1px solid rgba(248,113,113,0.4)", background: "linear-gradient(90deg, rgba(127,29,29,0.65), rgba(69,10,10,0.85))", color: "#fca5a5", fontWeight: "bold", fontSize: "13px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+              <NeonIcon name="logout" color="#fca5a5" size={17} />
+              <span>الخروج من الغرفة</span>
+            </button>
           </div>
         </div>
       )}
+
       {editMode && (
-        <div style={{ position: "fixed", bottom: "12px", left: "50%", transform: "translateX(-50%)", zIndex: 920, width: "92%", maxWidth: "540px", background: "rgba(18,12,36,0.9)", border: "1.5px solid #00f3ff", borderRadius: "18px", padding: "10px", color: "#fff", direction: "rtl" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "6px" }}>
-            <b style={{ fontSize: "12px", color: "#00f3ff" }}>🛋️ تعديل الأثاث المباشر</b>
-            <button onClick={() => setEditMode(false)} style={{ background: "#10b981", border: "none", color: "#fff", padding: "3px 10px", borderRadius: "10px", fontSize: "11px" }}>✓ إنهاء</button>
+        <div style={{ position: "fixed", bottom: "12px", left: "50%", transform: "translateX(-50%)", zIndex: 920, width: "92%", maxWidth: "540px", background: "rgba(22, 9, 43, 0.94)", backdropFilter: "blur(12px)", border: "1.5px solid rgba(216,180,254,0.4)", borderRadius: "20px", padding: "12px", color: "#fff", direction: "rtl", fontFamily: "sans-serif", boxShadow: "0 10px 30px rgba(0,0,0,0.6)" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
+            <span style={{ fontSize: "13px", fontWeight: "bold", color: "#f0abfc" }}>أدوات الأثاث والديكور</span>
+            <button type="button" onClick={() => setEditMode(false)} style={{ background: "rgba(168,85,247,0.35)", border: "1px solid rgba(232,121,249,0.5)", color: "#fff", padding: "4px 12px", borderRadius: "12px", fontSize: "11px", fontWeight: "bold", cursor: "pointer" }}>إنهاء</button>
           </div>
-          <div style={{ display: "flex", gap: "6px", overflowX: "auto", marginBottom: "6px" }}>
+          <div style={{ display: "flex", gap: "7px", overflowX: "auto", marginBottom: "9px", paddingBottom: "2px" }}>
             {ITEMS.map((it) => (
-              <button key={it.id} onClick={() => onFurnitureAction({ type: "add", item: it.id, name: it.name, id: Date.now() })} style={{ minWidth: "66px", background: "rgba(255,255,255,0.1)", border: "1px solid #444", borderRadius: "10px", padding: "5px", color: "#fff", fontSize: "11px" }}>{it.icon}<br/>+ {it.name}</button>
+              <button key={it.id} type="button" onClick={() => onFurnitureAction({ type: "add", item: it.id, name: it.name, id: Date.now() })} style={{ minWidth: "70px", background: "rgba(45, 20, 78, 0.8)", border: "1px solid rgba(216,180,254,0.3)", borderRadius: "12px", padding: "7px 4px", color: "#fff", fontSize: "11px", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", cursor: "pointer" }}>
+                <NeonIcon name={it.id} color="#e879f9" size={18} />
+                <span>{it.name}</span>
+              </button>
             ))}
           </div>
-          <div style={{ display: "flex", justifyContent: "center", gap: "6px" }}>
-            <button onClick={() => onFurnitureAction({ type: "move", dx: 0, dz: -0.6, id: Date.now() })} style={{ padding: "4px 8px", borderRadius: "8px", border: "none", background: "#334155", color: "#fff", fontSize: "11px" }}>⬆️ أمام</button>
-            <button onClick={() => onFurnitureAction({ type: "move", dx: 0, dz: 0.6, id: Date.now() })} style={{ padding: "4px 8px", borderRadius: "8px", border: "none", background: "#334155", color: "#fff", fontSize: "11px" }}>⬇️ خلف</button>
-            <button onClick={() => onFurnitureAction({ type: "move", dx: -0.6, dz: 0, id: Date.now() })} style={{ padding: "4px 8px", borderRadius: "8px", border: "none", background: "#334155", color: "#fff", fontSize: "11px" }}>➡️ يمين</button>
-            <button onClick={() => onFurnitureAction({ type: "move", dx: 0.6, dz: 0, id: Date.now() })} style={{ padding: "4px 8px", borderRadius: "8px", border: "none", background: "#334155", color: "#fff", fontSize: "11px" }}>⬅️ يسار</button>
-            <button onClick={() => onFurnitureAction({ type: "rotate", id: Date.now() })} style={{ padding: "4px 8px", borderRadius: "8px", border: "none", background: "#7c3aed", color: "#fff", fontSize: "11px" }}>🔄 تدوير</button>
-            <button onClick={() => onFurnitureAction({ type: "delete", id: Date.now() })} style={{ padding: "4px 8px", borderRadius: "8px", border: "none", background: "#ef4444", color: "#fff", fontSize: "11px" }}>🗑️ حذف</button>
+          <div style={{ display: "flex", justifyContent: "center", gap: "6px", flexWrap: "wrap" }}>
+            <button type="button" onClick={() => onFurnitureAction({ type: "move", dx: 0.6, dz: 0, id: Date.now() })} style={{ padding: "5px 10px", borderRadius: "10px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(53,24,88,0.8)", color: "#fff", fontSize: "11px", cursor: "pointer" }}>يمين</button>
+            <button type="button" onClick={() => onFurnitureAction({ type: "move", dx: 0, dz: 0.6, id: Date.now() })} style={{ padding: "5px 10px", borderRadius: "10px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(53,24,88,0.8)", color: "#fff", fontSize: "11px", cursor: "pointer" }}>أمام</button>
+            <button type="button" onClick={() => onFurnitureAction({ type: "move", dx: -0.6, dz: 0, id: Date.now() })} style={{ padding: "5px 10px", borderRadius: "10px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(53,24,88,0.8)", color: "#fff", fontSize: "11px", cursor: "pointer" }}>يسار</button>
+            <button type="button" onClick={() => onFurnitureAction({ type: "move", dx: 0, dz: -0.6, id: Date.now() })} style={{ padding: "5px 10px", borderRadius: "10px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(53,24,88,0.8)", color: "#fff", fontSize: "11px", cursor: "pointer" }}>خلف</button>
+            <button type="button" onClick={() => onFurnitureAction({ type: "rotate", id: Date.now() })} style={{ padding: "5px 10px", borderRadius: "10px", border: "1px solid rgba(250,204,21,0.4)", background: "rgba(120,53,15,0.6)", color: "#fde047", fontSize: "11px", cursor: "pointer" }}>تدوير</button>
+            <button type="button" onClick={() => onFurnitureAction({ type: "delete", id: Date.now() })} style={{ padding: "5px 10px", borderRadius: "10px", border: "1px solid rgba(248,113,113,0.45)", background: "rgba(127,29,29,0.7)", color: "#fca5a5", fontSize: "11px", cursor: "pointer" }}>حذف</button>
           </div>
         </div>
       )}
