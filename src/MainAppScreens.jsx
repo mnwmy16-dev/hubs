@@ -1,3 +1,4 @@
+import RoomsScreen from "./RoomsScreen";
 import ChatScreen from "./ChatScreen";
 import ProfileScreen from "./ProfileScreen";
 import AvatarCustomizer from "./AvatarCustomizer";
@@ -51,40 +52,13 @@ export default function MainAppScreens({ onJoinRoom }) {
   return (
     <div style={ui.screen}>
       {showCreateModal && <CreateRoomModal onClose={() => setShowCreateModal(false)} onCreate={handleRoomCreated} />}
-      {tab !== "profile" && tab !== "chat" && (<div style={ui.header}>
+      {tab !== "profile" && tab !== "chat" && tab !== "rooms" && (<div style={ui.header}>
         <span>{tab === "rooms" ? "الغرف المتاحة" : tab === "avatar" ? "تخصيص شخصيتك" : tab === "chat" ? "الرسائل" : "ملفي"}</span>
         {tab === "rooms" && <button style={ui.newRoomBtn} onClick={() => setShowCreateModal(true)}>+ إنشاء غرفة</button>}
       </div>)}
 
-      {tab === "rooms" && (
-        <div style={ui.cardList}>
-          {rooms.map((r) => (
-            <div key={r.id} style={ui.roomCard} onClick={() => onJoinRoom(r)}>
-              <div style={{ ...ui.roomBanner, background: r.image ? `url(${r.image}) center/cover` : r.bg }}>
-                <span>{r.title} ({r.typeLabel})</span>
-              </div>
-              <div style={ui.roomInfo}>
-                <span>{r.online}</span>
-                <span style={{ color: "#7c3aed", fontWeight: "bold" }}>دخول الغرفة ◀</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {tab === "avatar" && (
-          <AvatarCustomizer
-            initialGender={gender}
-            onClose={() => setTab("rooms")}
-            onConfirm={(data) => {
-              setGender(data.gender);
-              localStorage.setItem("veloura_gender", data.gender);
-              setTab("rooms");
-            }}
-          />
-        )}
-
-        {tab === "chat" && <ChatScreen />}
+      {tab === "rooms" && <RoomsScreen rooms={rooms} onJoinRoom={onJoinRoom} onOpenCreate={() => setModal(true)} />}
+      {tab === "chat" && <ChatScreen />}
 
       {tab === "profile" && (
         <ProfileScreen username={userName} setUsername={setUserName} pic={profilePic} setPic={setProfilePic} coins={coins} setCoins={setCoins} onEditAvatar={() => setTab("avatar")} onLogout={() => setLoggedIn(false)} />
