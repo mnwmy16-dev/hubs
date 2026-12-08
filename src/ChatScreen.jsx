@@ -37,43 +37,7 @@ export default function ChatScreen() {
   const [query, setQuery] = useState("");
   const [activeId, setActiveId] = useState(null);
   const [input, setInput] = useState("");
-  const [chats, setChats] = useState([
-    {
-      id: 1,
-      name: "سارة VIP",
-      online: true,
-      vip: true,
-      unread: 2,
-      time: "الآن",
-      messages: [
-        { from: "them", text: "أهلاً بك في فيلا السهر VIP", time: "6:55 م" },
-        { from: "them", text: "هل ستدخل الغرفة الآن؟", time: "6:56 م" },
-      ],
-    },
-    {
-      id: 2,
-      name: "أحمد الملكي",
-      online: true,
-      vip: true,
-      unread: 0,
-      time: "5:30 م",
-      messages: [
-        { from: "me", text: "تصميم الفيلا الجديد رائع جداً", time: "5:28 م" },
-        { from: "them", text: "نلتقي في الحديقة بعد قليل", time: "5:30 م" },
-      ],
-    },
-    {
-      id: 3,
-      name: "نور الهدى",
-      online: false,
-      vip: false,
-      unread: 0,
-      time: "أمس",
-      messages: [
-        { from: "them", text: "تمت إضافة الصداقة بنجاح", time: "أمس" },
-      ],
-    },
-  ]);
+  const [chats, setChats] = useState(() => { try { return JSON.parse(localStorage.getItem("veloura_chats") || "[]"); } catch { return []; } });
 
   const activeChat = chats.find((c) => c.id === activeId);
 
