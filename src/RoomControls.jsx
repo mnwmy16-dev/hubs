@@ -102,7 +102,7 @@ export default function RoomControls({ nearChair, onSit, onAnim, onJump, onPunch
       )}
 
       {gridOpen && (
-        <div style={{ position: "fixed", top: "64px", right: "14px", zIndex: 1300, pointerEvents: "auto", width: "185px", background: "rgba(255, 255, 255, 0.14)", backdropFilter: "blur(12px)", border: "1.5px solid rgba(255, 255, 255, 0.42)", borderRadius: "18px", padding: "10px", boxShadow: "0 8px 24px rgba(0,0,0,0.35)", direction: "rtl" }}>
+        <div style={{ position: "fixed", top: "64px", right: "14px", zIndex: 2550, pointerEvents: "auto", width: "185px", background: "rgba(255, 255, 255, 0.14)", backdropFilter: "blur(12px)", border: "1.5px solid rgba(255, 255, 255, 0.42)", borderRadius: "18px", padding: "10px", boxShadow: "0 8px 24px rgba(0,0,0,0.35)", direction: "rtl" }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "8px" }}>
             <button
               type="button"
@@ -117,7 +117,7 @@ export default function RoomControls({ nearChair, onSit, onAnim, onJump, onPunch
       )}
 
       {settingsOpen && (
-        <div style={{ position: "fixed", top: "64px", right: "14px", zIndex: 1350, pointerEvents: "auto", width: "265px", background: "radial-gradient(circle at 50% 10%, #341654 0%, #1a0b2e 65%, #110620 100%)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "20px", padding: "14px", color: "#fff", direction: "rtl", boxShadow: "0 10px 30px rgba(0,0,0,0.6)" }}>
+        <div style={{ position: "fixed", top: "64px", right: "14px", zIndex: 2600, pointerEvents: "auto", width: "265px", background: "radial-gradient(circle at 50% 10%, #341654 0%, #1a0b2e 65%, #110620 100%)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "20px", padding: "14px", color: "#fff", direction: "rtl", boxShadow: "0 10px 30px rgba(0,0,0,0.6)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
             <span style={{ fontSize: "14px", fontWeight: "900" }}>الإعدادات</span>
             <button type="button" onClick={() => setSettingsOpen(false)} style={{ width: "26px", height: "26px", borderRadius: "50%", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(216,180,254,0.35)", color: "#fff", cursor: "pointer", fontSize: "12px" }}>✕</button>
