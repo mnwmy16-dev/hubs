@@ -31,42 +31,39 @@ export function syncLuxuryVilla(scene, loader, roomType, groundRef, playerRef) {
   sc.add(world);
   if (window.__vrenderer) applyCinematicRealism(window.__vrenderer, sc);
 
-    const wCv = document.createElement("canvas"); wCv.width = 512; wCv.height = 512;
+      const wCv = document.createElement("canvas"); wCv.width = 512; wCv.height = 512;
   const wCtx = wCv.getContext("2d");
   const img = wCtx.createImageData(512, 512);
   for (let y = 0; y < 512; y++) {
     for (let x = 0; x < 512; x++) {
-      const u = (x / 512) * Math.PI * 2;
-      const v = (y / 512) * Math.PI * 2;
-      const w1 = Math.sin(u * 3 + Math.cos(v * 2) * 1.4);
-      const w2 = Math.cos(v * 4 + Math.sin(u * 3) * 1.2);
-      const w3 = Math.sin((u + v) * 6) * 0.5;
-      const val = Math.floor(128 + ((w1 + w2 + w3) / 2.5) * 85);
+      const u = (x / 512) * Math.PI * 2, v = (y / 512) * Math.PI * 2;
+      const nx = Math.cos(u * 6 + Math.sin(v * 5) * 1.8) * 0.85 + Math.sin((u - v) * 11) * 0.45;
+      const ny = Math.sin(v * 6 + Math.cos(u * 5) * 1.8) * 0.85 + Math.cos((u + v) * 11) * 0.45;
       const idx = (y * 512 + x) * 4;
-      img.data[idx] = img.data[idx + 1] = img.data[idx + 2] = val;
+      img.data[idx] = Math.max(0, Math.min(255, Math.floor((nx * 0.5 + 0.5) * 255)));
+      img.data[idx + 1] = Math.max(0, Math.min(255, Math.floor((ny * 0.5 + 0.5) * 255)));
+      img.data[idx + 2] = 220;
       img.data[idx + 3] = 255;
     }
   }
   wCtx.putImageData(img, 0, 0);
-  const waveTex = new THREE.CanvasTexture(wCv);
-  waveTex.wrapS = waveTex.wrapT = THREE.RepeatWrapping;
-  waveTex.repeat.set(95, 95);
+  const waterNormals = new THREE.CanvasTexture(wCv);
+  waterNormals.wrapS = waterNormals.wrapT = THREE.RepeatWrapping;
 
-  const oceanMat = new THREE.MeshPhysicalMaterial({
-    color: 0x083b8c,
-    roughness: 0.16,
-    metalness: 0.45,
-    bumpMap: waveTex,
-    bumpScale: 0.28,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.08,
-    envMapIntensity: 1.35
+  const ocean = new Water(new THREE.CircleGeometry(3200, 64), {
+    textureWidth: 512,
+    textureHeight: 512,
+    waterNormals,
+    sunDirection: new THREE.Vector3(-0.4, 0.35, -0.7).normalize(),
+    sunColor: 0xffe49e,
+    waterColor: 0x062f87,
+    distortionScale: 8.5,
+    fog: false
   });
-  const oceanGeo = new THREE.CircleGeometry(3200, 96);
-  oceanGeo.rotateX(-Math.PI / 2);
-  const ocean = new THREE.Mesh(oceanGeo, oceanMat);
+  ocean.rotation.x = -Math.PI / 2;
   ocean.position.y = -0.22;
-  if (ocean.material.uniforms.size) ocean.material.uniforms.size.value = 3.5;
+  if (ocean.material?.uniforms?.size) ocean.material.uniforms.size.value = 6.0;
+  if (ocean.material?.uniforms?.rf0) ocean.material.uniforms.rf0.value = 0.04;
   world.add(ocean);
 
   const gCv = document.createElement("canvas"); gCv.width = 512; gCv.height = 512;
