@@ -27,7 +27,7 @@ export default function CreateRoomModal({ onClose, onCreate }) {
   const [rawImg, setRawImg] = useState("");
   const [cropPos, setCropPos] = useState({ x: 0, y: 0 });
   const [cropZoom, setCropZoom] = useState(1);
-  const dragRef = useRef({ active: false, sx: 0, sy: 0, ox: 0, oy: 0 });
+  const dragRef = useRef({ active: false, pinching: false, sx: 0, sy: 0, ox: 0, oy: 0, dist: 0, oz: 1 });
   const imgElRef = useRef(null);
 
   const handleCover = (e) => {
@@ -126,19 +126,32 @@ export default function CreateRoomModal({ onClose, onCreate }) {
           <div onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: "330px", borderRadius: "24px", padding: "18px", background: "linear-gradient(180deg, rgba(56,25,96,0.98), rgba(18,7,36,0.98))", border: "1px solid rgba(216,180,254,0.5)", color: "#fff", display: "flex", flexDirection: "column", alignItems: "center", gap: "12px" }}>
             <div style={{ fontSize: "15px", fontWeight: "bold", color: "#f5d0fe" }}>اسحب الصورة باللمس لضبط القص</div>
             <div
-              onTouchStart={(e) => { const t = e.touches[0]; dragRef.current = { active: true, sx: t.clientX, sy: t.clientY, ox: cropPos.x, oy: cropPos.y }; }}
-              onTouchMove={(e) => { if (!dragRef.current.active) return; const t = e.touches[0]; setCropPos({ x: dragRef.current.ox + (t.clientX - dragRef.current.sx), y: dragRef.current.oy + (t.clientY - dragRef.current.sy) }); }}
-              onTouchEnd={() => { dragRef.current.active = false; }}
+              onTouchStart={(e) => {
+                if (e.touches.length === 2) {
+                  const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+                  dragRef.current = { ...dragRef.current, active: false, pinching: true, dist: d, oz: cropZoom };
+                } else if (e.touches.length === 1) {
+                  const t = e.touches[0];
+                  dragRef.current = { ...dragRef.current, active: true, pinching: false, sx: t.clientX, sy: t.clientY, ox: cropPos.x, oy: cropPos.y };
+                }
+              }}
+              onTouchMove={(e) => {
+                if (e.touches.length === 2 && dragRef.current.pinching) {
+                  const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+                  const nz = Math.min(3.5, Math.max(0.6, dragRef.current.oz * (d / dragRef.current.dist)));
+                  setCropZoom(nz);
+                } else if (e.touches.length === 1 && dragRef.current.active) {
+                  const t = e.touches[0];
+                  setCropPos({ x: dragRef.current.ox + (t.clientX - dragRef.current.sx), y: dragRef.current.oy + (t.clientY - dragRef.current.sy) });
+                }
+              }}
+              onTouchEnd={() => { dragRef.current.active = false; dragRef.current.pinching = false; }}
               onMouseDown={(e) => { dragRef.current = { active: true, sx: e.clientX, sy: e.clientY, ox: cropPos.x, oy: cropPos.y }; }}
               onMouseMove={(e) => { if (!dragRef.current.active) return; setCropPos({ x: dragRef.current.ox + (e.clientX - dragRef.current.sx), y: dragRef.current.oy + (e.clientY - dragRef.current.sy) }); }}
               onMouseUp={() => { dragRef.current.active = false; }}
               style={{ width: "240px", height: "240px", borderRadius: "20px", overflow: "hidden", position: "relative", background: "#140826", border: "2px solid #d946ef", touchAction: "none", display: "flex", alignItems: "center", justifyContent: "center", cursor: "grab" }}
             >
               <img ref={imgElRef} src={rawImg} alt="crop" draggable={false} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", transform: `translate(${cropPos.x}px, ${cropPos.y}px) scale(${cropZoom})`, userSelect: "none", pointerEvents: "none" }} />
-            </div>
-            <div style={{ width: "100%", display: "flex", alignItems: "center", gap: "10px" }}>
-              <span style={{ fontSize: "12px", color: "#d8b4fe" }}>التكبير</span>
-              <input type="range" min="0.8" max="2.5" step="0.05" value={cropZoom} onChange={(e) => setCropZoom(Number(e.target.value))} style={{ flex: 1, accentColor: "#d946ef" }} />
             </div>
             <div style={{ width: "100%", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
               <button type="button" onClick={() => setRawImg("")} style={{ padding: "10px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.35)", background: "rgba(255,255,255,0.08)", color: "#e9d5ff", fontSize: "13px", cursor: "pointer" }}>إلغاء</button>
