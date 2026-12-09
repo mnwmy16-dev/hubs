@@ -78,6 +78,10 @@ export default function CreateRoomModal({ onClose, onCreate }) {
         <div style={{ marginBottom: "12px" }}>
           <div style={{ fontSize: "12px", fontWeight: "bold", color: "#e9d5ff", marginBottom: "5px", borderRight: "3px solid #c084fc", paddingRight: "8px" }}>اسم الغرفة</div>
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="أدخل اسم غرفتك..." style={{ width: "100%", padding: "11px 14px", borderRadius: "14px", background: "rgba(38, 16, 66, 0.78)", border: "1px solid rgba(216,180,254,0.32)", color: "#fff", fontSize: "14px", outline: "none", boxSizing: "border-box" }} />
+          <div style={{ marginTop: "14px" }}>
+            <div style={{ fontSize: "12px", fontWeight: "bold", color: "#e9d5ff", marginBottom: "6px", borderRight: "3px solid #c084fc", paddingRight: "8px" }}>رسالة الترحيب بالزوار</div>
+            <input value={welcomeMsg} onChange={(e) => setWelcomeMsg(e.target.value)} placeholder="أدخل رسالة الترحيب عند دخول الزوار..." style={{ width: "100%", padding: "12px 14px", borderRadius: "16px", background: "rgba(38, 16, 66, 0.78)", border: "1px solid rgba(216,180,254,0.32)", color: "#fff", fontSize: "14px", outline: "none", boxSizing: "border-box" }} />
+          </div>
         </div>
 
         <div style={{ marginBottom: "12px" }}>
