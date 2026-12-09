@@ -1,3 +1,4 @@
+import VipShopModal from "./VipShopModal.jsx";
 import React, { useState, useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -183,24 +184,7 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
           <span>✓</span>
         </button>
       </div>
-      {shopOpen && (() => {
-  const gemsBal = Number(localStorage.getItem("veloura_gems") || 450);
-  const sTab = window._vShopTab || "clothes";
-  const items = [
-    { id: "c1", tab: "clothes", name: "طقم النخبة البنفسجي", price: 300, cur: "coins", color: "#9333ea" },
-    { id: "c2", tab: "clothes", name: "سترة الليل الملكية", price: 450, cur: "coins", color: "#1e293b" },
-    { id: "c3", tab: "clothes", name: "بدلة السايبر نيون", price: 120, cur: "gems", color: "#d946ef" },
-    { id: "ch1", tab: "chars", name: "شخصية نجم VIP", price: 250, cur: "gems", color: "#facc15" },
-    { id: "ch2", tab: "chars", name: "شخصية الظل الملكي", price: 800, cur: "coins", color: "#6366f1" },
-    { id: "f1", tab: "face", name: "عيون الكريستال الأزرق", price: 180, cur: "coins", color: "#38bdf8" },
-    { id: "f2", tab: "face", name: "توهج النيون البنفسجي", price: 60, cur: "gems", color: "#c084fc" },
-    { id: "s1", tab: "shoes", name: "حذاء النيون المضيء", price: 250, cur: "coins", color: "#38bdf8" },
-    { id: "s2", tab: "shoes", name: "حذاء البرق الذهبي", price: 90, cur: "gems", color: "#f59e0b" },
-    { id: "a1", tab: "acc", name: "تاج الهولوغرام", price: 600, cur: "coins", color: "#e879f9" },
-    { id: "a2", tab: "acc", name: "أجنحة النور الملكية", price: 300, cur: "gems", color: "#f472b6" }
-  ].filter(it => it.tab === sTab);
-  return (<div onClick={() => setShopOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 10000, background: "rgba(11,4,24,0.85)", backdropFilter: "blur(12px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl" }}><div onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: "375px", borderRadius: "24px", padding: "18px", background: "linear-gradient(180deg,#2d114d,#160829)", border: "1.5px solid rgba(216,180,254,0.38)" }}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}><span style={{ fontSize: "17px", fontWeight: "900", color: "#f5d0fe" }}>متجر الأزياء VIP</span><div style={{ display: "flex", alignItems: "center", gap: "6px" }}><span style={{ padding: "4px 10px", borderRadius: "12px", background: "rgba(250,204,21,0.16)", border: "1px solid rgba(250,204,21,0.4)", color: "#fde047", fontSize: "11px", fontWeight: "bold" }}>{coins} عملة</span><span style={{ padding: "4px 10px", borderRadius: "12px", background: "rgba(192,132,252,0.18)", border: "1px solid rgba(192,132,252,0.45)", color: "#e9d5ff", fontSize: "11px", fontWeight: "bold" }}>{gemsBal} جوهرة</span><button type="button" onClick={() => setShopOpen(false)} style={{ width: "28px", height: "28px", borderRadius: "50%", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(216,180,254,0.3)", color: "#fff", cursor: "pointer" }}>✕</button></div></div><div style={{ display: "flex", gap: "5px", overflowX: "auto", marginBottom: "12px" }}>{[{ id: "chars", label: "الشخصيات" }, { id: "clothes", label: "الملابس" }, { id: "face", label: "الملامح" }, { id: "shoes", label: "الأحذية" }, { id: "acc", label: "الإكسسوارات" }].map(t => (<button key={t.id} type="button" onClick={() => { window._vShopTab = t.id; setCoins(c => c); }} style={{ padding: "6px 11px", borderRadius: "12px", border: sTab === t.id ? "1px solid #f0abfc" : "1px solid rgba(216,180,254,0.25)", background: sTab === t.id ? "linear-gradient(90deg,#9333ea,#c026d3)" : "rgba(255,255,255,0.06)", color: "#fff", fontSize: "11.5px", fontWeight: "bold", whiteSpace: "nowrap", cursor: "pointer" }}>{t.label}</button>))}</div><div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>{items.map(p => (<div key={p.id} style={{ background: "rgba(45,20,78,0.78)", border: "1px solid rgba(216,180,254,0.25)", borderRadius: "16px", padding: "12px", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}><div style={{ width: "48px", height: "48px", borderRadius: "14px", background: p.color, border: "1.5px solid rgba(255,255,255,0.3)" }} /><div style={{ fontSize: "12px", fontWeight: "bold", color: "#fff", textAlign: "center" }}>{p.name}</div><button type="button" onClick={() => { if (p.cur === "gems") { const g = Number(localStorage.getItem("veloura_gems") || 450); if (g >= p.price) { localStorage.setItem("veloura_gems", String(g - p.price)); window.dispatchEvent(new Event("veloura_gems_updated")); setCoins(c => c); } } else if (coins >= p.price) { const nc = coins - p.price; setCoins(nc); localStorage.setItem("veloura_coins", String(nc)); } }} style={{ width: "100%", padding: "7px", borderRadius: "12px", border: "1px solid rgba(232,121,249,0.5)", background: p.cur === "gems" ? "linear-gradient(90deg,#c026d3,#db2777)" : "linear-gradient(90deg,#9333ea,#a21caf)", color: "#fff", fontSize: "11px", fontWeight: "bold", cursor: "pointer" }}>شراء ({p.price} {p.cur === "gems" ? "جوهرة" : "عملة"})</button></div>))}</div></div></div>);
-})()}
-</div>
+      {shopOpen && <VipShopModal onClose={() => setShopOpen(false)} onApplyLook={({ color, gender: g }) => { if (g) setGender(g); if (color && outfitMeshesRef.current) { outfitMeshesRef.current.forEach((m) => { const n = (m.name + (m.material?.name || "")).toLowerCase(); if (!n.includes("eye") && !n.includes("tooth") && !n.includes("hair") && !n.includes("head") && !n.includes("face")) m.material.color.set(color); }); } }} />}
+    </div>
   );
 }
