@@ -132,7 +132,7 @@ export default function VipShopModal({ onClose, onApplyLook }) {
           </div>
 
           <div style={{ padding: "6px 22px", borderRadius: "20px", background: "rgba(34,14,64,0.88)", border: "1.5px solid rgba(232,121,249,0.6)", boxShadow: "0 0 16px rgba(217,70,239,0.4)", color: "#fff", fontSize: "13px", fontWeight: "900" }}>
-            {active?.name || "حذاء النيون"}
+            <span style={{display:"inline-flex",alignItems:"center",gap:"6px"}}><SvgIcon id={tab} size={15} glow={true} /><span>{active?.name || "حذاء النيون"}</span></span>
           </div>
 
           <button type="button" onClick={onClose} style={{ pointerEvents: "auto", width: "36px", height: "36px", borderRadius: "50%", background: "rgba(34,14,64,0.88)", border: "1.5px solid rgba(232,121,249,0.55)", boxShadow: "0 0 14px rgba(217,70,239,0.35)", color: "#fff", fontSize: "18px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
@@ -177,6 +177,7 @@ export default function VipShopModal({ onClose, onApplyLook }) {
             const isOwn = owned.includes(item.id);
             return (
               <div key={item.id} onClick={() => handleSelect(item)} style={{ position: "relative", borderRadius: "18px", padding: "10px 8px", background: isSel ? "linear-gradient(180deg, rgba(112,26,117,0.65), rgba(46,16,101,0.9))" : "linear-gradient(180deg, rgba(46,16,101,0.55), rgba(22,9,48,0.88))", border: isSel ? "2px solid #f5d0fe" : "1px solid rgba(216,180,254,0.28)", boxShadow: isSel ? "0 0 18px rgba(232,121,249,0.65), inset 0 0 12px rgba(232,121,249,0.3)" : "none", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "6px", cursor: "pointer" }}>
+                {isSel && <span style={{position:"absolute",top:"7px",right:"7px",width:"18px",height:"18px",borderRadius:"50%",background:"rgba(232,121,249,0.25)",border:"1.5px solid #f5d0fe",color:"#fff",fontSize:"11px",fontWeight:"900",display:"flex",alignItems:"center",justifyContent:"center"}}>✓</span>}
                 {isOwn && <span style={{ position: "absolute", top: "6px", left: "7px", fontSize: "9px", padding: "1px 6px", borderRadius: "6px", background: "rgba(16,185,129,0.25)", border: "1px solid #34d399", color: "#6ee7b7", fontWeight: "bold" }}>مملوك</span>}
                 {item.img ? (
                   <img src={item.img} alt={item.name} style={{ width: "48px", height: "48px", borderRadius: "12px", objectFit: "cover", border: "1px solid rgba(255,255,255,0.3)" }} />
