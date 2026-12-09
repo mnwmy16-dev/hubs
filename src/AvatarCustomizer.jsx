@@ -118,7 +118,7 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
     };
     loop();
     return () => { cancelAnimationFrame(id); renderer.dispose(); };
-  }, [gender]);
+  }, [gender, shopOpen]);
 
   useEffect(() => {
     const hex = items.clothes[selections.clothes].color;
@@ -132,8 +132,7 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
 
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 9999, background: "radial-gradient(circle at 50% 24%, #361757 0%, #1b0b30 58%, #10061e 100%)", color: "#fff", display: "flex", flexDirection: "column", justifyContent: "space-between", fontFamily: "sans-serif", direction: "rtl" }}>
-      {/* Top Header */}
-      <div style={{ padding: "16px 16px 0", display: "flex", justifyContent: "space-between", alignItems: "center", zIndex: 10 }}>
+      {!shopOpen && (<div style={{ padding: "16px 16px 0", display: "flex", justifyContent: "space-between", alignItems: "center", zIndex: 10 }}>
         <button type="button" onClick={onClose} style={{ width: "38px", height: "38px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", border: "1px solid rgba(216,180,254,0.28)", color: "#fff", fontSize: "20px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>‹</button>
         <span style={{ fontSize: "22px", fontWeight: "900", color: "#fff", textShadow: "0 0 12px rgba(216,180,254,0.55)" }}>تخصيص شخصيتك</span>
         <button type="button" onClick={() => setShopOpen(true)} style={{ padding: "8px 13px", borderRadius: "20px", background: "linear-gradient(135deg, rgba(88,28,135,0.75), rgba(45,20,78,0.9))", border: "1px solid rgba(232,121,249,0.5)", boxShadow: "0 0 14px rgba(217,70,239,0.35)", color: "#f0abfc", fontSize: "12px", fontWeight: "bold", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f0abfc" strokeWidth="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>المتجر</span></button>
