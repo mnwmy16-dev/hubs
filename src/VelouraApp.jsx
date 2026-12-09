@@ -22,8 +22,8 @@ export default function VelouraApp() {
     const isVip = localStorage.getItem("veloura_vip_verified") === "true" || Number(localStorage.getItem("veloura_verified_until") || 0) > Date.now();
     const ownerWelcome = (() => { try { const wm = JSON.parse(localStorage.getItem("veloura_room_welcomes") || "{}"); return room?.welcomeMsg || wm[room?.id] || wm[room?.name] || (room?.name === "مقهى ليلي" ? "أهلاً بكم في مقهى ليلي VIP، نتمنى لكم وقتاً ممتعاً!" : ""); } catch { return ""; } })();
     const baseMsgs = isVip
-      ? [{ sender: "VIP", playerName: pName, isVipJoin: true }, { sender: "النظام", text: "أهلاً بك في الغرفة!" }]
-      : [{ sender: "النظام", text: `انضم ${pName} إلى الغرفة!` }, { sender: "النظام", text: "أهلاً بك في الغرفة!" }];
+      ? [{ sender: "VIP", playerName: pName, isVipJoin: true }]
+      : [{ sender: "النظام", text: `انضم ${pName} إلى الغرفة!` }];
     if (ownerWelcome) baseMsgs.push({ sender: room?.ownerName || "صاحب الغرفة", text: ownerWelcome });
     setMessages(baseMsgs);
     setLoadProgress(15); setTimeout(() => { setLoadProgress(100); setIsLoadingRoom(false); }, 2500);
