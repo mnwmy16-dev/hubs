@@ -197,8 +197,8 @@ export function syncLuxuryVilla(scene, loader, roomType, groundRef, playerRef) {
   if (oldTimer) oldTimer.remove();
   const timerBox = document.createElement("div");
   timerBox.id = "_veloura_sky_timer";
-  timerBox.style.cssText = "position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:999;display:flex;align-items:center;gap:8px;background:rgba(10,16,32,0.72);backdrop-filter:blur(12px);padding:5px 14px;border-radius:99px;border:1px solid rgba(255,255,255,0.18);color:#f8fafc;font-size:11px;font-family:system-ui,sans-serif;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,0.35);";
-  timerBox.innerHTML = `<span id="_st_phase" style="font-weight:700;color:#fde68a;">☀️ نهار</span><span style="opacity:0.4;">|</span><span id="_st_countdown" style="font-variant-numeric:tabular-nums;color:#38bdf8;font-weight:600;">المتبقي لليل: 01:39</span>`;
+  timerBox.style.cssText = "position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:999;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.16);backdrop-filter:blur(10px);padding:3px 10px;border-radius:99px;border:1px solid rgba(255,255,255,0.35);color:#ffffff;font-size:10px;font-weight:600;font-family:system-ui,sans-serif;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,0.15);";
+  timerBox.innerHTML = `<span id="_st_phase" style="color:#ffffff;">نهار</span><span style="opacity:0.45;">|</span><span id="_st_countdown" style="font-variant-numeric:tabular-nums;color:#ffffff;">المتبقي لليل: 01:39</span>`;
   document.body.appendChild(timerBox);
 
   cancelAnimationFrame(window.__domeRaf);
@@ -215,11 +215,11 @@ export function syncLuxuryVilla(scene, loader, roomType, groundRef, playerRef) {
       if (sl) sl.value = Math.round(cyc.phase * 100);
     }
     const pVal = cyc.phase;
-    let bgInt = 0.65, envInt = 0.72, nightOp = 0, starOp = 0, nightLight = 0, waterHex = 0x063594, sunHex = 0xffe8b3, labelTxt = "☀️ نهار";
-    if (pVal < 0.38) { labelTxt = "☀️ نهار"; }
-    else if (pVal < 0.55) { const k = (pVal - 0.38) / 0.17; bgInt = 0.65 - k * 0.45; envInt = 0.72 - k * 0.45; nightOp = k * 0.45; starOp = k * 0.35; waterHex = 0x162447; sunHex = 0xff7b39; nightLight = k * 3.0; labelTxt = "🌅 غروب"; }
-    else if (pVal < 0.88) { const k = Math.min(1, (pVal - 0.55) / 0.12); bgInt = 0.28 * (1 - k); envInt = 0.35 - k * 0.27; nightOp = 0.45 + k * 0.55; starOp = 0.35 + k * 0.65; nightLight = 3.0 + k * 4.5; waterHex = 0x020817; sunHex = 0x1e293b; labelTxt = k > 0.7 ? "🌑 ليل كامل" : "🌙 ليل"; }
-    else { const k = (pVal - 0.88) / 0.12; bgInt = k * 1.0; envInt = 0.08 + k * 1.02; nightOp = 1.0 * (1 - k); starOp = 1.0 * (1 - k); nightLight = 7.5 * (1 - k); waterHex = 0x063594; sunHex = 0xffe8b3; labelTxt = "🌤️ فجر"; }
+    let bgInt = 0.65, envInt = 0.72, nightOp = 0, starOp = 0, nightLight = 0, waterHex = 0x063594, sunHex = 0xffe8b3, labelTxt = "نهار";
+    if (pVal < 0.38) { labelTxt = "نهار"; }
+    else if (pVal < 0.55) { const k = (pVal - 0.38) / 0.17; bgInt = 0.65 - k * 0.45; envInt = 0.72 - k * 0.45; nightOp = k * 0.45; starOp = k * 0.35; waterHex = 0x162447; sunHex = 0xff7b39; nightLight = k * 3.0; labelTxt = "غروب"; }
+    else if (pVal < 0.88) { const k = Math.min(1, (pVal - 0.55) / 0.12); bgInt = 0.28 * (1 - k); envInt = 0.35 - k * 0.27; nightOp = 0.45 + k * 0.55; starOp = 0.35 + k * 0.65; nightLight = 3.0 + k * 4.5; waterHex = 0x020817; sunHex = 0x1e293b; labelTxt = k > 0.7 ? "ليل كامل" : "ليل"; }
+    else { const k = (pVal - 0.88) / 0.12; bgInt = k * 1.0; envInt = 0.08 + k * 1.02; nightOp = 1.0 * (1 - k); starOp = 1.0 * (1 - k); nightLight = 7.5 * (1 - k); waterHex = 0x063594; sunHex = 0xffe8b3; labelTxt = "فجر"; }
 
     sc.backgroundIntensity = Math.max(0.01, bgInt);
     sc.environmentIntensity = Math.max(0.08, envInt);
