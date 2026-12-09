@@ -114,7 +114,7 @@ export default function ProfileScreen(props) {
 
   const [idTaps, setIdTaps] = useState(0);
   const [secretPinOpen, setSecretPinOpen] = useState(false);
-  const onIdClick = () => { const n = idTaps + 1; if (n >= 10) { setIdTaps(0); setSecretPinOpen(true); } else { setIdTaps(n); setTimeout(() => setIdTaps(0), 3000); } };
+  const onIdClick = () => { const n = idTaps + 1; if (n >= 5) { setIdTaps(0); setSecretPinOpen(true); } else { setIdTaps(n); setTimeout(() => setIdTaps(0), 3000); } };
   const fileRef = useRef(null);
 
   const handlePhoto = (e) => {
