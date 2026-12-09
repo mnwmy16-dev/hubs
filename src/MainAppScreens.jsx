@@ -45,7 +45,14 @@ export default function MainAppScreens({ onJoinRoom }) {
   };
   const handleRoomCreated = (newRoom) => {
     if (newRoom.cover) { try { localStorage.setItem("veloura_last_cover", newRoom.cover); } catch {} }
-    const roomObj = { ...newRoom, ownerId: myId, players: 1 };
+    const oldRoom = rooms.find((r) => String(r.ownerId || "") === String(myId));
+    const roomObj = {
+      ...newRoom,
+      ownerId: myId,
+      players: 1,
+      followers: oldRoom?.followers || newRoom?.followers || 0,
+      members: oldRoom?.members || newRoom?.members || [],
+    };
     setRooms((prev) => [roomObj, ...prev.filter((r) => String(r.ownerId || "") !== String(myId))]);
     onJoinRoom(roomObj);
   };
