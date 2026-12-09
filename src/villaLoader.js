@@ -177,39 +177,12 @@ export function syncLuxuryVilla(scene, loader, roomType, groundRef, playerRef) {
   }
 
   
-  const _sv = JSON.parse(localStorage.getItem("_veloura_sky_saved") || "null");
-  window.__skyCycle = _sv ? { ..._sv, saved: true } : { durationSec: 1800, phase: 0, paused: false, saved: true };
+  window.__skyCycle = { durationSec: 180, phase: 0, paused: false };
 
   const oldBox = document.getElementById("_veloura_time_ctrl");
   if (oldBox) oldBox.remove();
 
-  if (window.__skyCycle.saved) return;
-  const tBox = document.createElement("div");
-  tBox.id = "_veloura_time_ctrl";
-  tBox.style.cssText = "position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:99999;display:flex;flex-direction:column;gap:8px;background:linear-gradient(145deg,rgba(10,16,32,0.9),rgba(20,30,58,0.85));backdrop-filter:blur(18px) saturate(160%);padding:10px 14px;border-radius:18px;border:1px solid rgba(148,163,184,0.32);box-shadow:0 12px 32px rgba(0,0,0,0.6),inset 0 1px 0 rgba(255,255,255,0.18);color:#f8fafc;font-size:11px;font-family:system-ui,sans-serif;width:300px;";
-  tBox.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:5px;"><span id="_tc_label" style="font-weight:700;color:#fde68a;min-width:65px;">☀️ نهار</span><button id="_tc_dur" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#e2e8f0;border-radius:10px;padding:4px 8px;font-weight:600;">المدة: 1 ساعة</button><button id="_tc_pause" style="background:linear-gradient(135deg,#0284c7,#0369a1);border:1px solid rgba(56,189,248,0.45);color:#fff;border-radius:10px;padding:4px 9px;font-weight:600;">إيقاف</button><button id="_tc_save" style="background:linear-gradient(135deg,#059669,#047857);border:1px solid rgba(52,211,153,0.5);color:#fff;border-radius:10px;padding:4px 10px;font-weight:700;">احفظ</button></div><div style="display:flex;align-items:center;gap:8px;background:rgba(0,0,0,0.32);padding:5px 9px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);"><span>☀️</span><input id="_tc_slider" type="range" min="0" max="100" value="0" style="flex:1;accent-color:#38bdf8;height:5px;" /><span>🌕</span></div>`;
-  document.body.appendChild(tBox);
-
-  const durations = [{ label: "1 د", sec: 60 }, { label: "10 د", sec: 600 }, { label: "30 د", sec: 1800 }, { label: "1 ساعة", sec: 3600 }, { label: "3 ساعات", sec: 10800 }, { label: "6 ساعات", sec: 21600 }];
-  let dIdx = 3;
-  document.getElementById("_tc_dur").onclick = () => {
-    dIdx = (dIdx + 1) % durations.length;
-    window.__skyCycle.durationSec = durations[dIdx].sec;
-    document.getElementById("_tc_dur").textContent = "المدة: " + durations[dIdx].label;
-  };
-  document.getElementById("_tc_pause").onclick = () => {
-    window.__skyCycle.paused = !window.__skyCycle.paused;
-    document.getElementById("_tc_pause").textContent = window.__skyCycle.paused ? "تشغيل" : "إيقاف";
-  };
-  document.getElementById("_tc_slider").oninput = (e) => {
-    window.__skyCycle.paused = true;
-    document.getElementById("_tc_pause").textContent = "تشغيل";
-    window.__skyCycle.phase = Number(e.target.value) / 100;
-  };
-  document.getElementById("_tc_save").onclick = () => {
-    localStorage.setItem("_veloura_sky_saved", JSON.stringify(window.__skyCycle));
-    tBox.remove();
-  };
+  
 
   const ocean = world.getObjectByName("_real_ocean");
   const nightSkyMesh = world.getObjectByName("_night_sky");
