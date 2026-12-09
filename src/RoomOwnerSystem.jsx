@@ -33,6 +33,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
   const [name, setName] = useState((room?.title || room?.name || "غرفة Veloura").replace(/[\u{1F300}-\u{1FAFF}]/gu, "").trim());
   const [joinGems, setJoinGems] = useState(Number(room?.joinGems ?? 50));
   const [followed, setFollowed] = useState(false);
+  const [showJoinedBadge, setShowJoinedBadge] = useState(false);
   const [joinedMember, setJoinedMember] = useState(false);
   const [hideJoinBtn, setHideJoinBtn] = useState(false);
   const [followers, setFollowers] = useState(Number(room?.followers || 1450));
@@ -66,6 +67,8 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
       setGemsBalance(next);
       try { localStorage.setItem("veloura_gems", String(next)); } catch {}
       setJoinedMember(true);
+  setShowJoinedBadge(true);
+  setTimeout(() => setShowJoinedBadge(false), 1000);
       setTimeout(() => setHideJoinBtn(true), 5000);
     }
   };
