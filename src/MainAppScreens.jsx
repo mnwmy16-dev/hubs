@@ -44,6 +44,7 @@ export default function MainAppScreens({ onJoinRoom }) {
     else setShowCreateModal(true);
   };
   const handleRoomCreated = (newRoom) => {
+    if (newRoom.cover) { try { localStorage.setItem("veloura_last_cover", newRoom.cover); } catch {} }
     const roomObj = { ...newRoom, ownerId: myId, players: 1 };
     setRooms((prev) => [roomObj, ...prev.filter((r) => String(r.ownerId || "") !== String(myId))]);
     onJoinRoom(roomObj);
