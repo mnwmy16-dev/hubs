@@ -33,7 +33,12 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
   const [welcomeMsg, setWelcomeMsg] = useState(() => { try { const wm = JSON.parse(localStorage.getItem("veloura_room_welcomes") || "{}"); return room?.welcomeMsg || wm[room?.id] || wm[room?.name] || ""; } catch { return ""; } });
   const [name, setName] = useState((room?.title || room?.name || "غرفة Veloura").replace(/[\u{1F300}-\u{1FAFF}]/gu, "").trim());
   const [joinGems, setJoinGems] = useState(Number(room?.joinGems ?? 50));
-  const [followed, setFollowed] = useState(false);
+  const [followed, setFollowed] = useState(() => {
+    try {
+      const list = JSON.parse(localStorage.getItem("veloura_followed_rooms") || "[]");
+      return list.some((r) => String(r.id) === String(room?.id));
+    } catch { return false; }
+  });
   const [showJoinedBadge, setShowJoinedBadge] = useState(false);
   const [joinedMember, setJoinedMember] = useState(false);
   const [hideJoinBtn, setHideJoinBtn] = useState(false);
@@ -59,7 +64,20 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
   const realVIPs = isActiveVIP ? [{ name: myName, role: "نشط لأكثر من " + stayHours + " ساعات", lvl: stayHours + " س", color: "#facc15", img: myPic }] : [];
   const realFollowers = followed ? [{ name: myName, img: myPic }] : [];
 
-  const handleFollow = (e) => { e.stopPropagation(); setFollowed(true); setFollowers((f) => f + 1); };
+  const handleFollow = (e) => {
+    e.stopPropagation();
+    if (followed) return;
+    setFollowed(true);
+    setFollowers((f) => f + 1);
+    try {
+      const list = JSON.parse(localStorage.getItem("veloura_followed_rooms") || "[]");
+      if (!list.some((r) => String(r.id) === String(room?.id))) {
+        list.unshift({ ...room, followers: followers + 1 });
+        localStorage.setItem("veloura_followed_rooms", JSON.stringify(list));
+        window.dispatchEvent(new Event("veloura_rooms_updated"));
+      }
+    } catch {}
+  };
   const handleJoinWithGems = (e) => {
     e.stopPropagation();
     if (joinedMember) return;
