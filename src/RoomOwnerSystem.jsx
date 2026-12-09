@@ -47,7 +47,12 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
     } catch { return false; }
   });
   const [hideJoinBtn, setHideJoinBtn] = useState(false);
-  const [followers, setFollowers] = useState(Number(room?.followers || 1450));
+  const [followers, setFollowers] = useState(() => {
+    try {
+      const stats = JSON.parse(localStorage.getItem("veloura_room_stats") || "{}");
+      return Number(stats[String(room?.id || room?.name)]?.followers || 0);
+    } catch { return 0; }
+  });
   const [gemsBalance, setGemsBalance] = useState(() => Number(localStorage.getItem("veloura_gems") || 450));
   const roomKey = "veloura_time_" + (room?.id || "default");
   const [staySeconds, setStaySeconds] = useState(() => Number(localStorage.getItem(roomKey) || 0));
@@ -136,8 +141,8 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
           (!joinedMember || showJoinedBadge) ? (<button type="button" onClick={(e) => {
   e.stopPropagation();
   if (joinedMember) return;
-  const cost = Number(joinGems || 50);
-  const curGems = Number(localStorage.getItem("veloura_gems") || 0);
+  const cost = Number(joinGems ?? 0);
+  const curGems = Number(localStorage.getItem("veloura_gems") ?? 6759);
   if (curGems < cost) {
     alert("رصيد الماس غير كافٍ للانضمام!");
     return;
@@ -277,7 +282,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
             </div>
 
             <div style={{ marginBottom: "14px" }}>
-              <div style={{ fontSize: "11px", color: "#e9d5ff", marginBottom: "5px" }}>قيمة الانضمام بالجواهر (رصيدك: {gemsBalance})</div>
+              <div style={{ fontSize: "11px", color: "#e9d5ff", marginBottom: "5px" }}>قيمة الانضمام بالجواهر (رصيدك: {Number(localStorage.getItem("veloura_gems") ?? 6759)})</div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "6px" }}>
                 {[0, 25, 50, 100].map((g) => (
                   <button key={g} type="button" onClick={() => setJoinGems(g)} style={{ padding: "7px 0", borderRadius: "12px", background: joinGems === g ? "linear-gradient(90deg, #9333ea, #6b21a8)" : "rgba(42, 18, 72, 0.78)", border: joinGems === g ? "1px solid #f0abfc" : "1px solid rgba(216,180,254,0.28)", color: "#fde047", fontSize: "10px", fontWeight: "bold", cursor: "pointer" }}>{g === 0 ? "مجاني" : g}</button>
