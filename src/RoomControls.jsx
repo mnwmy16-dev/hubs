@@ -193,14 +193,14 @@ export default function RoomControls({ nearChair, onSit, onAnim, onJump, onPunch
 
       <div style={styles.chatBox}>
         {messages.map((m, i) => m.isVipJoin ? (
-          <div key={i} style={{ direction: "rtl", display: "inline-flex", alignItems: "center", gap: "6px", padding: "7px 14px", borderRadius: "16px", background: "linear-gradient(270deg, rgba(88,28,135,0.92) 0%, rgba(79,70,229,0.88) 48%, rgba(14,116,144,0.92) 100%)", border: "1.5px solid #7dd3fc", boxShadow: "0 0 16px rgba(56,189,248,0.45), 0 4px 12px rgba(0,0,0,0.35)", fontSize: "13px", fontWeight: "900", whiteSpace: "nowrap", maxWidth: "fit-content" }}>
+          <div key={i} style={{ direction: "rtl", display: "inline-flex", alignItems: "center", gap: "4px", padding: "4px 10px", borderRadius: "12px", background: "linear-gradient(270deg, rgba(88,28,135,0.92) 0%, rgba(79,70,229,0.88) 48%, rgba(14,116,144,0.92) 100%)", border: "1px solid #7dd3fc", boxShadow: "0 0 10px rgba(56,189,248,0.4)", fontSize: "11px", fontWeight: "900", whiteSpace: "nowrap", maxWidth: "fit-content" }}>
             <span style={{ color: "#fde047", textShadow: "0 0 8px rgba(250,204,21,0.6)" }}>انضم</span>
             <span style={{ color: "#fff" }}>{m.playerName || "Veloura"}</span>
-            <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "16px", height: "16px", borderRadius: "50%", background: "#38bdf8", color: "#fff", fontSize: "10px", fontWeight: "900", boxShadow: "0 0 8px #38bdf8" }}>✓</span>
+            <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "13px", height: "13px", borderRadius: "50%", background: "#38bdf8", color: "#fff", fontSize: "8px", fontWeight: "900", boxShadow: "0 0 8px #38bdf8" }}>✓</span>
             <span style={{ color: "#f8fafc" }}>إلى الغرفة!</span>
           </div>
         ) : (
-          <div key={i} style={{ ...styles.msg, direction: "rtl", background: "rgba(255, 255, 255, 0.16)", backdropFilter: "blur(14px)", border: "1.5px solid rgba(255, 255, 255, 0.45)", boxShadow: "0 4px 16px rgba(0,0,0,0.3)", color: "#fff", whiteSpace: "nowrap", maxWidth: "fit-content" }}>
+          <div key={i} style={{ ...styles.msg, direction: "rtl", padding: "4px 10px", borderRadius: "12px", fontSize: "11px", background: "rgba(255, 255, 255, 0.16)", backdropFilter: "blur(14px)", border: "1px solid rgba(255, 255, 255, 0.45)", boxShadow: "0 2px 8px rgba(0,0,0,0.25)", color: "#fff", whiteSpace: "nowrap", maxWidth: "fit-content" }}>
             <strong>{m.sender}:</strong> {m.text}
           </div>
         ))}
