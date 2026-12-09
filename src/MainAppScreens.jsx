@@ -41,13 +41,31 @@ export default function MainAppScreens({ onJoinRoom }) {
 
     const myId = localStorage.getItem("veloura_id") || "849201";
   const handleOpenCreateClick = () => {
-    const hasMyRoom = rooms.some((r) => String(r.ownerId || "") === String(myId));
+    const savedMyRoomId = localStorage.getItem("veloura_my_room_id");
+    const myName = localStorage.getItem("veloura_name") || "";
+    const isMine = (r) =>
+      (savedMyRoomId && String(r?.id) === String(savedMyRoomId)) ||
+      String(r?.ownerId || "") === String(myId) ||
+      (myName && String(r?.ownerName || "") === String(myName));
+    const hasMyRoom =
+      rooms.some(isMine) ||
+      (() => {
+        try {
+          return JSON.parse(localStorage.getItem("veloura_followed_rooms") || "[]").some(isMine);
+        } catch { return false; }
+      })();
     if (hasMyRoom) setConfirmReplaceOpen(true);
     else setShowCreateModal(true);
   };
   const handleRoomCreated = (newRoom) => {
     if (newRoom.cover) { try { localStorage.setItem("veloura_last_cover", newRoom.cover); } catch {} }
-    const oldRoom = rooms.find((r) => String(r.ownerId || "") === String(myId));
+    const prevMyRoomId = localStorage.getItem("veloura_my_room_id");
+    const myName = localStorage.getItem("veloura_name") || "";
+    const isMine = (r) =>
+      (prevMyRoomId && String(r?.id) === String(prevMyRoomId)) ||
+      String(r?.ownerId || "") === String(myId) ||
+      (myName && String(r?.ownerName || "") === String(myName));
+    const oldRoom = rooms.find(isMine);
     const roomObj = {
       ...newRoom,
       ownerId: myId,
@@ -55,7 +73,8 @@ export default function MainAppScreens({ onJoinRoom }) {
       followers: oldRoom?.followers || newRoom?.followers || 0,
       members: oldRoom?.members || newRoom?.members || [],
     };
-    setRooms((prev) => [roomObj, ...prev.filter((r) => String(r.ownerId || "") !== String(myId))]);
+    localStorage.setItem("veloura_my_room_id", String(roomObj.id));
+    setRooms((prev) => [roomObj, ...prev.filter((r) => !isMine(r))]);
     setActiveRoomId(roomObj.id);
     onJoinRoom(roomObj);
   };
