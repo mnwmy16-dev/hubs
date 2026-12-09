@@ -16,7 +16,20 @@ const CatIcon = ({ id, active }) => {
 export default function AvatarCustomizer({ initialGender = "male", onConfirm, onClose }) {
   const [gender, setGender] = useState(initialGender);
   const [category, setCategory] = useState("clothes");
-  const [shopOpen, setShopOpen] = useState(false);
+  const [shopOpen, setShopOpen] = useState(() => {
+    const auto = sessionStorage.getItem("veloura_auto_open_shop");
+    if (auto) { window._vShopTab = auto; sessionStorage.removeItem("veloura_auto_open_shop"); return true; }
+    return false;
+  });
+  React.useEffect(() => {
+    const onOpenShop = (e) => {
+      const st = e?.detail?.shopTab || "chars";
+      window._vShopTab = st;
+      setShopOpen(true);
+    };
+    window.addEventListener("veloura_open_shop_tab", onOpenShop);
+    return () => window.removeEventListener("veloura_open_shop_tab", onOpenShop);
+  }, []);
   const [coins, setCoins] = useState(() => Number(localStorage.getItem("veloura_coins") || 1500));
   const [selections, setSelections] = useState({ clothes: 0, hair: 0, face: 0, shoes: 0, accessories: 0 });
   const mountRef = useRef(null), modelRef = useRef(null), outfitMeshesRef = useRef([]);

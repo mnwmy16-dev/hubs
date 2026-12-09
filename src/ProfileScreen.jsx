@@ -294,7 +294,21 @@ export default function ProfileScreen(props) {
                 const badgeColor = n.type === "char" ? "#facc15" : n.type === "clothes" ? "#e879f9" : "#38bdf8";
                 const badgeLabel = n.type === "char" ? "شخصية جديدة" : n.type === "clothes" ? "ألبسة جديدة" : "عرض خاص";
                 return (
-                  <div key={n.id} onClick={() => { const updated = notifs.map(x => x.id === n.id ? { ...x, unread: false } : x); setNotifs(updated); try { localStorage.setItem("veloura_notifications", JSON.stringify(updated)); } catch {} }} style={{ padding: "12px", borderRadius: "16px", background: n.unread ? "rgba(168,85,247,0.18)" : "rgba(255,255,255,0.05)", border: n.unread ? "1px solid rgba(232,121,249,0.5)" : "1px solid rgba(216,180,254,0.18)", display: "flex", flexDirection: "column", gap: "5px", cursor: "pointer" }}>
+                  <div key={n.id} onClick={() => {
+    const updated = notifs.map(x => x.id === n.id ? { ...x, unread: false } : x);
+    setNotifs(updated);
+    try { localStorage.setItem("veloura_notifications", JSON.stringify(updated)); } catch {}
+    setNotifOpen(false);
+    if (n.type === "char" || n.type === "clothes") {
+      window._vShopTab = n.type === "char" ? "chars" : "clothes";
+      sessionStorage.setItem("veloura_auto_open_shop", window._vShopTab);
+      window.dispatchEvent(new CustomEvent("veloura_navigate", { detail: { tab: "avatar", shopTab: window._vShopTab } }));
+      if (typeof onEditAvatar === "function") onEditAvatar();
+    } else if (n.type === "offer") {
+      setVerifyAlert("");
+      setVerifyModalOpen(true);
+    }
+  }} style={{ padding: "12px", borderRadius: "16px", background: n.unread ? "rgba(168,85,247,0.18)" : "rgba(255,255,255,0.05)", border: n.unread ? "1px solid rgba(232,121,249,0.5)" : "1px solid rgba(216,180,254,0.18)", display: "flex", flexDirection: "column", gap: "5px", cursor: "pointer" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                       <span style={{ fontSize: "10.5px", fontWeight: "bold", padding: "2px 8px", borderRadius: "8px", background: "rgba(255,255,255,0.08)", color: badgeColor, border: "1px solid " + badgeColor }}>{badgeLabel}</span>
                       <span style={{ fontSize: "10.5px", color: "#c4b5fd" }}>{n.time}</span>
