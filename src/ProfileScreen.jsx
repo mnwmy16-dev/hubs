@@ -198,14 +198,12 @@ export default function ProfileScreen(props) {
         </div>
 
         <div style={{ position: "relative", width: "92px", height: "92px", flexShrink: 0 }}>
-          <div onClick={() => fileRef.current && fileRef.current.click()} style={{ width: "92px", height: "92px", borderRadius: "50%", padding: "3px", cursor: "pointer", background: "linear-gradient(135deg, #facc15, #e879f9, #a855f7)", boxShadow: "0 0 22px rgba(217,70,239,0.65)" }}>
+          <div  style={{ width: "92px", height: "92px", borderRadius: "50%", padding: "3px", cursor: "pointer", background: "linear-gradient(135deg, #facc15, #e879f9, #a855f7)", boxShadow: "0 0 22px rgba(217,70,239,0.65)" }}>
             <div style={{ width: "100%", height: "100%", borderRadius: "50%", overflow: "hidden", background: "#1a0b2e", display: "flex", alignItems: "center", justifyContent: "center" }}>
               {savedPic ? <img src={savedPic} alt="avatar" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <IconUser />}
             </div>
           </div>
-          <button type="button" onClick={() => fileRef.current && fileRef.current.click()} style={{ position: "absolute", bottom: "-4px", left: "50%", transform: "translateX(-50%)", width: "28px", height: "28px", borderRadius: "50%", background: "#f8fafc", border: "2px solid #9333ea", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <IconCamera />
-          </button>
+          
           <input ref={fileRef} type="file" accept="image/*" onChange={handlePhoto} style={{ display: "none" }} />
         </div>
       </div>
