@@ -73,7 +73,16 @@ function Diorama3D({ type }) {
     let id;
     const loop = () => { id = requestAnimationFrame(loop); g.rotation.y += 0.008; renderer.render(scene, camera); };
     loop();
-    const renderReplaceModal = () => confirmReplace ? (
+    return () => { cancelAnimationFrame(id); renderer.dispose(); };
+  }, [type]);
+
+  return <div ref={ref} style={{ width: "160px", height: "168px", flexShrink: 0 }} />;
+}
+
+export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [confirmReplace, setConfirmReplace] = useState(false);
+  const renderReplaceModal = () => confirmReplace ? (
     <div onClick={() => setConfirmReplace(false)} style={{ position: "fixed", inset: 0, zIndex: 99999, background: "rgba(10,4,22,0.86)", backdropFilter: "blur(10px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl" }}>
       <div onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: "340px", borderRadius: "24px", padding: "22px", background: "linear-gradient(180deg, rgba(56,25,98,0.98), rgba(18,7,36,0.99))", border: "1.5px solid #e879f9", boxShadow: "0 0 28px rgba(217,70,239,0.5)", color: "#fff", textAlign: "center", display: "flex", flexDirection: "column", gap: "12px" }}>
         <div style={{ fontSize: "17px", fontWeight: "900", color: "#f5d0fe" }}>استبدال الغرفة الحالية؟</div>
@@ -85,15 +94,7 @@ function Diorama3D({ type }) {
       </div>
     </div>
   ) : null;
-  return () => { cancelAnimationFrame(id); renderer.dispose(); };
-  }, [type]);
-
-  return <div ref={ref} style={{ width: "160px", height: "168px", flexShrink: 0 }} />;
-}
-
-export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [confirmReplace, setConfirmReplace] = useState(false);
+  
   const [searchId, setSearchId] = useState("");
   const [searchRes, setSearchRes] = useState(null);
   const [viewingPlayer, setViewingPlayer] = useState(null);
