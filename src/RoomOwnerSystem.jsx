@@ -2,17 +2,17 @@ import React, { useState } from "react";
 
 const NeonIcon = ({ name, color = "#e879f9", size = 18 }) => {
   const st = { filter: `drop-shadow(0 0 5px ${color})` };
-  if (name === "sofa") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 11h20v6H2z"/><path d="M5 17v3M19 17v3"/></svg>;
-  if (name === "table") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><ellipse cx="12" cy="8" rx="9" ry="3"/><path d="M12 11v9M8 20h8"/></svg>;
-  if (name === "lights") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>;
-  if (name === "flowers") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><circle cx="12" cy="9" r="3"/><path d="M12 12v10M8 17c2-2 6-2 8 0"/></svg>;
-  if (name === "cake") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M12 7v4M12 4v1"/></svg>;
-  if (name === "arch") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M5 21V11a7 7 0 0 1 14 0v10M3 21h18"/></svg>;
-  if (name === "users") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>;
-  if (name === "star") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>;
-  if (name === "gem") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><polygon points="6 3 18 3 22 9 12 21 2 9 6 3"/></svg>;
-  if (name === "logout") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>;
-  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M2 7l4.5 4.5L12 5l5.5 6.5L22 7l-2 11H4L2 7z"/></svg>;
+  if (name === "sofa") return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 11h20v6H2z"/><path d="M5 17v3M19 17v3"/></svg>;
+  if (name === "table") return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><ellipse cx="12" cy="8" rx="9" ry="3"/><path d="M12 11v9M8 20h8"/></svg>;
+  if (name === "lights") return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>;
+  if (name === "flowers") return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><circle cx="12" cy="9" r="3"/><path d="M12 12v10M8 17c2-2 6-2 8 0"/></svg>;
+  if (name === "cake") return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M12 7v4M12 4v1"/></svg>;
+  if (name === "arch") return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M5 21V11a7 7 0 0 1 14 0v10M3 21h18"/></svg>;
+  if (name === "users") return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>;
+  if (name === "star") return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>;
+  if (name === "gem") return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><polygon points="6 3 18 3 22 9 12 21 2 9 6 3"/></svg>;
+  if (name === "logout") return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>;
+  return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M2 7l4.5 4.5L12 5l5.5 6.5L22 7l-2 11H4L2 7z"/></svg>;
 };
 
 const ITEMS = [
@@ -59,7 +59,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
   const stayHours = Math.floor(staySeconds / 3600);
   const isActiveVIP = stayHours >= 3;
   const myName = localStorage.getItem("veloura_name") || "أنت";
-  const myPic = localStorage.getItem("veloura_pic") || "data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 80 80%22><rect width=%2280%22 height=%2280%22 rx=%2240%22 fill=%22%233b0764%22/><circle cx=%2240%22 cy=%2230%22 r=%2214%22 fill=%22%23f0abfc%22/><path d=%22M16 70c4-15 44-15 48 0%22 fill=%22%23c084fc%22/></svg>";
+  const myPic = localStorage.getItem("veloura_pic") || "data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 80 80%22><rect width=%2280%22 height=%2280%22 rx=%200%22 fill=%22%233b0764%22/><circle cx=%200%22 cy=%2230%22 r=%2214%22 fill=%22%23f0abfc%22/><path d=%22M16 70c4-15 44-15 48 0%22 fill=%22%23c084fc%22/></svg>";
   const realJoined = joinedMember ? [{ name: myName, role: "نشط الآن في الغرفة", lvl: "VIP", color: "#4ade80", img: myPic }] : [];
   const realVIPs = isActiveVIP ? [{ name: myName, role: "نشط لأكثر من " + stayHours + " ساعات", lvl: stayHours + " س", color: "#facc15", img: myPic }] : [];
   const realFollowers = followed ? [{ name: myName, img: myPic }] : [];
@@ -96,11 +96,11 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
     <>
       <div style={{ position: "fixed", top: "12px", left: "12px", zIndex: 6000, display: "flex", alignItems: "center", gap: "8px" }}><div onClick={() => { if (isOwner) { try { const wm = JSON.parse(localStorage.getItem("veloura_room_welcomes") || "{}"); if (room?.id) wm[room.id] = welcomeMsg.trim(); if (name.trim()) wm[name.trim()] = welcomeMsg.trim(); localStorage.setItem("veloura_room_welcomes", JSON.stringify(wm)); } catch {}
                   setEditMode(false); setManage(true); } else { setVisitorHub(true); } }} style={{ display: "flex", alignItems: "center", gap: "5px", background: "linear-gradient(135deg, rgba(45,20,78,0.9), rgba(20,9,38,0.95))", backdropFilter: "blur(10px)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "12px", padding: "4px 6px", cursor: isOwner ? "pointer" : "default", boxShadow: "0 6px 20px rgba(0,0,0,0.5)", direction: "ltr", fontFamily: "sans-serif" }}>
-        <div style={{ width: "32px", height: "32px", borderRadius: "9px", background: "rgba(168,85,247,0.28)", border: "1px solid rgba(232,121,249,0.55)", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+        <div style={{ width: "32px", height: "32px", borderRadius: "9px", background: "rgba(168,85,07,0.28)", border: "1px solid rgba(232,121,09,0.55)", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
           {room?.cover ? <img src={room.cover} alt="room" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <NeonIcon name="crown" color="#fde047" size={16} />}
         </div>
         {!followed ? (
-          <button type="button" onClick={handleFollow} style={{ padding: "4px 7px", borderRadius: "9px", background: "linear-gradient(90deg, #a855f7, #7e22ce)", border: "1px solid rgba(240,171,252,0.65)", color: "#fff", fontSize: "10px", fontWeight: "bold", cursor: "pointer", whiteSpace: "nowrap" }}>+ متابعة</button>
+          <button type="button" onClick={handleFollow} style={{ padding: "4px 7px", borderRadius: "9px", background: "linear-gradient(90deg, #a855f7, #7e22ce)", border: "1px solid rgba(00,171,252,0.65)", color: "#fff", fontSize: "10px", fontWeight: "bold", cursor: "pointer", whiteSpace: "nowrap" }}>+ متابعة</button>
         ) : !hideJoinBtn ? (
           (!joinedMember || showJoinedBadge) ? (<button type="button" onClick={(e) => {
   e.stopPropagation();
@@ -121,20 +121,20 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
         ) : null}
         <div style={{ maxWidth: "92px", overflow: "hidden", textAlign: "right", direction: "rtl" }}>
           <div style={{ fontSize: "11px", fontWeight: "bold", color: "#fff", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{name}</div>
-          <div style={{ fontSize: "9px", color: "#4ade80", fontWeight: "bold", marginTop: "2px" }}>{room?.online || room?.players || 24} • {followers}</div>
+          <div style={{ fontSize: "9px", color: "#4ade80", fontWeight: "bold", marginTop: "2px" }}>{room?.online || room?.players || 0} • {followers}</div>
         </div>
-      </div><button type="button" onClick={() => setConfirmExit(true)} title="خروج" style={{ width: "36px", height: "36px", borderRadius: "50%", background: "rgba(255, 255, 255, 0.14)", backdropFilter: "blur(8px)", border: "1.5px solid rgba(255, 255, 255, 0.45)", boxShadow: "0 4px 14px rgba(0,0,0,0.3)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 }}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></button></div>
+      </div><button type="button" onClick={() => setConfirmExit(true)} title="خروج" style={{ width: "36px", height: "36px", borderRadius: "50%", background: "rgba(255, 255, 255, 0.14)", backdropFilter: "blur(8px)", border: "1.5px solid rgba(255, 255, 255, 0.45)", boxShadow: "0 4px 14px rgba(0,0,0,0.3)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 }}><svg width="17" height="17" viewBox="0 0 0 0" fill="none" stroke="#ffffff" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></button></div>
 
       {confirmExit && (
         <div style={{ position: "fixed", inset: 0, zIndex: 99999, background: "rgba(10, 4, 22, 0.82)", backdropFilter: "blur(10px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl", fontFamily: "sans-serif" }}>
-          <div style={{ width: "88%", maxWidth: "310px", background: "radial-gradient(circle at 50% 10%, #341654 0%, #1a0b2e 65%, #110620 100%)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "22px", padding: "18px 16px", color: "#fff", textAlign: "center", boxShadow: "0 0 35px rgba(168,85,247,0.4)" }}>
-            <div style={{ width: "44px", height: "44px", borderRadius: "50%", background: "rgba(239,68,68,0.18)", border: "1px solid rgba(248,113,113,0.5)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 10px" }}>
+          <div style={{ width: "88%", maxWidth: "310px", background: "radial-gradient(circle at 50% 10%, #341654 0%, #1a0b2e 65%, #110620 100%)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "22px", padding: "18px 16px", color: "#fff", textAlign: "center", boxShadow: "0 0 35px rgba(168,85,07,0.4)" }}>
+            <div style={{ width: "44px", height: "44px", borderRadius: "50%", background: "rgba(239,68,68,0.18)", border: "1px solid rgba(08,113,113,0.5)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 10px" }}>
               <NeonIcon name="logout" color="#fca5a5" size={20} />
             </div>
             <div style={{ fontSize: "16px", fontWeight: "900", marginBottom: "6px" }}>تأكيد الخروج</div>
             <div style={{ fontSize: "12px", color: "#cbd5e1", marginBottom: "16px" }}>هل أنت متأكد أنك تريد الخروج من الغرفة؟</div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
-              <button type="button" onClick={() => { setConfirmExit(false); if (typeof onLeaveRoom === "function") { onLeaveRoom(); } else { window.dispatchEvent(new Event("veloura_leave_room")); window.history.back(); } }} style={{ padding: "10px", borderRadius: "14px", border: "1px solid rgba(248,113,113,0.6)", background: "linear-gradient(90deg, #dc2626, #991b1b)", color: "#fff", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>نعم، خروج</button>
+              <button type="button" onClick={() => { setConfirmExit(false); if (typeof onLeaveRoom === "function") { onLeaveRoom(); } else { window.dispatchEvent(new Event("veloura_leave_room")); window.history.back(); } }} style={{ padding: "10px", borderRadius: "14px", border: "1px solid rgba(08,113,113,0.6)", background: "linear-gradient(90deg, #dc2626, #991b1b)", color: "#fff", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>نعم، خروج</button>
               <button type="button" onClick={() => setConfirmExit(false)} style={{ padding: "10px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.35)", background: "rgba(45, 20, 78, 0.85)", color: "#e9d5ff", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>إلغاء</button>
             </div>
           </div>
@@ -143,7 +143,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
 
       {!isOwner && visitorHub && (
         <div style={{ position: "fixed", inset: 0, zIndex: 2000, background: "rgba(10, 4, 22, 0.8)", backdropFilter: "blur(10px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "14px", direction: "rtl", fontFamily: "sans-serif" }}>
-          <div style={{ width: "92%", maxWidth: "350px", maxHeight: "86vh", overflowY: "auto", background: "radial-gradient(circle at 50% 10%, #341654 0%, #1a0b2e 65%, #110620 100%)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "22px", padding: "14px", color: "#fff", boxShadow: "0 0 35px rgba(168,85,247,0.35)", boxSizing: "border-box" }}>
+          <div style={{ width: "92%", maxWidth: "350px", maxHeight: "86vh", overflowY: "auto", background: "radial-gradient(circle at 50% 10%, #341654 0%, #1a0b2e 65%, #110620 100%)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "22px", padding: "14px", color: "#fff", boxShadow: "0 0 35px rgba(168,85,07,0.35)", boxSizing: "border-box" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
               <span style={{ fontSize: "15px", fontWeight: "900" }}>مجتمع الغرفة والنشطون</span>
               <button type="button" onClick={() => setVisitorHub(false)} style={{ width: "30px", height: "30px", borderRadius: "50%", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(216,180,254,0.35)", color: "#fff", cursor: "pointer" }}>✕</button>
@@ -151,7 +151,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "6px", marginBottom: "12px" }}>
               {[
                 { id: "vip", label: "المميزون" },
-                { id: "joined", label: "المنضمون (" + (room?.online || room?.players || 24) + ")" },
+                { id: "joined", label: "المنضمون (" + (room?.online || room?.players || 0) + ")" },
                 { id: "followers", label: "المتابعون (" + followers + ")" }
               ].map((t) => (
                 <button key={t.id} type="button" onClick={() => setHubTab(t.id)} style={{ padding: "7px 4px", borderRadius: "12px", background: hubTab === t.id ? "linear-gradient(90deg, #9333ea, #6b21a8)" : "rgba(42, 18, 72, 0.78)", border: hubTab === t.id ? "1px solid #f0abfc" : "1px solid rgba(216,180,254,0.28)", color: "#fff", fontSize: "11px", fontWeight: "bold", cursor: "pointer" }}>{t.label}</button>
@@ -209,7 +209,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
 
       {isOwner && manage && (
         <div style={{ position: "fixed", inset: 0, zIndex: 950, background: "rgba(10, 4, 22, 0.78)", backdropFilter: "blur(10px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl", fontFamily: "sans-serif" }}>
-          <div style={{ width: "92%", maxWidth: "340px", maxHeight: "86vh", overflowY: "auto", background: "radial-gradient(circle at 50% 10%, #341654 0%, #1a0b2e 65%, #110620 100%)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "22px", padding: "14px", color: "#fff", boxShadow: "0 0 35px rgba(168,85,247,0.35)", boxSizing: "border-box" }}>
+          <div style={{ width: "92%", maxWidth: "340px", maxHeight: "86vh", overflowY: "auto", background: "radial-gradient(circle at 50% 10%, #341654 0%, #1a0b2e 65%, #110620 100%)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "22px", padding: "14px", color: "#fff", boxShadow: "0 0 35px rgba(168,85,07,0.35)", boxSizing: "border-box" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>
               <span style={{ fontSize: "18px", fontWeight: "900", textShadow: "0 0 10px rgba(216,180,254,0.55)" }}>إدارة الغرفة والإحصائيات</span>
               <button type="button" onClick={() => setManage(false)} style={{ width: "32px", height: "32px", borderRadius: "50%", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(216,180,254,0.35)", color: "#fff", cursor: "pointer" }}>✕</button>
@@ -218,7 +218,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginBottom: "10px", textAlign: "center" }}>
               <div style={{ background: "rgba(45, 20, 78, 0.75)", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "16px", padding: "8px 6px" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", fontSize: "18px", fontWeight: "900", color: "#4ade80" }}>
-                  <span>{room?.online || room?.players || 24}</span>
+                  <span>{room?.online || room?.players || 0}</span>
                   <NeonIcon name="users" color="#4ade80" size={18} />
                 </div>
                 <div style={{ fontSize: "11px", color: "#cbd5e1", marginTop: "4px" }}>المنضمون</div>
@@ -241,7 +241,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
                 <div style={{ marginTop: "10px" }}>
                   <div style={{ fontSize: "12px", fontWeight: "bold", color: "#e9d5ff", marginBottom: "6px" }}>رسالة الترحيب بالزوار</div>
                   <input value={welcomeMsg} onChange={(e) => setWelcomeMsg(e.target.value)} placeholder="اكتب رسالة الترحيب عند دخول الزوار..." style={{ width: "100%", padding: "10px 12px", borderRadius: "12px", border: "1px solid rgba(216,180,254,0.32)", background: "rgba(38, 16, 66, 0.78)", color: "#fff", fontSize: "14px", outline: "none", boxSizing: "border-box" }} />
-                <button type="button" onClick={() => { if (isOwner) { setEditMode(false); setManage(true); } else { setVisitorHub(true); } }} style={{ padding: "0 16px", borderRadius: "14px", border: "1px solid rgba(232,121,249,0.5)", background: "linear-gradient(90deg, #9333ea, #6b21a8)", color: "#fff", fontWeight: "bold", fontSize: "13px", cursor: "pointer" }}>حفظ</button>
+                <button type="button" onClick={() => { if (isOwner) { setEditMode(false); setManage(true); } else { setVisitorHub(true); } }} style={{ padding: "0 16px", borderRadius: "14px", border: "1px solid rgba(232,121,09,0.5)", background: "linear-gradient(90deg, #9333ea, #6b21a8)", color: "#fff", fontWeight: "bold", fontSize: "13px", cursor: "pointer" }}>حفظ</button>
               </div>
             </div>
 
@@ -254,7 +254,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
               </div>
             </div>
 
-            <button type="button" onClick={() => { setManage(false); setEditMode(true); }} style={{ width: "100%", padding: "11px", borderRadius: "14px", border: "1px solid rgba(232,121,249,0.55)", background: "linear-gradient(90deg, #a855f7, #7e22ce)", boxShadow: "0 4px 16px rgba(168,85,247,0.45)", color: "#fff", fontWeight: "bold", fontSize: "13px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}><NeonIcon name="sofa" color="#fff" size={16} /><span>تعديل الأثاث والديكور</span></button>
+            <button type="button" onClick={() => { setManage(false); setEditMode(true); }} style={{ width: "100%", padding: "11px", borderRadius: "14px", border: "1px solid rgba(232,121,09,0.55)", background: "linear-gradient(90deg, #a855f7, #7e22ce)", boxShadow: "0 4px 16px rgba(168,85,07,0.45)", color: "#fff", fontWeight: "bold", fontSize: "13px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}><NeonIcon name="sofa" color="#fff" size={16} /><span>تعديل الأثاث والديكور</span></button>
 
             
           </div>
@@ -262,7 +262,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
       )}
 
       {isOwner && editMode && (
-        <div style={{ position: "fixed", bottom: "74px", left: "50%", transform: "translateX(-50%)", zIndex: 1200, width: "64%", maxWidth: "330px", background: "rgba(22, 9, 43, 0.92)", backdropFilter: "blur(10px)", border: "1px solid rgba(216,180,254,0.45)", borderRadius: "16px", padding: "8px 10px", color: "#fff", direction: "rtl", fontFamily: "sans-serif", boxShadow: "0 8px 24px rgba(0,0,0,0.6)" }}>
+        <div style={{ position: "fixed", bottom: "74px", left: "50%", transform: "translateX(-50%)", zIndex: 1200, width: "64%", maxWidth: "330px", background: "rgba(22, 9, 43, 0.92)", backdropFilter: "blur(10px)", border: "1px solid rgba(216,180,254,0.45)", borderRadius: "16px", padding: "8px 10px", color: "#fff", direction: "rtl", fontFamily: "sans-serif", boxShadow: "0 8px 0px rgba(0,0,0,0.6)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
             <span style={{ fontSize: "11px", fontWeight: "bold", color: "#f0abfc" }}>الأثاث والديكور</span>
             <button type="button" onClick={() => setEditMode(false)} style={{ background: "linear-gradient(90deg, #9333ea, #6b21a8)", border: "1px solid #f0abfc", color: "#fff", padding: "2px 10px", borderRadius: "10px", fontSize: "10px", fontWeight: "bold", cursor: "pointer" }}>إنهاء</button>
@@ -276,12 +276,12 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
             ))}
           </div>
           <div style={{ display: "flex", justifyContent: "center", gap: "4px", flexWrap: "wrap" }}>
-            <button type="button" onClick={() => onFurnitureAction({ type: "move", dx: 0.6, dz: 0, id: Date.now() })} style={{ padding: "3px 7px", borderRadius: "8px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(53,24,88,0.85)", color: "#fff", fontSize: "10px", cursor: "pointer" }}>يمين</button>
-            <button type="button" onClick={() => onFurnitureAction({ type: "move", dx: 0, dz: 0.6, id: Date.now() })} style={{ padding: "3px 7px", borderRadius: "8px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(53,24,88,0.85)", color: "#fff", fontSize: "10px", cursor: "pointer" }}>أمام</button>
-            <button type="button" onClick={() => onFurnitureAction({ type: "move", dx: -0.6, dz: 0, id: Date.now() })} style={{ padding: "3px 7px", borderRadius: "8px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(53,24,88,0.85)", color: "#fff", fontSize: "10px", cursor: "pointer" }}>يسار</button>
-            <button type="button" onClick={() => onFurnitureAction({ type: "move", dx: 0, dz: -0.6, id: Date.now() })} style={{ padding: "3px 7px", borderRadius: "8px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(53,24,88,0.85)", color: "#fff", fontSize: "10px", cursor: "pointer" }}>خلف</button>
+            <button type="button" onClick={() => onFurnitureAction({ type: "move", dx: 0.6, dz: 0, id: Date.now() })} style={{ padding: "3px 7px", borderRadius: "8px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(53,0,88,0.85)", color: "#fff", fontSize: "10px", cursor: "pointer" }}>يمين</button>
+            <button type="button" onClick={() => onFurnitureAction({ type: "move", dx: 0, dz: 0.6, id: Date.now() })} style={{ padding: "3px 7px", borderRadius: "8px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(53,0,88,0.85)", color: "#fff", fontSize: "10px", cursor: "pointer" }}>أمام</button>
+            <button type="button" onClick={() => onFurnitureAction({ type: "move", dx: -0.6, dz: 0, id: Date.now() })} style={{ padding: "3px 7px", borderRadius: "8px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(53,0,88,0.85)", color: "#fff", fontSize: "10px", cursor: "pointer" }}>يسار</button>
+            <button type="button" onClick={() => onFurnitureAction({ type: "move", dx: 0, dz: -0.6, id: Date.now() })} style={{ padding: "3px 7px", borderRadius: "8px", border: "1px solid rgba(216,180,254,0.3)", background: "rgba(53,0,88,0.85)", color: "#fff", fontSize: "10px", cursor: "pointer" }}>خلف</button>
             <button type="button" onClick={() => onFurnitureAction({ type: "rotate", id: Date.now() })} style={{ padding: "3px 7px", borderRadius: "8px", border: "1px solid rgba(250,204,21,0.45)", background: "rgba(120,53,15,0.65)", color: "#fde047", fontSize: "10px", cursor: "pointer" }}>تدوير</button>
-            <button type="button" onClick={() => onFurnitureAction({ type: "delete", id: Date.now() })} style={{ padding: "3px 7px", borderRadius: "8px", border: "1px solid rgba(248,113,113,0.45)", background: "rgba(127,29,29,0.75)", color: "#fca5a5", fontSize: "10px", cursor: "pointer" }}>حذف</button>
+            <button type="button" onClick={() => onFurnitureAction({ type: "delete", id: Date.now() })} style={{ padding: "3px 7px", borderRadius: "8px", border: "1px solid rgba(08,113,113,0.45)", background: "rgba(127,29,29,0.75)", color: "#fca5a5", fontSize: "10px", cursor: "pointer" }}>حذف</button>
           </div>
         </div>
       )}
