@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import PlayerProfileModal from "./PlayerProfileModal";
 import * as THREE from "three";
 
 const BadgeIcon = ({ type }) => {
@@ -82,6 +83,7 @@ export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchId, setSearchId] = useState("");
   const [searchRes, setSearchRes] = useState(null);
+  const [viewingPlayer, setViewingPlayer] = useState(null);
   const [roomTab, setRoomTab] = useState("active");
   const [followedRooms, setFollowedRooms] = useState(() => {
     try { return JSON.parse(localStorage.getItem("veloura_followed_rooms") || "[]"); } catch { return []; }
@@ -140,7 +142,7 @@ export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
             </div>
             {searchRes && (
               <div style={{ padding: "10px 12px", borderRadius: "14px", background: "rgba(255,255,255,0.07)", border: "1px solid rgba(216,180,254,0.2)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <div><div style={{ fontSize: "13.5px", fontWeight: "bold" }}>{searchRes.name}</div><div style={{ fontSize: "11px", color: "#c084fc" }}>ID: {searchRes.id}</div></div>
+                <div onClick={() => { setSearchOpen(false); setViewingPlayer({ id: searchRes.id, name: searchRes.name }); }} style={{ cursor: "pointer" }}><div style={{ fontSize: "13.5px", fontWeight: "bold" }}>{searchRes.name}</div><div style={{ fontSize: "11px", color: "#c084fc" }}>ID: {searchRes.id}</div></div>
                 {searchRes.room && <button type="button" onClick={() => { setSearchOpen(false); onJoinRoom(searchRes.room); }} style={{ padding: "7px 14px", borderRadius: "12px", border: "none", background: "linear-gradient(90deg,#9333ea,#c026d3)", color: "#fff", fontSize: "12px", fontWeight: "bold", cursor: "pointer" }}>دخول غرفته</button>}
               </div>
             )}
@@ -183,6 +185,7 @@ export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
           );
         })}
       </div>
+          {viewingPlayer && <PlayerProfileModal player={viewingPlayer} onClose={() => setViewingPlayer(null)} />}
     </div>
   );
 }

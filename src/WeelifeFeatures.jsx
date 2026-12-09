@@ -52,18 +52,26 @@ const GiftVisual = ({ gift, size = 30 }) => {
 };
 
 const DEFAULT_GIFTS = [
-  { id: "rose", name: "وردة نيون", price: 10, color: "#fb7185", category: "normal" },
+  { id: "rose", name: "وردة جوري", price: 10, color: "#fb7185", category: "normal" },
   { id: "heart", name: "قلب متوهج", price: 25, color: "#f43f5e", category: "normal" },
-  { id: "coffee", name: "قهوة ليلية", price: 50, color: "#f59e0b", category: "normal" },
-  { id: "ring", name: "خاتم ألماس", price: 100, color: "#38bdf8", category: "normal" },
+  { id: "balloon", name: "بالون نيون", price: 35, color: "#38bdf8", category: "normal" },
+  { id: "coffee", name: "قهوة مسائية", price: 50, color: "#f59e0b", category: "normal" },
+  { id: "star", name: "نجمة لامعة", price: 75, color: "#fde047", category: "normal" },
+  { id: "perfume", name: "عطر ملكي", price: 90, color: "#e879f9", category: "normal" },
+  { id: "ring", name: "خاتم ألماس", price: 120, color: "#38bdf8", category: "vip" },
   { id: "crown", name: "تاج ملكي", price: 200, color: "#facc15", category: "vip" },
+  { id: "planet", name: "كوكب زحل", price: 280, color: "#a78bfa", category: "vip" },
   { id: "fireworks", name: "ألعاب نارية", price: 350, color: "#c084fc", category: "special" },
-  { id: "car", name: "سيارة رياضية", price: 500, color: "#22d3ee", category: "vip" },
-  { id: "rocket", name: "صاروخ فضائي", price: 800, color: "#a855f7", category: "special" },
-  { id: "yacht", name: "يخت ملكي", price: 1200, color: "#60a5fa", category: "vip" },
-  { id: "villa", name: "قصر فاخر", price: 2000, color: "#e879f9", category: "vip" },
-  { id: "dragon", name: "نجم الأسطورة", price: 3500, color: "#f472b6", category: "special" },
-  { id: "diamond", name: "الماسة الكبرى", price: 5000, color: "#34d399", category: "vip" }
+  { id: "car", name: "سيارة فاخرة", price: 500, color: "#22d3ee", category: "vip" },
+  { id: "rocket", name: "صاروخ فضائي", price: 800, color: "#fb923c", category: "special" },
+  { id: "jet", name: "طائرة خاصة", price: 1000, color: "#60a5fa", category: "vip" },
+  { id: "yacht", name: "يخت ذهبي", price: 1200, color: "#34d399", category: "vip" },
+  { id: "villa", name: "قصر ملكي", price: 2000, color: "#e879f9", category: "vip" },
+  { id: "palace", name: "قلعة السحاب", price: 3000, color: "#f472b6", category: "vip" },
+  { id: "diamond", name: "ألماسة نادرة", price: 4000, color: "#38bdf8", category: "vip" },
+  { id: "dragon", name: "تنين أسطوري", price: 5500, color: "#fa72b6", category: "special" },
+  { id: "phoenix", name: "طائر الفينيق", price: 7500, color: "#fb7185", category: "special" },
+  { id: "galaxy", name: "مجرة الكون", price: 9999, color: "#c084fc", category: "special" },
 ];
 const box = {
   giftBtn: { position: "fixed", bottom: "185px", right: "24px", width: "50px", height: "50px", borderRadius: "50%", backgroundColor: "rgba(255, 255, 255, 0.14)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", border: "1.5px solid rgba(255, 255, 255, 0.35)", color: "#ffffff", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", zIndex: 1001 },
@@ -81,6 +89,7 @@ const box = {
 export default function MeolifeFeatures({ onSendGift }) {
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState("all");
+  const [qty, setQty] = useState(1);
   const [activeGift, setActiveGift] = useState(null);
   const [gems, setGems] = useState(() => Number(localStorage.getItem("veloura_gems") ?? 2500));
   const [customGifts, setCustomGifts] = useState(() => {
@@ -144,18 +153,22 @@ export default function MeolifeFeatures({ onSendGift }) {
   const allGifts = [...customGifts, ...DEFAULT_GIFTS];
   const filteredGifts = tab === "all" ? allGifts : allGifts.filter((g) => g.category === tab);
 
-  const triggerGift = (g) => {
-    if (gems < g.price) { setActiveGift({ name: "رصيد الجواهر غير كافٍ", isError: true }); setTimeout(() => setActiveGift(null), 2200); return; }
-    const next = gems - g.price;
-    setGems(next); localStorage.setItem("veloura_gems", String(next)); setOpen(false); setActiveGift(g);
-    if (onSendGift) onSendGift(g);
+    const triggerGift = (g) => {
+    const totalCost = g.price * qty;
+    if (gems < totalCost) { setActiveGift({ name: "رصيد الجواهر غير كافٍ", isError: true }); setTimeout(() => setActiveGift(null), 2200); return; }
+    const next = gems - totalCost;
+    setGems(next); localStorage.setItem("veloura_gems", String(next));
+    window.dispatchEvent(new Event("veloura_gems_updated"));
+    const sentItem = { ...g, qty, totalCost };
+    setOpen(false); setActiveGift(sentItem);
+    if (onSendGift) onSendGift(sentItem);
     setTimeout(() => setActiveGift(null), 3200);
   };
 
   return (
     <>
       <style>{`@keyframes velouraGiftPop { 0% { transform: scale(0.2) translateY(30px); opacity: 0; } 70% { transform: scale(1.15) translateY(-5px); opacity: 1; } 100% { transform: scale(1) translateY(0); opacity: 1; } }`}</style>
-      {activeGift && <div style={box.banner}>{activeGift.isError ? <div style={{ background: "rgba(244, 63, 94, 0.88)", padding: "8px 18px", borderRadius: "999px", color: "#fff", fontSize: "13px", fontWeight: "bold" }}>{activeGift.name}</div> : <div style={{ animation: "velouraGiftPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)" }}><GiftVisual gift={activeGift} size={95} /></div>}</div>}
+      {activeGift && <div style={box.banner}>{activeGift.isError ? <div style={{ background: "rgba(244, 63, 94, 0.88)", padding: "8px 18px", borderRadius: "999px", color: "#fff", fontSize: "13px", fontWeight: "bold" }}>{activeGift.name} {activeGift.qty > 1 ? `×${activeGift.qty}` : ""}</div> : <div style={{ animation: "velouraGiftPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)" }}><GiftVisual gift={activeGift} size={95} /></div>}</div>}
       <button style={box.giftBtn} onClick={() => { setOpen(!open); setPinModal(false); setSecretPanel(false); }} aria-label="الهدايا"><GiftIcon /></button>
       {open && (
         <div style={box.panel}>
@@ -174,7 +187,7 @@ export default function MeolifeFeatures({ onSendGift }) {
               <button key={g.id} style={box.item} onClick={() => triggerGift(g)}>
                 <GiftVisual gift={g} size={30} />
                 <div style={{ fontWeight: "bold", fontSize: "11px", color: "#f8fafc" }}>{g.name}</div>
-                <div style={{ display: "flex", alignItems: "center", gap: "3px", fontSize: "11px", color: "#bae6fd" }}><GemIcon size={11} /><span>{g.price}</span></div>
+                <div style={{ display: "flex", alignItems: "center", gap: "3px", fontSize: "11px", color: "#bae6fd" }}><GemIcon size={11} /><span>{g.price * qty}</span></div>
               </button>
             ))}
           </div>
