@@ -194,7 +194,7 @@ export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
       </div>
       {/* Horizontal 3D Diorama Cards */}
       <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-        {displayList.map((r) => { const isRoomVerified = Boolean(r.verified) || (isMeVer && String(r.ownerId) === "849201");
+          const myId = localStorage.getItem("veloura_id") || "849201"; const isMyRoom = String(r.ownerId || "") === String(myId) || String(r.ownerId || "") === "849201"; const isRoomVerified = isMyRoom ? isOwner : Boolean(r.verified);
           const st = getStyle(r.type);
           const cleanName = String(r.name || "").replace(/[\u{1F300}-\u{1FAFF}]/gu, "").trim();
           return (
