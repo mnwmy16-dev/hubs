@@ -132,17 +132,19 @@ export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
       </div>
 
       {searchOpen && (
-        <div style={{ marginBottom: "14px", padding: "12px", borderRadius: "18px", background: "rgba(32,13,62,0.9)", border: "1px solid rgba(216,180,254,0.35)", display: "flex", flexDirection: "column", gap: "10px" }}>
-          <div style={{ display: "flex", gap: "8px" }}>
-            <input value={searchId} onChange={(e) => setSearchId(e.target.value)} placeholder="اكتب رقم ID اللاعب..." style={{ flex: 1, padding: "10px 12px", borderRadius: "12px", border: "1px solid rgba(216,180,254,0.35)", background: "rgba(255,255,255,0.08)", color: "#fff", fontSize: "13px", outline: "none" }} />
-            <button type="button" onClick={runSearch} style={{ padding: "0 16px", borderRadius: "12px", border: "none", background: "#9333ea", color: "#fff", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>بحث</button>
-          </div>
-          {searchRes && (
-            <div style={{ padding: "10px 12px", borderRadius: "14px", background: "rgba(255,255,255,0.06)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <div><div style={{ fontSize: "13.5px", fontWeight: "bold" }}>{searchRes.name}</div><div style={{ fontSize: "11px", color: "#c084fc" }}>ID: {searchRes.id}</div></div>
-              {searchRes.room && <button type="button" onClick={() => onJoinRoom(searchRes.room)} style={{ padding: "7px 14px", borderRadius: "12px", border: "none", background: "linear-gradient(90deg,#9333ea,#c026d3)", color: "#fff", fontSize: "12px", fontWeight: "bold", cursor: "pointer" }}>دخول غرفته</button>}
+        <div onClick={() => setSearchOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 10004, background: "rgba(10, 4, 22, 0.72)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "86px 16px 16px", direction: "rtl" }}>
+          <div onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: "400px", padding: "14px", borderRadius: "20px", background: "rgba(32, 13, 62, 0.94)", border: "1px solid rgba(216, 180, 254, 0.45)", boxShadow: "0 16px 36px rgba(0, 0, 0, 0.55)", display: "flex", flexDirection: "column", gap: "10px" }}>
+            <div style={{ display: "flex", gap: "8px" }}>
+              <input autoFocus value={searchId} onChange={(e) => setSearchId(e.target.value)} placeholder="اكتب رقم ID اللاعب..." style={{ flex: 1, padding: "11px 13px", borderRadius: "13px", border: "1px solid rgba(216,180,254,0.35)", background: "rgba(255,255,255,0.08)", color: "#fff", fontSize: "13.5px", outline: "none" }} />
+              <button type="button" onClick={runSearch} style={{ padding: "0 18px", borderRadius: "13px", border: "none", background: "linear-gradient(90deg,#9333ea,#c026d3)", color: "#fff", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>بحث</button>
             </div>
-          )}
+            {searchRes && (
+              <div style={{ padding: "10px 12px", borderRadius: "14px", background: "rgba(255,255,255,0.07)", border: "1px solid rgba(216,180,254,0.2)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div><div style={{ fontSize: "13.5px", fontWeight: "bold" }}>{searchRes.name}</div><div style={{ fontSize: "11px", color: "#c084fc" }}>ID: {searchRes.id}</div></div>
+                {searchRes.room && <button type="button" onClick={() => { setSearchOpen(false); onJoinRoom(searchRes.room); }} style={{ padding: "7px 14px", borderRadius: "12px", border: "none", background: "linear-gradient(90deg,#9333ea,#c026d3)", color: "#fff", fontSize: "12px", fontWeight: "bold", cursor: "pointer" }}>دخول غرفته</button>}
+              </div>
+            )}
+          </div>
         </div>
       )}
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px", marginBottom: "18px", padding: "5px", borderRadius: "24px", background: "rgba(25,10,48,0.85)", border: "1px solid rgba(216,180,254,0.25)" }}>
