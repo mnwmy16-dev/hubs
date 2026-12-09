@@ -8,6 +8,7 @@ import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
 export default function World3DScene({ roomType = 'island', gender = 'male', actionEvent, onNearChairChange, onLoadProgress, furnitureEvent, settings = { sensitivity: 5, runSensitivity: 5, quality: 'high' } }) {
   const mountRef = useRef(null);
   const rendererRef = useRef(null);
+  const sceneRef = useRef(null);
   const playerRef = useRef(null);
   const groundRef = useRef([]);
 
@@ -123,6 +124,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     if (!container) return;
 
     const scene = new THREE.Scene();
+    sceneRef.current = scene;
     scene.background = window.__globalRealisticSky || new THREE.Color(0x9ec5e5);
     if (window.__globalRealisticSky) scene.environment = window.__globalRealisticSky;
     const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 15000);
