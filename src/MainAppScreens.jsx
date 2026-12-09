@@ -54,11 +54,12 @@ export default function MainAppScreens({ onJoinRoom }) {
       members: oldRoom?.members || newRoom?.members || [],
     };
     setRooms((prev) => [roomObj, ...prev.filter((r) => String(r.ownerId || "") !== String(myId))]);
+    setActiveRoomId(roomObj.id);
     onJoinRoom(roomObj);
   };
   React.useEffect(() => {
     const onLeft = (e) => {
-      const leftId = e?.detail?.roomId;
+      const leftId = e?.detail?.roomId || activeRoomId;
       if (!leftId) return;
       setRooms((prev) => prev.map((r) => (r.id === leftId ? { ...r, players: Math.max(0, (r.players || 1) - 1) } : r)));
     };
@@ -92,7 +93,7 @@ export default function MainAppScreens({ onJoinRoom }) {
       </div>)}
 
       {tab === "avatar" && <AvatarCustomizer onConfirm={() => setTab("rooms")} onClose={() => setTab("rooms")} />}
-      {tab === "rooms" && <RoomsScreen rooms={rooms} onJoinRoom={onJoinRoom} onOpenCreate={handleOpenCreateClick} />}
+      {tab === "rooms" && <RoomsScreen rooms={rooms} onJoinRoom={handleEnterRoom} onOpenCreate={handleOpenCreateClick} />}
       {tab === "chat" && <ChatScreen />}
 
       {tab === "profile" && (
