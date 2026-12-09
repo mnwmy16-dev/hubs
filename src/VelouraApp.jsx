@@ -18,6 +18,9 @@ export default function VelouraApp() {
 
   const handleJoinRoom = async (room) => {
     setIsLoadingRoom(true);
+    const pName = localStorage.getItem("veloura_profile_name") || "لاعب Veloura";
+    const isVip = localStorage.getItem("veloura_vip_verified") === "true" || Number(localStorage.getItem("veloura_vip_until") || 0) > Date.now();
+    setMessages(isVip ? [{ sender: "VIP", text: `انضم الموثّق ${pName} إلى الغرفة!`, isVipJoin: true }] : [{ sender: "النظام", text: `انضم ${pName} إلى الغرفة` }]);
     setLoadProgress(15); setTimeout(() => { setLoadProgress(100); setIsLoadingRoom(false); }, 2500);
     setCurrentRoom(room);
 
