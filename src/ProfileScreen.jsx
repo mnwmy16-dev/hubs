@@ -114,6 +114,18 @@ export default function ProfileScreen(props) {
   React.useEffect(() => { const syncG = () => setGemsBal(Number(localStorage.getItem("veloura_gems") ?? 0)); window.addEventListener("veloura_gems_updated", syncG); return () => window.removeEventListener("veloura_gems_updated", syncG); }, []);
   const [verifySuccessToast, setVerifySuccessToast] = useState("");
   const [, setForceTick] = useState(0);
+  const [nowTs, setNowTs] = useState(() => Date.now());
+  React.useEffect(() => { const iv = setInterval(() => setNowTs(Date.now()), 1000); return () => clearInterval(iv); }, []);
+  const vUntil = Number(localStorage.getItem("veloura_verified_until") || 0);
+  const remMs = Math.max(0, vUntil - nowTs);
+  const fmtCountdown = (ms) => {
+    const s = Math.floor(ms / 1000);
+    const d = Math.floor(s / 86400);
+    const h = Math.floor((s % 86400) / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s % 60;
+    return `${d}ي ${h}س ${m}د ${sec}ث`;
+  };
   const {
     username = "Veloura",
     setUsername = () => {},
@@ -227,7 +239,7 @@ export default function ProfileScreen(props) {
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "11px" }}>
-        <button type="button" onClick={() => { setVerifyAlert(""); setVerifyModalOpen(true); }} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "15px 18px", borderRadius: "16px", background: "linear-gradient(90deg, rgba(14,116,144,0.45), rgba(30,27,75,0.85))", border: "1px solid rgba(56,189,248,0.45)", color: "#fff", fontSize: "15px", fontWeight: "bold", cursor: "pointer" }}><div style={{ display: "flex", alignItems: "center", gap: "12px" }}><svg width="20" height="20" viewBox="0 0 24 24" fill="#38bdf8"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg><span>التوثيق الرسمي وتثبيت الغرف</span></div><span style={{ fontSize: "18px", color: "#7dd3fc" }}>‹</span></button>
+        <button type="button" onClick={() => { setVerifyAlert(""); setVerifyModalOpen(true); }} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "15px 18px", borderRadius: "16px", background: "linear-gradient(90deg, rgba(14,116,144,0.45), rgba(30,27,75,0.85))", border: "1px solid rgba(56,189,248,0.45)", color: "#fff", fontSize: "15px", fontWeight: "bold", cursor: "pointer" }}><div style={{ display: "flex", alignItems: "center", gap: "12px" }}><svg width="20" height="20" viewBox="0 0 24 24" fill="#38bdf8"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg><div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}><span>التوثيق الرسمي وتثبيت الغرف</span>{remMs > 0 && <span style={{ fontSize: "11px", color: "#7dd3fc", fontWeight: "normal", marginTop: "2px" }}>ينتهي الاشتراك بعد: {fmtCountdown(remMs)}</span>}</div></div><span style={{ fontSize: "18px", color: "#7dd3fc" }}>‹</span></button>
         
 
         <button type="button" onClick={onEditAvatar} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "15px 18px", borderRadius: "16px", background: "linear-gradient(90deg, rgba(53,24,88,0.82), rgba(29,12,52,0.95))", border: "1px solid rgba(216,180,254,0.3)", color: "#fff", fontSize: "15px", fontWeight: "bold", cursor: "pointer" }}>
@@ -365,7 +377,7 @@ export default function ProfileScreen(props) {
             setForceTick(t => t + 1);
             setVerifyModalOpen(false);
           }} style={{ padding: "11px", borderRadius: "14px", border: "none", background: isV ? "linear-gradient(90deg,#059669,#10b981)" : "linear-gradient(90deg,#0284c7,#7c3aed)", color: "#fff", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>
-            {isV ? `موثّق الآن (${daysLeft} يوم)` : `تفعيل التوثيق (${Number(localStorage.getItem("veloura_verify_price") || 200)} ماس)`}
+            {isV ? `موثّق (${fmtCountdown(remMs)})` : `تفعيل التوثيق (${Number(localStorage.getItem("veloura_verify_price") || 200)} ماس)`}
           </button>
         </div>
       </div>
