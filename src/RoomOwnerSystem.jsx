@@ -156,7 +156,12 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
           </button>) : null
         ) : null}
         <div style={{ maxWidth: "92px", overflow: "hidden", textAlign: "right", direction: "rtl" }}>
-          <div style={{ fontSize: "11px", fontWeight: "bold", color: "#fff", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{name}</div>
+          <div style={{ fontSize: "11px", fontWeight: "bold", color: "#fff", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}><span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+    <span>{name}</span>
+    {(Boolean(room?.verified) || Number(localStorage.getItem("veloura_verified_until") || 0) > Date.now()) && (
+      <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "14px", height: "14px", borderRadius: "50%", background: "#38bdf8", color: "#fff", fontSize: "9px", fontWeight: "900", boxShadow: "0 0 8px #38bdf8" }}>✓</span>
+    )}
+  </span></div>
           <div style={{ fontSize: "9px", color: "#4ade80", fontWeight: "bold", marginTop: "2px" }}>{room?.online || room?.players || 0} • {followers}</div>
         </div>
       </div><button type="button" onClick={() => setConfirmExit(true)} title="خروج" style={{ width: "36px", height: "36px", borderRadius: "50%", background: "rgba(255, 255, 255, 0.14)", backdropFilter: "blur(8px)", border: "1.5px solid rgba(255, 255, 255, 0.45)", boxShadow: "0 4px 14px rgba(0,0,0,0.3)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 }}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></button></div>
