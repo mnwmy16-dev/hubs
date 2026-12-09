@@ -103,7 +103,7 @@ export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
     try { return JSON.parse(localStorage.getItem("veloura_followed_rooms") || "[]"); } catch { return []; }
   });
   useEffect(() => {
-    const syncF = () => { try { setFollowedRooms(JSON.parse(localStorage.getItem("veloura_followed_rooms") || "[]")); } catch {} };
+    const syncF = () => { try { const arr = JSON.parse(localStorage.getItem("veloura_followed_rooms") || "[]"); const seen = new Set(); const uniq = arr.filter((r) => { const k = String(r.ownerId || r.id); if (seen.has(k)) return false; seen.add(k); return true; }); if (uniq.length !== arr.length) localStorage.setItem("veloura_followed_rooms", JSON.stringify(uniq)); setFollowedRooms(uniq); } catch {} };
     window.addEventListener("veloura_rooms_updated", syncF);
     return () => window.removeEventListener("veloura_rooms_updated", syncF);
   }, []);
@@ -123,9 +123,12 @@ export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
     return (bV ? 1 : 0) - (aV ? 1 : 0);
   });
   const getStyle = (type) => {
-    if (type === "beach_house") return { badge: "شاطئ استوائي", border: "rgba(56, 189, 248, 0.65)", glow: "0 0 22px rgba(56, 189, 248, 0.25)", bg: "linear-gradient(135deg, rgba(14, 116, 144, 0.45), rgba(29, 12, 54, 0.92))" };
+    if (type === "beach_house") return { badge: "بيت شاطئي", border: "rgba(56, 189, 248, 0.65)", glow: "0 0 22px rgba(56, 189, 248, 0.25)", bg: "linear-gradient(135deg, rgba(14, 116, 144, 0.45), rgba(29, 12, 54, 0.92))" };
     if (type === "night_cafe") return { badge: "مقهى ليلي", border: "rgba(217, 70, 239, 0.65)", glow: "0 0 22px rgba(217, 70, 239, 0.25)", bg: "linear-gradient(135deg, rgba(88, 28, 135, 0.55), rgba(24, 10, 46, 0.94))" };
-    return { badge: "فيلا VIP", border: "rgba(250, 204, 21, 0.65)", glow: "0 0 22px rgba(250, 204, 21, 0.22)", bg: "linear-gradient(135deg, rgba(120, 53, 15, 0.42), rgba(29, 12, 54, 0.94))" };
+    if (type === "wedding_hall") return { badge: "صالة أعراس", border: "rgba(251, 191, 36, 0.65)", glow: "0 0 22px rgba(251, 191, 36, 0.25)", bg: "linear-gradient(135deg, rgba(161, 98, 7, 0.45), rgba(38, 14, 68, 0.92))" };
+    if (type === "vip_cinema") return { badge: "سينما VIP", border: "rgba(129, 140, 248, 0.65)", glow: "0 0 22px rgba(129, 140, 248, 0.25)", bg: "linear-gradient(135deg, rgba(79, 70, 229, 0.48), rgba(24, 8, 45, 0.94))" };
+    if (type === "birthday_room") return { badge: "حفلة عيد ميلاد", border: "rgba(244, 114, 182, 0.65)", glow: "0 0 22px rgba(244, 114, 182, 0.25)", bg: "linear-gradient(135deg, rgba(157, 23, 77, 0.48), rgba(52, 12, 50, 0.92))" };
+    return { badge: "فيلا VIP", border: "rgba(250, 204, 21, 0.65)", glow: "0 0 22px rgba(250, 204, 21, 0.22)", bg: "linear-gradient(135deg, rgba(120, 53, 15, 0.42), rgba(29, 12, 54, 0.92))" };
   };
 
   return (
