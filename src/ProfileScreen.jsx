@@ -105,6 +105,11 @@ export default function ProfileScreen(props) {
   const [editProfileOpen, setEditProfileOpen] = useState(false);
   const [draftName, setDraftName] = useState("");
   const [draftPic, setDraftPic] = useState("");
+  const [rawAvatar, setRawAvatar] = useState("");
+  const [avPos, setAvPos] = useState({ x: 0, y: 0 });
+  const [avZoom, setAvZoom] = useState(1);
+  const avDrag = useRef({ active: false, pinching: false, sx: 0, sy: 0, ox: 0, oy: 0, dist: 0, oz: 1 });
+  const avImgRef = useRef(null);
   const [gemsBal, setGemsBal] = useState(() => Number(localStorage.getItem("veloura_gems") ?? 0));
   React.useEffect(() => { const syncG = () => setGemsBal(Number(localStorage.getItem("veloura_gems") ?? 0)); window.addEventListener("veloura_gems_updated", syncG); return () => window.removeEventListener("veloura_gems_updated", syncG); }, []);
   const [verifySuccessToast, setVerifySuccessToast] = useState("");
@@ -253,8 +258,49 @@ export default function ProfileScreen(props) {
             </div>
             <label style={{ width: "86px", height: "86px", borderRadius: "50%", border: "2px solid #d946ef", background: "rgba(255,255,255,0.08)", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", cursor: "pointer", position: "relative" }}>
               {draftPic ? <img src={draftPic} alt="avatar" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <span style={{ fontSize: "11px", color: "#e9d5ff", textAlign: "center" }}>اختر صورة</span>}
-              <input type="file" accept="image/*" onChange={(e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const img = new Image(); img.onload = () => { const c = document.createElement("canvas"); c.width = 256; c.height = 256; const s = Math.min(img.width, img.height); c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 256, 256); setDraftPic(c.toDataURL("image/jpeg", 0.85)); }; img.src = r.result; }; r.readAsDataURL(f); }} style={{ display: "none" }} />
+              <input type="file" accept="image/*" onChange={(e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { setRawAvatar(r.result); setAvPos({ x: 0, y: 0 }); setAvZoom(1); }; r.readAsDataURL(f); }} style={{ display: "none" }} />
             </label>
+            {rawAvatar && (
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", padding: "10px", borderRadius: "18px", background: "rgba(15,6,32,0.85)", border: "1px solid rgba(216,180,254,0.4)" }}>
+                <div style={{ fontSize: "12px", color: "#f5d0fe" }}>اسحب بإصبع وكبّر بإصبعين</div>
+                <div
+                  onTouchStart={(e) => {
+                    if (e.touches.length === 2) {
+                      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+                      avDrag.current = { ...avDrag.current, active: false, pinching: true, dist: d, oz: avZoom };
+                    } else if (e.touches.length === 1) {
+                      const t = e.touches[0];
+                      avDrag.current = { ...avDrag.current, active: true, pinching: false, sx: t.clientX, sy: t.clientY, ox: avPos.x, oy: avPos.y };
+                    }
+                  }}
+                  onTouchMove={(e) => {
+                    if (e.touches.length === 2 && avDrag.current.pinching) {
+                      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+                      setAvZoom(Math.min(3.5, Math.max(0.6, avDrag.current.oz * (d / avDrag.current.dist))));
+                    } else if (e.touches.length === 1 && avDrag.current.active) {
+                      const t = e.touches[0];
+                      setAvPos({ x: avDrag.current.ox + (t.clientX - avDrag.current.sx), y: avDrag.current.oy + (t.clientY - avDrag.current.sy) });
+                    }
+                  }}
+                  onTouchEnd={() => { avDrag.current.active = false; avDrag.current.pinching = false; }}
+                  style={{ width: "180px", height: "180px", borderRadius: "50%", overflow: "hidden", border: "2px solid #d946ef", background: "#140826", touchAction: "none", display: "flex", alignItems: "center", justifyContent: "center" }}
+                >
+                  <img ref={avImgRef} src={rawAvatar} alt="crop" draggable={false} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", transform: `translate(${avPos.x}px, ${avPos.y}px) scale(${avZoom})`, userSelect: "none", pointerEvents: "none" }} />
+                </div>
+                <button type="button" onClick={() => {
+                  const img = avImgRef.current;
+                  if (img) {
+                    const box = 180, c = document.createElement("canvas"); c.width = 256; c.height = 256;
+                    const ctx = c.getContext("2d"); ctx.fillStyle = "#140826"; ctx.fillRect(0, 0, 256, 256);
+                    const s = Math.min(box / img.naturalWidth, box / img.naturalHeight) * avZoom * (256 / box);
+                    const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+                    ctx.drawImage(img, (256 - dw) / 2 + avPos.x * (256 / box), (256 - dh) / 2 + avPos.y * (256 / box), dw, dh);
+                    setDraftPic(c.toDataURL("image/jpeg", 0.88));
+                  }
+                  setRawAvatar("");
+                }} style={{ padding: "7px 16px", borderRadius: "12px", border: "none", background: "linear-gradient(90deg,#9333ea,#c026d3)", color: "#fff", fontSize: "12px", fontWeight: "bold", cursor: "pointer" }}>اعتماد القص ✓</button>
+              </div>
+            )}
             <input type="text" value={draftName} onChange={(e) => setDraftName(e.target.value)} placeholder="اكتب اسمك الجديد..." style={{ width: "100%", padding: "12px 14px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.38)", background: "rgba(255,255,255,0.08)", color: "#fff", fontSize: "14px", outline: "none", textAlign: "center" }} />
             <div style={{ width: "100%", display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: "8px" }}>
               <button type="button" onClick={() => setEditProfileOpen(false)} style={{ padding: "11px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.35)", background: "rgba(255,255,255,0.08)", color: "#e9d5ff", fontSize: "13px", cursor: "pointer" }}>إلغاء</button>
