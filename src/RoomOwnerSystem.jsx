@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 
 const NeonIcon = ({ name, color = "#e879f9", size = 18 }) => {
   const st = { filter: `drop-shadow(0 0 5px ${color})` };
