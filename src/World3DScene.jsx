@@ -50,16 +50,21 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     const h = el.clientHeight || window.innerHeight;
     const dpr = window.devicePixelRatio || 1;
     if (settings.quality === "high") {
-      r.setPixelRatio(Math.min(dpr, 2));
+      r.setPixelRatio(Math.min(dpr, 2.5));
       r.shadowMap.enabled = true;
-      r.toneMappingExposure = 1.25;
+      r.shadowMap.type = THREE.PCFSoftShadowMap;
+      r.shadowMap.needsUpdate = true;
+      r.toneMapping = THREE.ACESFilmicToneMapping;
+      r.toneMappingExposure = 0.88;
     } else if (settings.quality === "med") {
-      r.setPixelRatio(0.85);
+      r.setPixelRatio(1);
       r.shadowMap.enabled = false;
-      r.toneMappingExposure = 1.0;
+      r.toneMapping = THREE.ACESFilmicToneMapping;
+      r.toneMappingExposure = 0.82;
     } else {
-      r.setPixelRatio(0.42);
+      r.setPixelRatio(0.65);
       r.shadowMap.enabled = false;
+      r.toneMapping = THREE.ACESFilmicToneMapping;
       r.toneMappingExposure = 0.78;
     }
     r.setSize(w, h, false);
@@ -125,6 +130,8 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     const sunLight = new THREE.DirectionalLight(0xfff2d6, 1.1);
     sunLight.position.set(-25, 35, -30);
     sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(2048, 2048);
+    sunLight.shadow.bias = -0.0005;
     scene.add(sunLight);
     
 
