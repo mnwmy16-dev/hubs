@@ -36,6 +36,8 @@ export default function MainAppScreens({ onJoinRoom }) {
   const [profilePic, setProfilePic] = useState(null);
   const [coins, setCoins] = useState(1500);
   const [rooms, setRooms] = useState([]);
+  const [activeRoomId, setActiveRoomId] = useState(null);
+  const handleEnterRoom = (rm) => { setActiveRoomId(rm?.id); setRooms((prev) => prev.map((r) => r.id === rm?.id ? { ...r, players: Math.max(1, (r.players || 0) + 1) } : r)); onJoinRoom(rm); };
 
     const myId = localStorage.getItem("veloura_id") || "849201";
   const handleOpenCreateClick = () => {
