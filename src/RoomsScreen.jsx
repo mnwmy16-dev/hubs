@@ -13,14 +13,110 @@ const BadgeIcon = ({ type }) => {
 function Diorama3D({ type }) {
   const ref = useRef(null);
   useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const w = el.clientWidth || 165, h = el.clientHeight || 165;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 50);
+    camera.position.set(0, 2.5, 4.9); camera.lookAt(0, 0.35, 0);
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer.setSize(w, h); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; el.innerHTML = ""; el.appendChild(renderer.domElement);
+
+    const g = new THREE.Group(); scene.add(g);
+    const rockBase = new THREE.Mesh(new THREE.ConeGeometry(2.35, 1.3, 28), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.9 }));
+    rockBase.rotation.x = Math.PI; rockBase.position.y = -0.68; g.add(rockBase);
+
+    if (type === "beach_house") {
+      scene.add(new THREE.HemisphereLight(0xbae6fd, 0x0284c7, 1.7));
+      const sun = new THREE.DirectionalLight(0xfef08a, 1.8); sun.position.set(3, 5, 4); scene.add(sun);
+      const sea = new THREE.Mesh(new THREE.CylinderGeometry(2.45, 2.35, 0.18, 40), new THREE.MeshStandardMaterial({ color: 0x06b6d4, roughness: 0.15, metalness: 0.5 }));
+      g.add(sea);
+      const sand = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.85, 0.26, 32), new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.85 }));
+      sand.position.set(-0.2, 0.08, -0.15); g.add(sand);
+      const house = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.8, 0.95), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.25 }));
+      house.position.set(-0.25, 0.58, -0.2); g.add(house);
+      const win = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.35, 0.98), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+      win.position.set(-0.25, 0.58, -0.2); g.add(win);
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(1.05, 0.42, 4), new THREE.MeshStandardMaterial({ color: 0x0284c7 }));
+      roof.position.set(-0.25, 1.18, -0.2); roof.rotation.y = Math.PI / 4; g.add(roof);
+      const palm = new THREE.Mesh(new THREE.SphereGeometry(0.45, 14, 12), new THREE.MeshStandardMaterial({ color: 0x10b981 }));
+      palm.scale.set(1.3, 0.45, 1.3); palm.position.set(0.95, 1.15, 0.2); g.add(palm);
+    } else if (type === "night_cafe") {
+      scene.add(new THREE.AmbientLight(0xc084fc, 1.2));
+      const p1 = new THREE.PointLight(0xe879f9, 4.5, 8); p1.position.set(-1.5, 2, 2); scene.add(p1);
+      const p2 = new THREE.PointLight(0x38bdf8, 4.0, 8); p2.position.set(1.5, 2, 1.5); scene.add(p2);
+      const deck = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.3, 0.2, 44), new THREE.MeshStandardMaterial({ color: 0x1e0b36, roughness: 0.2, metalness: 0.8 }));
+      g.add(deck);
+      const r1 = new THREE.Mesh(new THREE.TorusGeometry(2.38, 0.04, 12, 60), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+      r1.rotation.x = Math.PI / 2; r1.position.y = 0.11; g.add(r1);
+      const cafe = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, 0.95, 32), new THREE.MeshStandardMaterial({ color: 0x3b0764, roughness: 0.25 }));
+      cafe.position.y = 0.55; g.add(cafe);
+      const r2 = new THREE.Mesh(new THREE.TorusGeometry(1.28, 0.045, 12, 48), new THREE.MeshBasicMaterial({ color: 0xe879f9 }));
+      r2.rotation.x = Math.PI / 2; r2.position.y = 1.02; g.add(r2);
+    } else {
+      scene.add(new THREE.HemisphereLight(0xfef3c7, 0x3b0764, 1.5));
+      const warm = new THREE.PointLight(0xfbbf24, 5.0, 9); warm.position.set(0, 2.2, 2.2); scene.add(warm);
+      const grass = new THREE.Mesh(new THREE.CylinderGeometry(2.45, 2.35, 0.2, 44), new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.75 }));
+      g.add(grass);
+      const goldRim = new THREE.Mesh(new THREE.TorusGeometry(2.43, 0.04, 12, 60), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+      goldRim.rotation.x = Math.PI / 2; goldRim.position.y = 0.11; g.add(goldRim);
+      const villa1 = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.85, 1.1), new THREE.MeshStandardMaterial({ color: 0x5c3317, roughness: 0.3 }));
+      villa1.position.set(0, 0.52, -0.25); g.add(villa1);
+      const villa2 = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.58, 0.9), new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.3 }));
+      villa2.position.set(-0.1, 1.22, -0.25); g.add(villa2);
+      const glass = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.36, 1.13), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+      glass.position.set(0, 0.52, -0.25); g.add(glass);
+      const pool = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.08, 0.68), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.55 }));
+      pool.position.set(0.15, 0.12, 0.95); g.add(pool);
+    }
+
+    let id;
+    const loop = () => { id = requestAnimationFrame(loop); g.rotation.y += 0.008; renderer.render(scene, camera); };
+    loop();
+    return () => { cancelAnimationFrame(id); renderer.dispose(); };
+  }, [type]);
+
+  return <div ref={ref} style={{ width: "160px", height: "168px", flexShrink: 0 }} />;
+}
+
+export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [confirmReplace, setConfirmReplace] = useState(false);
+  const renderReplaceModal = () => confirmReplace ? (
+    <div onClick={() => setConfirmReplace(false)} style={{ position: "fixed", inset: 0, zIndex: 99999, background: "rgba(10,4,22,0.86)", backdropFilter: "blur(10px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl" }}>
+      <div onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: "340px", borderRadius: "24px", padding: "22px", background: "linear-gradient(180deg, rgba(56,25,98,0.98), rgba(18,7,36,0.99))", border: "1.5px solid #e879f9", boxShadow: "0 0 28px rgba(217,70,239,0.5)", color: "#fff", textAlign: "center", display: "flex", flexDirection: "column", gap: "12px" }}>
+        <div style={{ fontSize: "17px", fontWeight: "900", color: "#f5d0fe" }}>استبدال الغرفة الحالية؟</div>
+        <div style={{ fontSize: "13px", color: "#e9d5ff", lineHeight: 1.6 }}>لديك غرفة نشطة حالياً! عند الاستبدال سيتم حذف غرفتك القديمة وإنشاء الجديدة مع بقاء نفس المتابعين والمنضمين فيها.</div>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginTop: "6px" }}>
+          <button type="button" onClick={() => setConfirmReplace(false)} style={{ padding: "11px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.35)", background: "rgba(255,255,255,0.08)", color: "#e9d5ff", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>إلغاء</button>
+          <button type="button" onClick={() => { setConfirmReplace(false); if (onOpenCreate) onOpenCreate(); }} style={{ padding: "11px", borderRadius: "14px", border: "none", background: "linear-gradient(90deg, #9333ea, #c026d3)", color: "#fff", fontSize: "13px", fontWeight: "900", cursor: "pointer" }}>نعم، استبدال</button>
+        </div>
+      </div>
+    </div>
+  ) : null;
+  
+  const [searchId, setSearchId] = useState("");
+  const [searchRes, setSearchRes] = useState(null);
+  const [viewingPlayer, setViewingPlayer] = useState(null);
+  const [roomTab, setRoomTab] = useState("active");
+  const [followedRooms, setFollowedRooms] = useState(() => {
+    try {
+      const arr = JSON.parse(localStorage.getItem("veloura_followed_rooms") || "[]");
+      const uniq = arr.length > 0 ? [arr[0]] : [];
+      localStorage.setItem("veloura_followed_rooms", JSON.stringify(uniq));
+      return uniq;
+    } catch { return []; }
+  }); } catch { return []; }
+  });
+  useEffect(() => {
     const syncF = () => {
-      try {
-        const arr = JSON.parse(localStorage.getItem("veloura_followed_rooms") || "[]");
-        const uniq = arr.length > 0 ? [arr[0]] : [];
-        localStorage.setItem("veloura_followed_rooms", JSON.stringify(uniq));
-        setFollowedRooms(uniq);
-      } catch {}
-    };
+    try {
+      const arr = JSON.parse(localStorage.getItem("veloura_followed_rooms") || "[]");
+      const uniq = arr.length > 0 ? [arr[0]] : [];
+      localStorage.setItem("veloura_followed_rooms", JSON.stringify(uniq));
+      setFollowedRooms(uniq);
+    } catch {}
+  }; const seen = new Set(); const uniq = arr.filter((r) => { const k = String(r.ownerId || r.id); if (seen.has(k)) return false; seen.add(k); return true; }); if (uniq.length !== arr.length) localStorage.setItem("veloura_followed_rooms", JSON.stringify(uniq)); setFollowedRooms(uniq); } catch {} };
     window.addEventListener("veloura_rooms_updated", syncF);
     return () => window.removeEventListener("veloura_rooms_updated", syncF);
   }, []);
@@ -34,6 +130,7 @@ function Diorama3D({ type }) {
   const isMeVer = Number(localStorage.getItem("veloura_verified_until") || 0) > Date.now();
   const activeRooms = rooms.filter((rm) => (rm.players ?? 0) > 0);
   const mergedFollowed = followedRooms.map((f) => rooms.find((rm) => rm.id === f.id) || { ...f, players: 0 });
+  const uniqueFollowed = mergedFollowed.length > 0 ? [mergedFollowed[0]] : [];
   const displayList = (roomTab === "active" ? activeRooms : mergedFollowed).slice().sort((a, b) => {
     const aV = Boolean(a.verified) || (isMeVer && String(a.ownerId) === "849201");
     const bV = Boolean(b.verified) || (isMeVer && String(b.ownerId) === "849201");
@@ -93,7 +190,7 @@ function Diorama3D({ type }) {
       )}
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px", marginBottom: "18px", padding: "5px", borderRadius: "24px", background: "rgba(25,10,48,0.85)", border: "1px solid rgba(216,180,254,0.25)" }}>
         <button type="button" onClick={() => setRoomTab("active")} style={{ padding: "11px", borderRadius: "20px", border: "none", background: roomTab === "active" ? "linear-gradient(90deg,#a855f7,#c026d3)" : "transparent", color: roomTab === "active" ? "#fff" : "#c084fc", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>الغرف النشطة</button>
-        <button type="button" onClick={() => setRoomTab("following")} style={{ padding: "11px", borderRadius: "20px", border: "none", background: roomTab === "following" ? "linear-gradient(90deg,#a855f7,#c026d3)" : "transparent", color: roomTab === "following" ? "#fff" : "#c084fc", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>المتابَعة ({followedRooms.length})</button>
+        <button type="button" onClick={() => setRoomTab("following")} style={{ padding: "11px", borderRadius: "20px", border: "none", background: roomTab === "following" ? "linear-gradient(90deg,#a855f7,#c026d3)" : "transparent", color: roomTab === "following" ? "#fff" : "#c084fc", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>المتابَعة ({uniqueFollowed.length})</button>
       </div>
       {/* Horizontal 3D Diorama Cards */}
       <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
