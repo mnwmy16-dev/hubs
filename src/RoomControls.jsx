@@ -193,10 +193,10 @@ export default function RoomControls({ nearChair, onSit, onAnim, onJump, onPunch
 
       <div style={styles.chatBox}>
         {messages.map((m, i) => m.isVipJoin ? (
-          <div key={i} style={{ direction: "rtl", display: "inline-flex", alignItems: "center", gap: "4px", padding: "4px 10px", borderRadius: "12px", background: "linear-gradient(270deg, rgba(88,28,135,0.92) 0%, rgba(79,70,229,0.88) 48%, rgba(14,116,144,0.92) 100%)", border: "1px solid #7dd3fc", boxShadow: "0 0 10px rgba(56,189,248,0.4)", fontSize: "11px", fontWeight: "900", whiteSpace: "nowrap", maxWidth: "fit-content" }}>
+          <div key={i} style={{ direction: "rtl", display: "inline-flex", alignItems: "center", gap: "3px", padding: "2px 8px", borderRadius: "10px", background: "linear-gradient(270deg, rgba(88,28,135,0.92) 0%, rgba(79,70,229,0.88) 48%, rgba(14,116,144,0.92) 100%)", border: "1px solid #7dd3fc", boxShadow: "0 0 8px rgba(56,189,248,0.35)", fontSize: "9.5px", fontWeight: "900", whiteSpace: "nowrap", maxWidth: "fit-content" }}>
             <span style={{ color: "#fde047", textShadow: "0 0 8px rgba(250,204,21,0.6)" }}>انضم</span>
             <span style={{ color: "#fff" }}>{m.playerName || "Veloura"}</span>
-            <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "13px", height: "13px", borderRadius: "50%", background: "#38bdf8", color: "#fff", fontSize: "8px", fontWeight: "900", boxShadow: "0 0 8px #38bdf8" }}>✓</span>
+            <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "11px", height: "11px", borderRadius: "50%", background: "#38bdf8", color: "#fff", fontSize: "7px", fontWeight: "900", boxShadow: "0 0 8px #38bdf8" }}>✓</span>
             <span style={{ color: "#f8fafc" }}>إلى الغرفة!</span>
           </div>
         ) : (
