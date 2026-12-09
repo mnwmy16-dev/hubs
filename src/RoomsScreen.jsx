@@ -125,7 +125,7 @@ export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
   const getStyle = (type) => {
     if (type === "beach_house") return { badge: "شاطئ استوائي", border: "rgba(56, 189, 248, 0.65)", glow: "0 0 22px rgba(56, 189, 248, 0.25)", bg: "linear-gradient(135deg, rgba(14, 116, 144, 0.45), rgba(29, 12, 54, 0.92))" };
     if (type === "night_cafe") return { badge: "مقهى ليلي", border: "rgba(217, 70, 239, 0.65)", glow: "0 0 22px rgba(217, 70, 239, 0.25)", bg: "linear-gradient(135deg, rgba(88, 28, 135, 0.55), rgba(24, 10, 46, 0.94))" };
-    return { badge: "فيلا VIP", border: "rgba(250, 204, 21, 0.65)", glow: "0 0 22px rgba(250, 204, 21, 0.22)", bg: "linear-gradient(135deg, rgba(120, 53, 15, 0.42), rgba(29, 12, 54, 0.94))" };
+    return { badge: "{rm.name || "فيلا VIP"}", border: "rgba(250, 204, 21, 0.65)", glow: "0 0 22px rgba(250, 204, 21, 0.22)", bg: "linear-gradient(135deg, rgba(120, 53, 15, 0.42), rgba(29, 12, 54, 0.94))" };
   };
 
   return (
