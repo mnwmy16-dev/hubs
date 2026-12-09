@@ -35,7 +35,7 @@ export default function MainAppScreens({ onJoinRoom }) {
   const [userName, setUserName] = useState("مستخدم Veloura");
   const [profilePic, setProfilePic] = useState(null);
   const [coins, setCoins] = useState(1500);
-  const [rooms, setRooms] = useState([{ id: "night_cafe", type: "night_cafe", name: "مقهى ليلي", title: "مقهى ليلي", players: 1, maxPlayers: 40, verified: true }]);
+  const [rooms, setRooms] = useState([]);
 
     const myId = localStorage.getItem("veloura_id") || "849201";
   const handleOpenCreateClick = () => {
