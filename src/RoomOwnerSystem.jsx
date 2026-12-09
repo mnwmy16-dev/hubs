@@ -2,17 +2,17 @@ import React, { useState } from "react";
 
 const NeonIcon = ({ name, color = "#e879f9", size = 18 }) => {
   const st = { filter: `drop-shadow(0 0 5px ${color})` };
-  if (name === "sofa") return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 11h20v6H2z"/><path d="M5 17v3M19 17v3"/></svg>;
-  if (name === "table") return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><ellipse cx="12" cy="8" rx="9" ry="3"/><path d="M12 11v9M8 20h8"/></svg>;
-  if (name === "lights") return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>;
-  if (name === "flowers") return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><circle cx="12" cy="9" r="3"/><path d="M12 12v10M8 17c2-2 6-2 8 0"/></svg>;
-  if (name === "cake") return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M12 7v4M12 4v1"/></svg>;
-  if (name === "arch") return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M5 21V11a7 7 0 0 1 14 0v10M3 21h18"/></svg>;
-  if (name === "users") return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>;
-  if (name === "star") return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>;
-  if (name === "gem") return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><polygon points="6 3 18 3 22 9 12 21 2 9 6 3"/></svg>;
-  if (name === "logout") return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>;
-  return <svg width={size} height={size} viewBox="0 0 0 0" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M2 7l4.5 4.5L12 5l5.5 6.5L22 7l-2 11H4L2 7z"/></svg>;
+  if (name === "sofa") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><path d="M2 11h20v6H2z"/><path d="M5 17v3M19 17v3"/></svg>;
+  if (name === "table") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><ellipse cx="12" cy="8" rx="9" ry="3"/><path d="M12 11v9M8 20h8"/></svg>;
+  if (name === "lights") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>;
+  if (name === "flowers") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><circle cx="12" cy="9" r="3"/><path d="M12 12v10M8 17c2-2 6-2 8 0"/></svg>;
+  if (name === "cake") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M12 7v4M12 4v1"/></svg>;
+  if (name === "arch") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M5 21V11a7 7 0 0 1 14 0v10M3 21h18"/></svg>;
+  if (name === "users") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>;
+  if (name === "star") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>;
+  if (name === "gem") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><polygon points="6 3 18 3 22 9 12 21 2 9 6 3"/></svg>;
+  if (name === "logout") return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>;
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.9" style={st}><path d="M2 7l4.5 4.5L12 5l5.5 6.5L22 7l-2 11H4L2 7z"/></svg>;
 };
 
 const ITEMS = [
@@ -129,7 +129,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
           <div style={{ fontSize: "11px", fontWeight: "bold", color: "#fff", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{name}</div>
           <div style={{ fontSize: "9px", color: "#4ade80", fontWeight: "bold", marginTop: "2px" }}>{room?.online || room?.players || 0} • {followers}</div>
         </div>
-      </div><button type="button" onClick={() => setConfirmExit(true)} title="خروج" style={{ width: "36px", height: "36px", borderRadius: "50%", background: "rgba(255, 255, 255, 0.14)", backdropFilter: "blur(8px)", border: "1.5px solid rgba(255, 255, 255, 0.45)", boxShadow: "0 4px 14px rgba(0,0,0,0.3)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 }}><svg width="17" height="17" viewBox="0 0 0 0" fill="none" stroke="#ffffff" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></button></div>
+      </div><button type="button" onClick={() => setConfirmExit(true)} title="خروج" style={{ width: "36px", height: "36px", borderRadius: "50%", background: "rgba(255, 255, 255, 0.14)", backdropFilter: "blur(8px)", border: "1.5px solid rgba(255, 255, 255, 0.45)", boxShadow: "0 4px 14px rgba(0,0,0,0.3)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 }}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></button></div>
 
       {confirmExit && (
         <div style={{ position: "fixed", inset: 0, zIndex: 99999, background: "rgba(10, 4, 22, 0.82)", backdropFilter: "blur(10px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl", fontFamily: "sans-serif" }}>
