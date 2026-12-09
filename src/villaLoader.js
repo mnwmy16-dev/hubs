@@ -192,6 +192,15 @@ export function syncLuxuryVilla(scene, loader, roomType, groundRef, playerRef) {
   const poolGlow = world.getObjectByName("_pool_glow");
   const villaGlow = world.getObjectByName("_villa_glow");
 
+    // مؤقت أنيق يعرض المرحلة والوقت المتبقي لليل والنهار
+  const oldTimer = document.getElementById("_veloura_sky_timer");
+  if (oldTimer) oldTimer.remove();
+  const timerBox = document.createElement("div");
+  timerBox.id = "_veloura_sky_timer";
+  timerBox.style.cssText = "position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:999;display:flex;align-items:center;gap:8px;background:rgba(10,16,32,0.72);backdrop-filter:blur(12px);padding:5px 14px;border-radius:99px;border:1px solid rgba(255,255,255,0.18);color:#f8fafc;font-size:11px;font-family:system-ui,sans-serif;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,0.35);";
+  timerBox.innerHTML = `<span id="_st_phase" style="font-weight:700;color:#fde68a;">☀️ نهار</span><span style="opacity:0.4;">|</span><span id="_st_countdown" style="font-variant-numeric:tabular-nums;color:#38bdf8;font-weight:600;">المتبقي لليل: 01:39</span>`;
+  document.body.appendChild(timerBox);
+
   cancelAnimationFrame(window.__domeRaf);
   let lastTime = performance.now();
   const tick = (now = performance.now()) => {
@@ -226,8 +235,23 @@ export function syncLuxuryVilla(scene, loader, roomType, groundRef, playerRef) {
     if (villaGlow) villaGlow.intensity = nightLight * 0.95;
     if (ocean?.material?.uniforms?.waterColor) ocean.material.uniforms.waterColor.value.setHex(waterHex);
     if (ocean?.material?.uniforms?.sunColor) ocean.material.uniforms.sunColor.value.setHex(sunHex);
-    const lblEl = document.getElementById("_tc_label");
-    if (lblEl && lblEl.textContent !== labelTxt) lblEl.textContent = labelTxt;
+        const lblEl = document.getElementById("_st_phase");
+    const cdEl = document.getElementById("_st_countdown");
+    if (lblEl) lblEl.textContent = labelTxt;
+    if (cdEl) {
+      const dur = cyc.durationSec || 180;
+      let remSec = 0, nextLabel = "";
+      if (pVal < 0.55) {
+        remSec = Math.max(0, Math.ceil((0.55 - pVal) * dur));
+        nextLabel = "المتبقي لليل: ";
+      } else {
+        remSec = Math.max(0, Math.ceil((1.0 - pVal) * dur));
+        nextLabel = "المتبقي للنهار: ";
+      }
+      const mm = String(Math.floor(remSec / 60)).padStart(2, "0");
+      const ss = String(remSec % 60).padStart(2, "0");
+      cdEl.textContent = nextLabel + mm + ":" + ss;
+    }
     const p = playerRef?.current;
     if (p) {
       const maxR = 76 - 2.8;
