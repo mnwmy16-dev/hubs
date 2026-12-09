@@ -119,6 +119,8 @@ export default function ProfileScreen(props) {
     onEditAvatar = () => {},
     onLogout = () => {},
   } = props || {};
+  const [savedName, setSavedName] = useState(() => localStorage.getItem("veloura_name") || username);
+  const [savedPic, setSavedPic] = useState(() => localStorage.getItem("veloura_pic") || pic || "");
 
   const [idTaps, setIdTaps] = useState(0);
   const [secretPinOpen, setSecretPinOpen] = useState(false);
@@ -161,7 +163,7 @@ export default function ProfileScreen(props) {
           <IconCrown color="#e879f9" size={28} />
         </div>
         <div style={{ display: "flex", gap: "10px" }}>
-          <button type="button" onClick={() => { setDraftName(username); setDraftPic(pic || ""); setEditProfileOpen(true); }} style={{ width: "38px", height: "38px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", border: "1px solid rgba(216,180,254,0.28)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#e9d5ff" }}>
+          <button type="button" onClick={() => { setDraftName(savedName); setDraftPic(savedPic); setEditProfileOpen(true); }} style={{ width: "38px", height: "38px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", border: "1px solid rgba(216,180,254,0.28)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#e9d5ff" }}>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
           </button>
           <button type="button" style={{ position: "relative", width: "38px", height: "38px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", border: "1px solid rgba(216,180,254,0.28)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
@@ -177,7 +179,7 @@ export default function ProfileScreen(props) {
       <div style={{ borderRadius: "22px", padding: "22px 18px", background: "linear-gradient(135deg, rgba(65,30,105,0.62), rgba(32,14,56,0.85))", border: "1.5px solid rgba(216,180,254,0.35)", boxShadow: "0 12px 30px rgba(0,0,0,0.45), inset 0 0 24px rgba(168,85,247,0.16)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", marginBottom: "16px" }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <span style={{ fontSize: "21px", fontWeight: "bold", color: "#fff" }}>{username}</span>
+            <span style={{ fontSize: "21px", fontWeight: "bold", color: "#fff" }}>{savedName}</span>
             {Number(localStorage.getItem("veloura_verified_until") || 0) > Date.now() && (<span style={{ background: "#38bdf8", color: "#0f172a", borderRadius: "50%", width: "19px", height: "19px", fontSize: "11px", fontWeight: "900", display: "inline-flex", alignItems: "center", justifyContent: "center", boxShadow: "0 0 12px #38bdf8, 0 0 22px rgba(56,189,248,0.75)" }}>✓</span>)}
           </div>
           <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "#cbd5e1", marginTop: "6px" }}>
@@ -193,7 +195,7 @@ export default function ProfileScreen(props) {
         <div style={{ position: "relative", width: "92px", height: "92px", flexShrink: 0 }}>
           <div onClick={() => fileRef.current && fileRef.current.click()} style={{ width: "92px", height: "92px", borderRadius: "50%", padding: "3px", cursor: "pointer", background: "linear-gradient(135deg, #facc15, #e879f9, #a855f7)", boxShadow: "0 0 22px rgba(217,70,239,0.65)" }}>
             <div style={{ width: "100%", height: "100%", borderRadius: "50%", overflow: "hidden", background: "#1a0b2e", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              {pic ? <img src={pic} alt="avatar" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <IconUser />}
+              {savedPic ? <img src={savedPic} alt="avatar" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <IconUser />}
             </div>
           </div>
           <button type="button" onClick={() => fileRef.current && fileRef.current.click()} style={{ position: "absolute", bottom: "-4px", left: "50%", transform: "translateX(-50%)", width: "28px", height: "28px", borderRadius: "50%", background: "#f8fafc", border: "2px solid #9333ea", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -256,7 +258,7 @@ export default function ProfileScreen(props) {
             <input type="text" value={draftName} onChange={(e) => setDraftName(e.target.value)} placeholder="اكتب اسمك الجديد..." style={{ width: "100%", padding: "12px 14px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.38)", background: "rgba(255,255,255,0.08)", color: "#fff", fontSize: "14px", outline: "none", textAlign: "center" }} />
             <div style={{ width: "100%", display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: "8px" }}>
               <button type="button" onClick={() => setEditProfileOpen(false)} style={{ padding: "11px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.35)", background: "rgba(255,255,255,0.08)", color: "#e9d5ff", fontSize: "13px", cursor: "pointer" }}>إلغاء</button>
-              <button type="button" onClick={() => { if (draftName.trim()) { setUsername(draftName.trim()); try { localStorage.setItem("veloura_name", draftName.trim()); } catch {} } if (draftPic) { setPic(draftPic); try { localStorage.setItem("veloura_pic", draftPic); } catch {} } setEditProfileOpen(false); }} style={{ padding: "11px", borderRadius: "14px", border: "none", background: "linear-gradient(90deg,#9333ea,#c026d3)", color: "#fff", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>حفظ التعديلات ✓</button>
+              <button type="button" onClick={() => { if (draftName.trim()) { const nn = draftName.trim(); setSavedName(nn); setUsername(nn); try { localStorage.setItem("veloura_name", nn); } catch {} } if (draftPic) { setSavedPic(draftPic); setPic(draftPic); try { localStorage.setItem("veloura_pic", draftPic); } catch {} } setEditProfileOpen(false); }} style={{ padding: "11px", borderRadius: "14px", border: "none", background: "linear-gradient(90deg,#9333ea,#c026d3)", color: "#fff", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>حفظ التعديلات ✓</button>
             </div>
           </div>
         </div>
