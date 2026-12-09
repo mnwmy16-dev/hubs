@@ -167,7 +167,7 @@ export default function ProfileScreen(props) {
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <span style={{ fontSize: "21px", fontWeight: "bold", color: "#fff" }}>{username}</span>
-            <span style={{ background: "#38bdf8", color: "#0f172a", borderRadius: "50%", width: "18px", height: "18px", fontSize: "11px", display: "inline-flex", alignItems: "center", justifyContent: "center", fontWeight: "900" }}>✓</span>
+            {Number(localStorage.getItem("veloura_verified_until") || 0) > Date.now() && (<span style={{ background: "#38bdf8", color: "#0f172a", borderRadius: "50%", width: "18px", height: "18px", fontSize: "11px", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>✓</span>)}
           </div>
           <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "#cbd5e1", marginTop: "6px" }}>
             <span onClick={onIdClick} style={{ cursor: "pointer", userSelect: "none" }}>ID: 849201</span>
