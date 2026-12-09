@@ -59,8 +59,8 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
     const el = mountRef.current; if (!el) return;
     const scene = new THREE.Scene(), w = el.clientWidth || 340, h = el.clientHeight || 340;
     const camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);
-    camera.position.set(0, shopOpen ? 0.55 : 1.12, shopOpen ? 4.8 : 3.15);
-    camera.lookAt(0, shopOpen ? 0.1 : 0.9, 0);
+    camera.position.set(0, shopOpen ? 0.85 : 1.12, shopOpen ? 5.45 : 3.15);
+    camera.lookAt(0, shopOpen ? 0.35 : 0.9, 0);
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setSize(w, h); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping; el.innerHTML = ""; el.appendChild(renderer.domElement);
