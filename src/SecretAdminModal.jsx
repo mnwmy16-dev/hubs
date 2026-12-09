@@ -12,6 +12,14 @@ export default function SecretAdminModal({ pinOpen, onClosePin }) {
   const [glbFile, setGlbFile] = useState(null);
   const [targetId, setTargetId] = useState("");
   const [chargeAmt, setChargeAmt] = useState("500");
+    const pushAppNotif = (type, title, desc) => {
+    try {
+      const prev = JSON.parse(localStorage.getItem("veloura_notifications") || "[]");
+      const next = [{ id: "n_" + Date.now(), type, title, desc, time: "الآن", unread: true }, ...(Array.isArray(prev) ? prev : [])];
+      localStorage.setItem("veloura_notifications", JSON.stringify(next.slice(0, 30)));
+      window.dispatchEvent(new Event("veloura_notif_updated"));
+    } catch {}
+  };
   const [vPrice, setVPrice] = useState(() => localStorage.getItem("veloura_verify_price") || "200");
   const [vTargetId, setVTargetId] = useState("849201");
   const [statusMsg, setStatusMsg] = useState("");
@@ -117,7 +125,7 @@ export default function SecretAdminModal({ pinOpen, onClosePin }) {
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                 <div style={{ fontSize: "12px", color: "#7dd3fc" }}>السعر الحالي للتوثيق: {localStorage.getItem("veloura_verify_price") || 200} جوهرة</div>
                 <input type="number" placeholder="اكتب سعر التوثيق بالجواهر..." value={vPrice} onChange={(e) => setVPrice(e.target.value)} style={inp} />
-                <button type="button" onClick={() => { const val = Math.max(0, Number(vPrice) || 0); localStorage.setItem("veloura_verify_price", String(val)); setStatusMsg("تم تحديث سعر التوثيق إلى: " + val + " جوهرة"); }} style={{ padding: "10px", borderRadius: "12px", border: "none", background: "linear-gradient(90deg, #0284c7, #7c3aed)", color: "#fff", fontWeight: "bold", cursor: "pointer" }}>حفظ سعر التوثيق</button>
+                <button type="button" onClick={() => { const val = Math.max(0, Number(vPrice) || 0); localStorage.setItem("veloura_verify_price", String(val)); pushAppNotif("offer", "تحديث عرض التوثيق VIP", "أصبح سعر التوثيق الرسمي الآن " + val + " ماس فقط!"); setStatusMsg("تم تحديث سعر التوثيق إلى: " + val + " جوهرة"); }} style={{ padding: "10px", borderRadius: "12px", border: "none", background: "linear-gradient(90deg, #0284c7, #7c3aed)", color: "#fff", fontWeight: "bold", cursor: "pointer" }}>حفظ سعر التوثيق</button>
                 <div style={{ display: "flex", gap: "6px", marginTop: "4px" }}>
                   <input type="text" placeholder="رقم ID اللاعب..." value={vTargetId} onChange={(e) => setVTargetId(e.target.value)} style={{ ...inp, flex: 1 }} />
                   <button type="button" onClick={() => { if (vTargetId.trim() === "849201") { localStorage.setItem("veloura_verified_until", String(Date.now() + 30 * 86400000)); window.dispatchEvent(new Event("veloura_rooms_updated")); } setStatusMsg("تم منح التوثيق للاعب: " + vTargetId); }} style={{ padding: "0 12px", borderRadius: "12px", border: "none", background: "#059669", color: "#fff", fontSize: "12px", fontWeight: "bold", cursor: "pointer" }}>توثيق ID</button>

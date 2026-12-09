@@ -103,6 +103,24 @@ export default function ProfileScreen(props) {
   const [verifyModalOpen, setVerifyModalOpen] = useState(false);
   const [verifyAlert, setVerifyAlert] = useState("");
   const [editProfileOpen, setEditProfileOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [notifs, setNotifs] = useState(() => {
+    try { const s = JSON.parse(localStorage.getItem("veloura_notifications") || "null"); return Array.isArray(s) && s.length ? s : [
+  { id: "n1", type: "char", title: "شخصية جديدة في المتجر!", desc: "تمت إضافة شخصية نجم VIP الحصرية إلى متجر الأزياء.", time: "الآن", unread: true },
+  { id: "n2", type: "clothes", title: "تشكيلة ألبسة نيون جديدة", desc: "اكتشف بدلة السايبر وسترة الليل الملكية في قسم الملابس.", time: "منذ ساعة", unread: true },
+  { id: "n3", type: "offer", title: "عرض التوثيق الرسمي VIP", desc: "احصل على الشارة الزرقاء وتثبيت غرفك في الأعلى لمدة 30 يوماً.", time: "اليوم", unread: true }
+]; } catch { return [
+  { id: "n1", type: "char", title: "شخصية جديدة في المتجر!", desc: "تمت إضافة شخصية نجم VIP الحصرية إلى متجر الأزياء.", time: "الآن", unread: true },
+  { id: "n2", type: "clothes", title: "تشكيلة ألبسة نيون جديدة", desc: "اكتشف بدلة السايبر وسترة الليل الملكية في قسم الملابس.", time: "منذ ساعة", unread: true },
+  { id: "n3", type: "offer", title: "عرض التوثيق الرسمي VIP", desc: "احصل على الشارة الزرقاء وتثبيت غرفك في الأعلى لمدة 30 يوماً.", time: "اليوم", unread: true }
+]; }
+  });
+  React.useEffect(() => {
+    const syncN = () => { try { const s = JSON.parse(localStorage.getItem("veloura_notifications") || "[]"); if (Array.isArray(s)) setNotifs(s); } catch {} };
+    window.addEventListener("veloura_notif_updated", syncN);
+    return () => window.removeEventListener("veloura_notif_updated", syncN);
+  }, []);
+  const unreadCount = notifs.filter(n => n.unread).length;
   const [draftName, setDraftName] = useState("");
   const [draftPic, setDraftPic] = useState("");
   const [rawAvatar, setRawAvatar] = useState("");
@@ -183,9 +201,9 @@ export default function ProfileScreen(props) {
           <button type="button" onClick={() => { setDraftName(savedName); setDraftPic(savedPic); setEditProfileOpen(true); }} style={{ width: "38px", height: "38px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", border: "1px solid rgba(216,180,254,0.28)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#e9d5ff" }}>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
           </button>
-          <button type="button" style={{ position: "relative", width: "38px", height: "38px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", border: "1px solid rgba(216,180,254,0.28)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+          <button type="button" onClick={() => setNotifOpen(true)} style={{ position: "relative", width: "38px", height: "38px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", border: "1px solid rgba(216,180,254,0.28)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
             <IconBell />
-            <span style={{ position: "absolute", top: "-3px", right: "-3px", background: "#ef4444", color: "#fff", fontSize: "10px", fontWeight: "bold", width: "17px", height: "17px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>3</span>
+            {unreadCount > 0 && <span style={{ position: "absolute", top: "-3px", right: "-3px", background: "#ef4444", color: "#fff", fontSize: "10px", fontWeight: "bold", width: "17px", height: "17px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 0 8px rgba(239,68,68,0.7)" }}>{unreadCount}</span>}
           </button>
           <button type="button" style={{ width: "38px", height: "38px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", border: "1px solid rgba(216,180,254,0.28)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
             <IconGear />
@@ -259,6 +277,37 @@ export default function ProfileScreen(props) {
       </div>
           <SecretAdminModal pinOpen={secretPinOpen} onClosePin={() => setSecretPinOpen(false)} />
     {verifySuccessToast && (<div style={{ position: "fixed", top: "22px", left: "50%", transform: "translateX(-50%)", zIndex: 10020, padding: "12px 20px", borderRadius: "16px", background: "linear-gradient(90deg, rgba(5,150,105,0.95), rgba(16,185,129,0.95))", border: "1.5px solid #6ee7b7", boxShadow: "0 10px 28px rgba(16,185,129,0.45)", color: "#fff", fontSize: "13.5px", fontWeight: "900", whiteSpace: "nowrap" }}>{verifySuccessToast}</div>)}
+      {notifOpen && (
+        <div onClick={() => setNotifOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 10009, background: "rgba(10,4,22,0.85)", backdropFilter: "blur(12px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl" }}>
+          <div onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: "375px", maxHeight: "82vh", borderRadius: "24px", padding: "18px", background: "linear-gradient(180deg, #2d114d 0%, #150726 100%)", border: "1.5px solid rgba(216,180,254,0.45)", boxShadow: "0 18px 44px rgba(0,0,0,0.65)", color: "#fff", display: "flex", flexDirection: "column", gap: "12px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span style={{ fontSize: "16px", fontWeight: "900", color: "#f5d0fe" }}>الإشعارات والتحديثات</span>
+              <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                {unreadCount > 0 && (
+                  <button type="button" onClick={() => { const updated = notifs.map(n => ({ ...n, unread: false })); setNotifs(updated); try { localStorage.setItem("veloura_notifications", JSON.stringify(updated)); } catch {} }} style={{ padding: "5px 10px", borderRadius: "10px", border: "1px solid rgba(216,180,254,0.35)", background: "rgba(168,85,247,0.22)", color: "#e9d5ff", fontSize: "11px", fontWeight: "bold", cursor: "pointer" }}>قراءة الكل</button>
+                )}
+                <button type="button" onClick={() => setNotifOpen(false)} style={{ width: "28px", height: "28px", borderRadius: "50%", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(216,180,254,0.3)", color: "#fff", cursor: "pointer" }}>✕</button>
+              </div>
+            </div>
+            <div style={{ overflowY: "auto", display: "flex", flexDirection: "column", gap: "8px", paddingLeft: "2px" }}>
+              {notifs.map((n) => {
+                const badgeColor = n.type === "char" ? "#facc15" : n.type === "clothes" ? "#e879f9" : "#38bdf8";
+                const badgeLabel = n.type === "char" ? "شخصية جديدة" : n.type === "clothes" ? "ألبسة جديدة" : "عرض خاص";
+                return (
+                  <div key={n.id} onClick={() => { const updated = notifs.map(x => x.id === n.id ? { ...x, unread: false } : x); setNotifs(updated); try { localStorage.setItem("veloura_notifications", JSON.stringify(updated)); } catch {} }} style={{ padding: "12px", borderRadius: "16px", background: n.unread ? "rgba(168,85,247,0.18)" : "rgba(255,255,255,0.05)", border: n.unread ? "1px solid rgba(232,121,249,0.5)" : "1px solid rgba(216,180,254,0.18)", display: "flex", flexDirection: "column", gap: "5px", cursor: "pointer" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                      <span style={{ fontSize: "10.5px", fontWeight: "bold", padding: "2px 8px", borderRadius: "8px", background: "rgba(255,255,255,0.08)", color: badgeColor, border: "1px solid " + badgeColor }}>{badgeLabel}</span>
+                      <span style={{ fontSize: "10.5px", color: "#c4b5fd" }}>{n.time}</span>
+                    </div>
+                    <div style={{ fontSize: "13.5px", fontWeight: "bold", color: "#fff" }}>{n.title}</div>
+                    <div style={{ fontSize: "12px", color: "#e9d5ff", lineHeight: 1.5 }}>{n.desc}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
       {editProfileOpen && (
         <div onClick={() => setEditProfileOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 10008, background: "rgba(10,4,22,0.85)", backdropFilter: "blur(12px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl" }}>
           <div onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: "350px", borderRadius: "24px", padding: "20px", background: "linear-gradient(180deg, #2d114d, #160829)", border: "1.5px solid rgba(216,180,254,0.45)", boxShadow: "0 18px 44px rgba(0,0,0,0.65)", color: "#fff", display: "flex", flexDirection: "column", alignItems: "center", gap: "14px" }}>
