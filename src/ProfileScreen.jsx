@@ -99,7 +99,7 @@ const IconLogout = () => (
 );
 
 export default function ProfileScreen(props) {
-  if (!sessionStorage.getItem("v_reset_once")) { localStorage.removeItem("veloura_verified_until"); sessionStorage.setItem("v_reset_once", "1"); }
+  if (!sessionStorage.getItem("v_reset_once")) {  sessionStorage.setItem("v_reset_once", "1"); }
   const [verifyModalOpen, setVerifyModalOpen] = useState(false);
   const [verifyAlert, setVerifyAlert] = useState("");
   const [, setForceTick] = useState(0);
@@ -285,12 +285,15 @@ export default function ProfileScreen(props) {
           <button type="button" onClick={() => setVerifyModalOpen(false)} style={{ padding: "11px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.35)", background: "rgba(255,255,255,0.08)", color: "#e9d5ff", fontSize: "13px", cursor: "pointer" }}>إغلاق</button>
           <button type="button" onClick={() => {
             const vCost = Number(localStorage.getItem("veloura_verify_price") || 200);
-            const g = Number(localStorage.getItem("veloura_gems") ?? 450);
+            const rawG = localStorage.getItem("veloura_gems");
+            const g = rawG !== null ? Number(rawG) : 450;
             if (g < vCost) {
-              setVerifyAlert("لا يمكنك تفعيل التوثيق الماس غير كافي (رصيدك: " + g + " ماس)");
+              setVerifyAlert("لا يمكنك تفعيل التوثيق الماس غير كافي");
               return;
             }
-            localStorage.setItem("veloura_gems", String(g - vCost));
+            const nextG = g - vCost;
+            localStorage.setItem("veloura_gems", String(nextG));
+            if (typeof setGems === "function") setGems(nextG);
             localStorage.setItem("veloura_verified_until", String(Date.now() + 30 * 86400000));
             window.dispatchEvent(new Event("veloura_gems_updated"));
             window.dispatchEvent(new Event("veloura_rooms_updated"));
