@@ -30,16 +30,33 @@ export default function MainAppScreens({ onJoinRoom }) {
   const [loggedIn, setLoggedIn] = useState(true);
   const [tab, setTab] = useState("rooms");
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [confirmReplaceOpen, setConfirmReplaceOpen] = useState(false);
   const [gender, setGender] = useState(() => localStorage.getItem("veloura_gender") || "male");
   const [userName, setUserName] = useState("مستخدم Veloura");
   const [profilePic, setProfilePic] = useState(null);
   const [coins, setCoins] = useState(1500);
   const [rooms, setRooms] = useState([{ id: "night_cafe", type: "night_cafe", name: "مقهى ليلي", title: "مقهى ليلي", players: 1, maxPlayers: 40, verified: true }]);
 
-  const handleRoomCreated = (newRoom) => {
-    setRooms((prev) => [newRoom, ...prev]);
-    onJoinRoom(newRoom);
+    const myId = localStorage.getItem("veloura_id") || "849201";
+  const handleOpenCreateClick = () => {
+    const hasMyRoom = rooms.some((r) => String(r.ownerId || "") === String(myId));
+    if (hasMyRoom) setConfirmReplaceOpen(true);
+    else setShowCreateModal(true);
   };
+  const handleRoomCreated = (newRoom) => {
+    const roomObj = { ...newRoom, ownerId: myId, players: 1 };
+    setRooms((prev) => [roomObj, ...prev.filter((r) => String(r.ownerId || "") !== String(myId))]);
+    onJoinRoom(roomObj);
+  };
+  React.useEffect(() => {
+    const onLeft = (e) => {
+      const leftId = e?.detail?.roomId;
+      if (!leftId) return;
+      setRooms((prev) => prev.map((r) => (r.id === leftId ? { ...r, players: Math.max(0, (r.players || 1) - 1) } : r)));
+    };
+    window.addEventListener("veloura_leave_room", onLeft);
+    return () => window.removeEventListener("veloura_leave_room", onLeft);
+  }, []);
 
   const handlePicUpload = (e) => {
     const file = e.target.files[0];
@@ -48,6 +65,18 @@ export default function MainAppScreens({ onJoinRoom }) {
 
   return (
     <div style={ui.screen}>
+      {confirmReplaceOpen && (
+        <div onClick={() => setConfirmReplaceOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 10005, background: "rgba(10,4,22,0.85)", backdropFilter: "blur(10px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl" }}>
+          <div onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: "340px", borderRadius: "24px", padding: "20px", background: "linear-gradient(180deg, rgba(56,25,96,0.98), rgba(18,7,36,0.98))", border: "1px solid rgba(216,180,254,0.5)", color: "#fff", textAlign: "center", display: "flex", flexDirection: "column", gap: "12px" }}>
+            <div style={{ fontSize: "16px", fontWeight: "900", color: "#f5d0fe" }}>إنشاء غرفة جديدة</div>
+            <div style={{ fontSize: "13px", color: "#d8b4fe", lineHeight: 1.6 }}>لديك غرفة حالياً. هل تريد حذف غرفتك السابقة وبدء غرفة جديدة؟</div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginTop: "4px" }}>
+              <button type="button" onClick={() => setConfirmReplaceOpen(false)} style={{ padding: "11px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.35)", background: "rgba(255,255,255,0.08)", color: "#e9d5ff", fontSize: "13px", cursor: "pointer" }}>إلغاء</button>
+              <button type="button" onClick={() => { setConfirmReplaceOpen(false); setShowCreateModal(true); }} style={{ padding: "11px", borderRadius: "14px", border: "none", background: "linear-gradient(90deg,#9333ea,#c026d3)", color: "#fff", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>نعم، متابعة</button>
+            </div>
+          </div>
+        </div>
+      )}
       {showCreateModal && <CreateRoomModal onClose={() => setShowCreateModal(false)} onCreate={handleRoomCreated} />}
       {tab !== "profile" && tab !== "chat" && tab !== "rooms" && (<div style={ui.header}>
         <span>{tab === "rooms" ? "الغرف المتاحة" : tab === "avatar" ? "تخصيص شخصيتك" : tab === "chat" ? "الرسائل" : "ملفي"}</span>
@@ -55,7 +84,7 @@ export default function MainAppScreens({ onJoinRoom }) {
       </div>)}
 
       {tab === "avatar" && <AvatarCustomizer onConfirm={() => setTab("rooms")} onClose={() => setTab("rooms")} />}
-      {tab === "rooms" && <RoomsScreen rooms={rooms} onJoinRoom={onJoinRoom} onOpenCreate={() => setShowCreateModal(true)} />}
+      {tab === "rooms" && <RoomsScreen rooms={rooms} onJoinRoom={onJoinRoom} onOpenCreate={handleOpenCreateClick} />}
       {tab === "chat" && <ChatScreen />}
 
       {tab === "profile" && (

@@ -99,7 +99,9 @@ export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
     setSearchRes({ id: q, name: q === "849201" ? myName : "لاعب #" + q, room: ownerRoom || null });
   };
   const isMeVer = Number(localStorage.getItem("veloura_verified_until") || 0) > Date.now();
-  const displayList = (roomTab === "active" ? rooms : followedRooms).slice().sort((a, b) => {
+  const activeRooms = rooms.filter((rm) => (rm.players ?? 0) > 0);
+  const mergedFollowed = followedRooms.map((f) => rooms.find((rm) => rm.id === f.id) || { ...f, players: 0 });
+  const displayList = (roomTab === "active" ? activeRooms : mergedFollowed).slice().sort((a, b) => {
     const aV = Boolean(a.verified) || (isMeVer && String(a.ownerId) === "849201");
     const bV = Boolean(b.verified) || (isMeVer && String(b.ownerId) === "849201");
     return (bV ? 1 : 0) - (aV ? 1 : 0);
