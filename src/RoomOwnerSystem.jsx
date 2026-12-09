@@ -72,14 +72,27 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
 
   return (
     <>
-      <div style={{ position: "fixed", top: "12px", left: "12px", zIndex: 1500, display: "flex", alignItems: "center", gap: "8px" }}><div onClick={() => { if (isOwner) { setEditMode(false); setManage(true); } else { setVisitorHub(true); } }} style={{ display: "flex", alignItems: "center", gap: "5px", background: "linear-gradient(135deg, rgba(45,20,78,0.9), rgba(20,9,38,0.95))", backdropFilter: "blur(10px)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "12px", padding: "4px 6px", cursor: isOwner ? "pointer" : "default", boxShadow: "0 6px 20px rgba(0,0,0,0.5)", direction: "ltr", fontFamily: "sans-serif" }}>
+      <div style={{ position: "fixed", top: "12px", left: "12px", zIndex: 6000, display: "flex", alignItems: "center", gap: "8px" }}><div onClick={() => { if (isOwner) { setEditMode(false); setManage(true); } else { setVisitorHub(true); } }} style={{ display: "flex", alignItems: "center", gap: "5px", background: "linear-gradient(135deg, rgba(45,20,78,0.9), rgba(20,9,38,0.95))", backdropFilter: "blur(10px)", border: "1.5px solid rgba(216,180,254,0.45)", borderRadius: "12px", padding: "4px 6px", cursor: isOwner ? "pointer" : "default", boxShadow: "0 6px 20px rgba(0,0,0,0.5)", direction: "ltr", fontFamily: "sans-serif" }}>
         <div style={{ width: "32px", height: "32px", borderRadius: "9px", background: "rgba(168,85,247,0.28)", border: "1px solid rgba(232,121,249,0.55)", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
           {room?.cover ? <img src={room.cover} alt="room" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <NeonIcon name="crown" color="#fde047" size={16} />}
         </div>
         {!followed ? (
           <button type="button" onClick={handleFollow} style={{ padding: "4px 7px", borderRadius: "9px", background: "linear-gradient(90deg, #a855f7, #7e22ce)", border: "1px solid rgba(240,171,252,0.65)", color: "#fff", fontSize: "10px", fontWeight: "bold", cursor: "pointer", whiteSpace: "nowrap" }}>+ متابعة</button>
         ) : !hideJoinBtn ? (
-          <button type="button" onClick={handleJoinWithGems} style={{ padding: "4px 8px", borderRadius: "9px", background: joinedMember ? "rgba(34, 197, 94, 0.25)" : "linear-gradient(90deg, #d946ef, #9333ea)", border: joinedMember ? "1px solid rgba(74, 222, 128, 0.6)" : "1px solid rgba(250, 204, 21, 0.65)", color: joinedMember ? "#4ade80" : "#fde047", fontSize: "10px", fontWeight: "bold", cursor: "pointer", display: "flex", alignItems: "center", gap: "4px", whiteSpace: "nowrap" }}>
+          <button type="button" onClick={(e) => {
+  e.stopPropagation();
+  if (joinedMember) return;
+  const cost = Number(joinGems || 50);
+  const curGems = Number(localStorage.getItem("veloura_gems") || 0);
+  if (curGems < cost) {
+    alert("رصيد الماس غير كافٍ للانضمام!");
+    return;
+  }
+  const nextGems = curGems - cost;
+  localStorage.setItem("veloura_gems", String(nextGems));
+  window.dispatchEvent(new Event("veloura_gems_updated"));
+  setJoinedMember(true);
+}} style={{ padding: "4px 8px", borderRadius: "9px", background: joinedMember ? "rgba(34, 197, 94, 0.25)" : "linear-gradient(90deg, #d946ef, #9333ea)", border: joinedMember ? "1px solid rgba(74, 222, 128, 0.6)" : "1px solid rgba(250, 204, 21, 0.65)", color: joinedMember ? "#4ade80" : "#fde047", fontSize: "10px", fontWeight: "bold", cursor: "pointer", display: "flex", alignItems: "center", gap: "4px", whiteSpace: "nowrap" }}>
             {joinedMember ? <span>منضم ✓</span> : <><span>انضمام ({joinGems})</span><NeonIcon name="gem" color="#f0abfc" size={13} /></>}
           </button>
         ) : null}
