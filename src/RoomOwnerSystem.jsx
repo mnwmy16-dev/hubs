@@ -82,7 +82,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
         {!followed ? (
           <button type="button" onClick={handleFollow} style={{ padding: "4px 7px", borderRadius: "9px", background: "linear-gradient(90deg, #a855f7, #7e22ce)", border: "1px solid rgba(240,171,252,0.65)", color: "#fff", fontSize: "10px", fontWeight: "bold", cursor: "pointer", whiteSpace: "nowrap" }}>+ متابعة</button>
         ) : !hideJoinBtn ? (
-          {(!joinedMember || showJoinedBadge) && (<button type="button" onClick={(e) => {
+          (!joinedMember || showJoinedBadge) ? (<button type="button" onClick={(e) => {
   e.stopPropagation();
   if (joinedMember) return;
   const cost = Number(joinGems || 50);
@@ -97,7 +97,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
   setJoinedMember(true);
 }} style={{ padding: "4px 8px", borderRadius: "9px", background: joinedMember ? "rgba(34, 197, 94, 0.25)" : "linear-gradient(90deg, #d946ef, #9333ea)", border: joinedMember ? "1px solid rgba(74, 222, 128, 0.6)" : "1px solid rgba(250, 204, 21, 0.65)", color: joinedMember ? "#4ade80" : "#fde047", fontSize: "10px", fontWeight: "bold", cursor: "pointer", display: "flex", alignItems: "center", gap: "4px", whiteSpace: "nowrap" }}>
             {joinedMember ? <span>منضم ✓</span> : <><span>انضمام ({joinGems})</span><NeonIcon name="gem" color="#f0abfc" size={13} /></>}
-          </button>)}
+          </button>) : null
         ) : null}
         <div style={{ maxWidth: "92px", overflow: "hidden", textAlign: "right", direction: "rtl" }}>
           <div style={{ fontSize: "11px", fontWeight: "bold", color: "#fff", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{name}</div>
