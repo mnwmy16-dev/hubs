@@ -31,33 +31,41 @@ export function syncLuxuryVilla(scene, loader, roomType, groundRef, playerRef) {
   sc.add(world);
   if (window.__vrenderer) applyCinematicRealism(window.__vrenderer, sc);
 
-  const wCv = document.createElement("canvas"); wCv.width = 256; wCv.height = 256;
-  const wCtx = wCv.getContext("2d"); wCtx.fillStyle = "#808080"; wCtx.fillRect(0, 0, 256, 256);
-  for (let y = 0; y < 256; y += 3) {
-    for (let x = 0; x < 256; x += 6) {
-      const v = 128 + Math.sin(x * 0.18 + y * 0.45) * 45;
-      wCtx.fillStyle = `rgb(${v},${v},${v})`;
-      wCtx.fillRect(x, y, 6, 2);
+    const wCv = document.createElement("canvas"); wCv.width = 512; wCv.height = 512;
+  const wCtx = wCv.getContext("2d");
+  const img = wCtx.createImageData(512, 512);
+  for (let y = 0; y < 512; y++) {
+    for (let x = 0; x < 512; x++) {
+      const u = (x / 512) * Math.PI * 2;
+      const v = (y / 512) * Math.PI * 2;
+      const w1 = Math.sin(u * 3 + Math.cos(v * 2) * 1.4);
+      const w2 = Math.cos(v * 4 + Math.sin(u * 3) * 1.2);
+      const w3 = Math.sin((u + v) * 6) * 0.5;
+      const val = Math.floor(128 + ((w1 + w2 + w3) / 2.5) * 85);
+      const idx = (y * 512 + x) * 4;
+      img.data[idx] = img.data[idx + 1] = img.data[idx + 2] = val;
+      img.data[idx + 3] = 255;
     }
   }
+  wCtx.putImageData(img, 0, 0);
   const waveTex = new THREE.CanvasTexture(wCv);
   waveTex.wrapS = waveTex.wrapT = THREE.RepeatWrapping;
-  waveTex.repeat.set(220, 220);
+  waveTex.repeat.set(95, 95);
 
   const oceanMat = new THREE.MeshPhysicalMaterial({
-    color: 0x0b3d91,
-    roughness: 0.12,
-    metalness: 0.85,
+    color: 0x083b8c,
+    roughness: 0.16,
+    metalness: 0.45,
     bumpMap: waveTex,
-    bumpScale: 0.55,
+    bumpScale: 0.28,
     clearcoat: 1.0,
-    clearcoatRoughness: 0.06,
-    envMapIntensity: 1.9
+    clearcoatRoughness: 0.08,
+    envMapIntensity: 1.35
   });
-  const oceanGeo = new THREE.PlaneGeometry(3200, 3200, 64, 64);
+  const oceanGeo = new THREE.CircleGeometry(3200, 96);
   oceanGeo.rotateX(-Math.PI / 2);
   const ocean = new THREE.Mesh(oceanGeo, oceanMat);
-  ocean.position.y = -0.38;
+  ocean.position.y = -0.32;
   world.add(ocean);
 
   const gCv = document.createElement("canvas"); gCv.width = 512; gCv.height = 512;
@@ -124,16 +132,9 @@ export function syncLuxuryVilla(scene, loader, roomType, groundRef, playerRef) {
   const tick = () => {
     window.__domeRaf = requestAnimationFrame(tick);
     tClock += 0.03 * 1.0;
-    waveTex.offset.x = (waveTex.offset.x + 0.0008) % 1;
-    waveTex.offset.y = (waveTex.offset.y + 0.0005) % 1;
-    const pos = oceanGeo.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      const vx = pos.getX(i), vz = pos.getZ(i);
-      if (Math.hypot(vx, vz) < 450) {
-        pos.setY(i, Math.sin(vx * 0.03 + vz * 0.03 + tClock) * 0.35);
-      }
-    }
-    pos.needsUpdate = true;
+    waveTex.offset.x = (waveTex.offset.x + 0.00045) % 1;
+    waveTex.offset.y = (waveTex.offset.y - 0.0003) % 1;
+    
 
     const p = playerRef?.current;
     if (p) {
