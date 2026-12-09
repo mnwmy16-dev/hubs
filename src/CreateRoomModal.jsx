@@ -20,6 +20,7 @@ const WORLDS = [
 
 export default function CreateRoomModal({ onClose, onCreate }) {
   const [name, setName] = useState("");
+  const [welcomeMsg, setWelcomeMsg] = useState("");
   const [type, setType] = useState("party_villa");
   const [maxPlayers, setMaxPlayers] = useState(4);
   const [joinGems, setJoinGems] = useState(50);
@@ -62,7 +63,8 @@ export default function CreateRoomModal({ onClose, onCreate }) {
     const myId = localStorage.getItem("veloura_uid") || (() => { const id = "u_" + Date.now(); localStorage.setItem("veloura_uid", id); return id; })();
     e.preventDefault();
     const chosen = WORLDS.find((w) => w.id === type) || WORLDS[0];
-    if (onCreate) onCreate({ id: "room_" + Date.now(), name: name.trim() || chosen.label, type, players: 1, maxPlayers, cover, ownerId: myId, isMine: true, joinGems: Number(joinGems) || 0 });
+    if (onCreate) if (welcomeMsg.trim()) { try { const wm = JSON.parse(localStorage.getItem("veloura_room_welcomes") || "{}"); wm[name.trim()] = welcomeMsg.trim(); localStorage.setItem("veloura_room_welcomes", JSON.stringify(wm)); } catch {} }
+    onCreate({ id: "room_" + Date.now(), name: name.trim(), welcomeMsg: welcomeMsg.trim() || chosen.label, type, players: 1, maxPlayers, cover, ownerId: myId, isMine: true, joinGems: Number(joinGems) || 0 });
   };
 
   return (

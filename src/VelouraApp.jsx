@@ -10,7 +10,7 @@ export default function VelouraApp() {
   const [currentRoom, setCurrentRoom] = useState(null);
   const [isLoadingRoom, setIsLoadingRoom] = useState(false);
   const [loadProgress, setLoadProgress] = useState(0);
-  const [messages, setMessages] = useState([{ sender: "النظام", text: "أهلاً بك في الغرفة!" }]);
+  const [messages, setMessages] = useState([{ sender: "النظام", text: (() => { try { const wm = JSON.parse(localStorage.getItem("veloura_room_welcomes") || "{}"); return room?.welcomeMsg || wm[room?.id] || wm[room?.name] || "أهلاً بك في الغرفة!"; } catch { return "أهلاً بك في الغرفة!"; } })() }]);
   const [nearChair, setNearChair] = useState(null);
   const [actionEvent, setActionEvent] = useState(null);
   const [furnitureEvent, setFurnitureEvent] = useState(null);
