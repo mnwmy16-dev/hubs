@@ -57,7 +57,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
       r.shadowMap.type = THREE.PCFSoftShadowMap;
       r.shadowMap.needsUpdate = true;
       r.toneMapping = THREE.ACESFilmicToneMapping;
-      r.toneMappingExposure = 1.22;
+      r.toneMappingExposure = 0.78;
       if (sceneRef.current) {
         sceneRef.current.traverse((obj) => {
           if (obj.isMesh) {
@@ -74,12 +74,12 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
       r.setPixelRatio(1);
       r.shadowMap.enabled = false;
       r.toneMapping = THREE.ACESFilmicToneMapping;
-      r.toneMappingExposure = 1.22;
+      r.toneMappingExposure = 0.78;
     } else {
       r.setPixelRatio(0.65);
       r.shadowMap.enabled = false;
       r.toneMapping = THREE.ACESFilmicToneMapping;
-      r.toneMappingExposure = 1.22;
+      r.toneMappingExposure = 0.78;
     }
     r.setSize(w, h, false);
   }, [settings.quality]);
@@ -137,7 +137,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     renderer.shadowMap.autoUpdate = true;
     renderer.shadowMap.needsUpdate = true;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.22;
+    renderer.toneMappingExposure = 0.78;
     container.innerHTML = '';
     container.innerHTML = ""; container.appendChild(renderer.domElement);
 
@@ -162,7 +162,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
 
     new RGBELoader().load('/textures/sky.hdr', (tex) => {
       tex.mapping = THREE.EquirectangularReflectionMapping;
-      scene.background = tex; window.__vSky = tex;
+      window.__dayHdrTex = tex; scene.background = tex; window.__vSky = tex;
       scene.environment = tex;
       if (scene.backgroundRotation) scene.backgroundRotation.y = Math.PI * 1.15;
       if (scene.environmentRotation) scene.environmentRotation.y = Math.PI * 1.15; window.__vSky = tex;
