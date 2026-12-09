@@ -28,7 +28,7 @@ export default function SecretAdminModal({ pinOpen, onClosePin }) {
   const [logs, setLogs] = useState(() => { try { return JSON.parse(localStorage.getItem("veloura_charge_logs") || "[]"); } catch { return []; } });
 
   if (!pinOpen && !unlocked) return null;
-  const resetForm = (sec) => { setName(""); setPrice("100"); setPic(""); setStatusMsg(""); setSection(sec); };
+  const resetForm = (sec) => { setName(""); setPrice("100"); setPic(""); if (section === "chars") pushAppNotif("char", "شخصية جديدة في المتجر!", String("")); else if (section === "store" || section === "clothes" || section === "items") pushAppNotif("clothes", "تشكيلة ألبسة جديدة!", String("")); else if (section === "gifts") pushAppNotif("offer", "هدية جديدة متاحة الآن!", String("")); setStatusMsg(""); setSection(sec); };
   const checkPin = () => { if (pin.trim() === "14231423") { setPin(""); setErr(false); onClosePin(); setUnlocked(true); setSection("home"); } else { setErr(true); } };
 
   const onFile = (e) => {
@@ -53,7 +53,7 @@ export default function SecretAdminModal({ pinOpen, onClosePin }) {
     const item = { id: "custom_" + Date.now(), name: name.trim(), price: Math.max(0, Number(price) || 0), category: subType, image: pic, color: subType === "vip" ? "#facc15" : subType === "special" ? "#e879f9" : "#38bdf8", isCustom: true };
     const next = [item, ...gifts];
     setGifts(next); localStorage.setItem("veloura_custom_gifts", JSON.stringify(next));
-    setName(""); setPic(""); setGlbFile(null); setStatusMsg("تمت إضافة الهدية بنجاح ✓");
+    setName(""); setPic(""); setGlbFile(null); if (section === "chars") pushAppNotif("char", "شخصية جديدة في المتجر!", String("تمت إضافة الهدية بنجاح ✓")); else if (section === "store" || section === "clothes" || section === "items") pushAppNotif("clothes", "تشكيلة ألبسة جديدة!", String("تمت إضافة الهدية بنجاح ✓")); else if (section === "gifts") pushAppNotif("offer", "هدية جديدة متاحة الآن!", String("تمت إضافة الهدية بنجاح ✓")); setStatusMsg("تمت إضافة الهدية بنجاح ✓");
   };
 
   const saveGlbToDB = (id, file) => new Promise((res) => {
@@ -72,7 +72,7 @@ export default function SecretAdminModal({ pinOpen, onClosePin }) {
     const entry = { id: newId, name: name.trim(), price: Math.max(0, Number(price) || 0), kind, subType, pic, hasGlb: !!glbFile, color: kind === "character" ? "#f472b6" : "#c084fc" };
     const next = [entry, ...shopItems];
     setShopItems(next); localStorage.setItem("veloura_custom_shop", JSON.stringify(next));
-    setName(""); setPic(""); setStatusMsg(kind === "character" ? "تمت إضافة الشخصية للمتجر ✓" : "تمت إضافة العنصر للمتجر ✓");
+    setName(""); setPic(""); if (section === "chars") pushAppNotif("char", "شخصية جديدة في المتجر!", String(kind === "character" ? "تمت إضافة الشخصية للمتجر ✓" : "تمت إضافة العنصر للمتجر ✓")); else if (section === "store" || section === "clothes" || section === "items") pushAppNotif("clothes", "تشكيلة ألبسة جديدة!", String(kind === "character" ? "تمت إضافة الشخصية للمتجر ✓" : "تمت إضافة العنصر للمتجر ✓")); else if (section === "gifts") pushAppNotif("offer", "هدية جديدة متاحة الآن!", String(kind === "character" ? "تمت إضافة الشخصية للمتجر ✓" : "تمت إضافة العنصر للمتجر ✓")); setStatusMsg(kind === "character" ? "تمت إضافة الشخصية للمتجر ✓" : "تمت إضافة العنصر للمتجر ✓");
   };
 
   const sendCharge = () => {
@@ -85,7 +85,7 @@ export default function SecretAdminModal({ pinOpen, onClosePin }) {
     }
     const next = [{ id: Date.now(), targetId: cleanId, amt, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) }, ...logs];
     setLogs(next); localStorage.setItem("veloura_charge_logs", JSON.stringify(next));
-    setTargetId(""); setStatusMsg(`تم شحن ${amt} جوهرة للـ ID: ${cleanId} ✓`);
+    setTargetId(""); if (section === "chars") pushAppNotif("char", "شخصية جديدة في المتجر!", String(`تم شحن ${amt} جوهرة للـ ID: ${cleanId} ✓`)); else if (section === "store" || section === "clothes" || section === "items") pushAppNotif("clothes", "تشكيلة ألبسة جديدة!", String(`تم شحن ${amt} جوهرة للـ ID: ${cleanId} ✓`)); else if (section === "gifts") pushAppNotif("offer", "هدية جديدة متاحة الآن!", String(`تم شحن ${amt} جوهرة للـ ID: ${cleanId} ✓`)); setStatusMsg(`تم شحن ${amt} جوهرة للـ ID: ${cleanId} ✓`);
   };
 
   const overlay = { position: "fixed", inset: 0, background: "rgba(10, 4, 22, 0.82)", backdropFilter: "blur(12px)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 9999, direction: "rtl", padding: "16px" };
@@ -125,12 +125,12 @@ export default function SecretAdminModal({ pinOpen, onClosePin }) {
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                 <div style={{ fontSize: "12px", color: "#7dd3fc" }}>السعر الحالي للتوثيق: {localStorage.getItem("veloura_verify_price") || 200} جوهرة</div>
                 <input type="number" placeholder="اكتب سعر التوثيق بالجواهر..." value={vPrice} onChange={(e) => setVPrice(e.target.value)} style={inp} />
-                <button type="button" onClick={() => { const val = Math.max(0, Number(vPrice) || 0); localStorage.setItem("veloura_verify_price", String(val)); pushAppNotif("offer", "تحديث عرض التوثيق VIP", "أصبح سعر التوثيق الرسمي الآن " + val + " ماس فقط!"); setStatusMsg("تم تحديث سعر التوثيق إلى: " + val + " جوهرة"); }} style={{ padding: "10px", borderRadius: "12px", border: "none", background: "linear-gradient(90deg, #0284c7, #7c3aed)", color: "#fff", fontWeight: "bold", cursor: "pointer" }}>حفظ سعر التوثيق</button>
+                <button type="button" onClick={() => { const val = Math.max(0, Number(vPrice) || 0); localStorage.setItem("veloura_verify_price", String(val)); pushAppNotif("offer", "تحديث عرض التوثيق VIP", "أصبح سعر التوثيق الرسمي الآن " + val + " ماس فقط!"); if (section === "chars") pushAppNotif("char", "شخصية جديدة في المتجر!", String("تم تحديث سعر التوثيق إلى: " + val + " جوهرة")); else if (section === "store" || section === "clothes" || section === "items") pushAppNotif("clothes", "تشكيلة ألبسة جديدة!", String("تم تحديث سعر التوثيق إلى: " + val + " جوهرة")); else if (section === "gifts") pushAppNotif("offer", "هدية جديدة متاحة الآن!", String("تم تحديث سعر التوثيق إلى: " + val + " جوهرة")); setStatusMsg("تم تحديث سعر التوثيق إلى: " + val + " جوهرة"); }} style={{ padding: "10px", borderRadius: "12px", border: "none", background: "linear-gradient(90deg, #0284c7, #7c3aed)", color: "#fff", fontWeight: "bold", cursor: "pointer" }}>حفظ سعر التوثيق</button>
                 <div style={{ display: "flex", gap: "6px", marginTop: "4px" }}>
                   <input type="text" placeholder="رقم ID اللاعب..." value={vTargetId} onChange={(e) => setVTargetId(e.target.value)} style={{ ...inp, flex: 1 }} />
-                  <button type="button" onClick={() => { if (vTargetId.trim() === "849201") { localStorage.setItem("veloura_verified_until", String(Date.now() + 30 * 86400000)); window.dispatchEvent(new Event("veloura_rooms_updated")); } setStatusMsg("تم منح التوثيق للاعب: " + vTargetId); }} style={{ padding: "0 12px", borderRadius: "12px", border: "none", background: "#059669", color: "#fff", fontSize: "12px", fontWeight: "bold", cursor: "pointer" }}>توثيق ID</button>
+                  <button type="button" onClick={() => { if (vTargetId.trim() === "849201") { localStorage.setItem("veloura_verified_until", String(Date.now() + 30 * 86400000)); window.dispatchEvent(new Event("veloura_rooms_updated")); } if (section === "chars") pushAppNotif("char", "شخصية جديدة في المتجر!", String("تم منح التوثيق للاعب: " + vTargetId)); else if (section === "store" || section === "clothes" || section === "items") pushAppNotif("clothes", "تشكيلة ألبسة جديدة!", String("تم منح التوثيق للاعب: " + vTargetId)); else if (section === "gifts") pushAppNotif("offer", "هدية جديدة متاحة الآن!", String("تم منح التوثيق للاعب: " + vTargetId)); setStatusMsg("تم منح التوثيق للاعب: " + vTargetId); }} style={{ padding: "0 12px", borderRadius: "12px", border: "none", background: "#059669", color: "#fff", fontSize: "12px", fontWeight: "bold", cursor: "pointer" }}>توثيق ID</button>
                 </div>
-                <button type="button" onClick={() => { localStorage.removeItem("veloura_verified_until"); window.dispatchEvent(new Event("veloura_rooms_updated")); setStatusMsg("تم إلغاء توثيق حسابك للتجربة"); }} style={{ padding: "9px", borderRadius: "12px", border: "1px solid rgba(248,113,113,0.45)", background: "rgba(239,68,68,0.18)", color: "#fca5a5", fontSize: "12px", fontWeight: "bold", cursor: "pointer" }}>إلغاء التوثيق الحالي</button>
+                <button type="button" onClick={() => { localStorage.removeItem("veloura_verified_until"); window.dispatchEvent(new Event("veloura_rooms_updated")); if (section === "chars") pushAppNotif("char", "شخصية جديدة في المتجر!", String("تم إلغاء توثيق حسابك للتجربة")); else if (section === "store" || section === "clothes" || section === "items") pushAppNotif("clothes", "تشكيلة ألبسة جديدة!", String("تم إلغاء توثيق حسابك للتجربة")); else if (section === "gifts") pushAppNotif("offer", "هدية جديدة متاحة الآن!", String("تم إلغاء توثيق حسابك للتجربة")); setStatusMsg("تم إلغاء توثيق حسابك للتجربة"); }} style={{ padding: "9px", borderRadius: "12px", border: "1px solid rgba(248,113,113,0.45)", background: "rgba(239,68,68,0.18)", color: "#fca5a5", fontSize: "12px", fontWeight: "bold", cursor: "pointer" }}>إلغاء التوثيق الحالي</button>
               </div>
             )}
             {section === "charge" && (
