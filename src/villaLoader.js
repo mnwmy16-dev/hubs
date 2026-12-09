@@ -126,13 +126,107 @@ export function syncLuxuryVilla(scene, loader, roomType, groundRef, playerRef) {
 
   if (playerRef?.current) playerRef.current.position.set(0, 0.5, 34);
 
+    // نجوم ليلية تظهر تدريجياً عند حلول الليل
+  const starGeo = new THREE.BufferGeometry();
+  const starPts = [];
+  for (let i = 0; i < 650; i++) {
+    const th = Math.random() * Math.PI * 2, ph = Math.random() * Math.PI * 0.44, sr = 2800;
+    starPts.push(sr * Math.sin(ph) * Math.cos(th), sr * Math.cos(ph) + 60, sr * Math.sin(ph) * Math.sin(th));
+  }
+  starGeo.setAttribute("position", new THREE.Float32BufferAttribute(starPts, 3));
+  const starMat = new THREE.PointsMaterial({ color: 0xffffff, size: 7.5, transparent: true, opacity: 0, fog: false });
+  const stars = new THREE.Points(starGeo, starMat);
+  world.add(stars);
+
+  // إضاءة الفيلا والمسبح الليلية
+  const poolGlow = new THREE.PointLight(0x00e5ff, 0, 55); poolGlow.position.set(0, 4, 14);
+  const villaGlow = new THREE.PointLight(0xffb703, 0, 65); villaGlow.position.set(0, 9, -6);
+  world.add(poolGlow, villaGlow);
+
+  // لوحة التحكم في مدة دورة النهار -> الغروب -> الليل
+  window.__skyCycle = { durationSec: 120, phase: 0, paused: false };
+  const oldTimeBox = document.getElementById("_veloura_time_ctrl");
+  if (oldTimeBox) oldTimeBox.remove();
+  const tBox = document.createElement("div");
+  tBox.id = "_veloura_time_ctrl";
+  tBox.style.cssText = "position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:999;display:flex;align-items:center;gap:6px;background:rgba(10,18,36,0.72);backdrop-filter:blur(12px);padding:5px 12px;border-radius:99px;border:1px solid rgba(255,255,255,0.18);color:#fff;font-size:11px;font-family:sans-serif;";
+  tBox.innerHTML = `
+    <span id="_tc_label" style="font-weight:bold;color:#fde68a;">☀️ نهار</span>
+    <button id="_tc_dur" style="background:rgba(255,255,255,0.14);color:#fff;border:none;border-radius:99px;padding:3px 9px;font-weight:bold;">المدة: 2 د</button>
+    <button id="_tc_pause" style="background:rgba(56,189,248,0.28);color:#fff;border:none;border-radius:99px;padding:3px 9px;font-weight:bold;">إيقاف / تشغيل</button>
+  `;
+  document.body.appendChild(tBox);
+
+  const durations = [
+    { label: "30 ث", sec: 30 },
+    { label: "1 د", sec: 60 },
+    { label: "2 د", sec: 120 },
+    { label: "5 د", sec: 300 }
+  ];
+  let dIdx = 2;
+  document.getElementById("_tc_dur").onclick = () => {
+    dIdx = (dIdx + 1) % durations.length;
+    window.__skyCycle.durationSec = durations[dIdx].sec;
+    document.getElementById("_tc_dur").textContent = "المدة: " + durations[dIdx].label;
+  };
+  document.getElementById("_tc_pause").onclick = () => {
+    window.__skyCycle.paused = !window.__skyCycle.paused;
+  };
+
   cancelAnimationFrame(window.__domeRaf);
-  let tClock = 0;
-  const tick = () => {
+  let lastTime = performance.now();
+  const tick = (now = performance.now()) => {
     window.__domeRaf = requestAnimationFrame(tick);
+    const dt = Math.min((now - lastTime) / 1000, 0.1);
+    lastTime = now;
+
     if (ocean?.material?.uniforms?.time) ocean.material.uniforms.time.value += 0.025;
-    tClock += 0.03 * 1.0;
-    
+
+    const cyc = window.__skyCycle;
+    if (!cyc.paused) {
+      cyc.phase = (cyc.phase + dt / cyc.durationSec) % 1;
+    }
+    // 0 -> 0.45 نهار | 0.45 -> 0.65 غروب | 0.65 -> 0.90 ليل | 0.90 -> 1.0 فجر
+    const pVal = cyc.phase;
+    let bgInt = 1.0, envInt = 1.1, starOp = 0, nightLight = 0, waterHex = 0x063594, sunHex = 0xffe8b3, labelTxt = "☀️ نهار";
+
+    if (pVal < 0.45) {
+      labelTxt = "☀️ نهار";
+    } else if (pVal < 0.65) {
+      const k = (pVal - 0.45) / 0.20;
+      bgInt = 1.0 - k * 0.58;
+      envInt = 1.1 - k * 0.55;
+      waterHex = 0x1e2952;
+      sunHex = 0xff7b39;
+      nightLight = k * 2.5;
+      labelTxt = "🌅 غروب";
+    } else if (pVal < 0.90) {
+      bgInt = 0.14;
+      envInt = 0.25;
+      starOp = 0.9;
+      nightLight = 5.5;
+      waterHex = 0x031338;
+      sunHex = 0x6366f1;
+      labelTxt = "🌙 ليل";
+    } else {
+      const k = (pVal - 0.90) / 0.10;
+      bgInt = 0.14 + k * 0.86;
+      envInt = 0.25 + k * 0.85;
+      starOp = 0.9 * (1 - k);
+      nightLight = 5.5 * (1 - k);
+      labelTxt = "🌤️ شروق";
+    }
+
+    sc.backgroundIntensity = bgInt;
+    sc.environmentIntensity = envInt;
+    starMat.opacity = starOp;
+    poolGlow.intensity = nightLight;
+    villaGlow.intensity = nightLight * 0.9;
+    if (ocean?.material?.uniforms?.waterColor) ocean.material.uniforms.waterColor.value.setHex(waterHex);
+    if (ocean?.material?.uniforms?.sunColor) ocean.material.uniforms.sunColor.value.setHex(sunHex);
+
+    const lblEl = document.getElementById("_tc_label");
+    if (lblEl && lblEl.textContent !== labelTxt) lblEl.textContent = labelTxt;
 
     const p = playerRef?.current;
     if (p) {
