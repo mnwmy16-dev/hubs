@@ -200,12 +200,7 @@ export default function ProfileScreen(props) {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "10px", marginBottom: "16px" }}>
         <div onClick={handleTopup} style={{ background: "linear-gradient(180deg, rgba(53,24,88,0.8), rgba(29,12,52,0.92))", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "16px", padding: "14px 8px", display: "flex", flexDirection: "column", alignItems: "center", cursor: "pointer" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-            <IconCoin />
-            <span style={{ fontSize: "16px", fontWeight: "900" }}>{coins}</span>
-            <span style={{ width: "18px", height: "18px", borderRadius: "50%", background: "rgba(168,85,247,0.45)", border: "1px solid rgba(216,180,254,0.5)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "bold" }}>+</span>
-          </div>
-          <div style={{ fontSize: "12px", color: "#cbd5e1", marginTop: "6px" }}>العملات</div>
-        </div>
+        <div style={{ background: "linear-gradient(180deg, rgba(55,26,88,0.8), rgba(29,12,52,0.92))", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "16px", padding: "14px 8px", display: "flex", flexDirection: "column", alignItems: "center" }}><div style={{ display: "flex", alignItems: "center", gap: "6px" }}><IconDiamond /><span style={{ fontSize: "16px", fontWeight: "900" }}>{gemsBal}</span></div><div style={{ fontSize: "12px", color: "#c084fc", marginTop: "6px" }}>الماس</div></div>
 
         <div style={{ background: "linear-gradient(180deg, rgba(53,24,88,0.8), rgba(29,12,52,0.92))", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "16px", padding: "14px 8px", display: "flex", flexDirection: "column", alignItems: "center" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
