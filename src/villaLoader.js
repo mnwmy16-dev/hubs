@@ -65,7 +65,8 @@ export function syncLuxuryVilla(scene, loader, roomType, groundRef, playerRef) {
   const oceanGeo = new THREE.CircleGeometry(3200, 96);
   oceanGeo.rotateX(-Math.PI / 2);
   const ocean = new THREE.Mesh(oceanGeo, oceanMat);
-  ocean.position.y = -0.32;
+  ocean.position.y = -0.22;
+  if (ocean.material.uniforms.size) ocean.material.uniforms.size.value = 3.5;
   world.add(ocean);
 
   const gCv = document.createElement("canvas"); gCv.width = 512; gCv.height = 512;
