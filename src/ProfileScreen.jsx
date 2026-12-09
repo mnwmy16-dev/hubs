@@ -102,6 +102,8 @@ export default function ProfileScreen(props) {
   if (!sessionStorage.getItem("v_reset_once")) {  sessionStorage.setItem("v_reset_once", "1"); }
   const [verifyModalOpen, setVerifyModalOpen] = useState(false);
   const [verifyAlert, setVerifyAlert] = useState("");
+  const [gemsBal, setGemsBal] = useState(() => Number(localStorage.getItem("veloura_gems") ?? 0));
+  React.useEffect(() => { const syncG = () => setGemsBal(Number(localStorage.getItem("veloura_gems") ?? 0)); window.addEventListener("veloura_gems_updated", syncG); return () => window.removeEventListener("veloura_gems_updated", syncG); }, []);
   const [verifySuccessToast, setVerifySuccessToast] = useState("");
   const [, setForceTick] = useState(0);
   const {
