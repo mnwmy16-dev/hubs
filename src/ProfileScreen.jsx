@@ -101,7 +101,6 @@ const IconLogout = () => (
 export default function ProfileScreen(props) {
   if (!sessionStorage.getItem("v_reset_once")) {  sessionStorage.setItem("v_reset_once", "1"); }
   const [verifyModalOpen, setVerifyModalOpen] = useState(false);
-  localStorage.removeItem("veloura_verified_until");
   const [verifyAlert, setVerifyAlert] = useState("");
   const [verifySuccessToast, setVerifySuccessToast] = useState("");
   const [, setForceTick] = useState(0);
@@ -288,10 +287,9 @@ export default function ProfileScreen(props) {
           <button type="button" onClick={() => setVerifyModalOpen(false)} style={{ padding: "11px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.35)", background: "rgba(255,255,255,0.08)", color: "#e9d5ff", fontSize: "13px", cursor: "pointer" }}>إغلاق</button>
           <button type="button" onClick={() => {
             const vCost = Number(localStorage.getItem("veloura_verify_price") || 200);
-            const rawG = localStorage.getItem("veloura_gems");
-            const g = rawG !== null ? Number(rawG) : 450;
+            const g = Number(localStorage.getItem("veloura_gems") ?? 0);
             if (g < vCost) {
-              setVerifyAlert("لا يمكنك تفعيل التوثيق الماس غير كافي");
+              setVerifyAlert("لا يمكنك تفعيل التوثيق، الماس غير كافٍ (رصيدك: " + g + " ماس)");
               return;
             }
             const nextG = g - vCost;
