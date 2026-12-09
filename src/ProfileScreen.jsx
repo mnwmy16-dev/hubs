@@ -175,7 +175,7 @@ export default function ProfileScreen(props) {
 
           </div>
           <div>
-            {Number(localStorage.getItem("veloura_verified_until") || 0) > Date.now() && (<div style={{ display: "inline-flex", alignItems: "center", gap: "6px", marginTop: "10px", padding: "5px 14px", borderRadius: "20px", background: "linear-gradient(90deg, rgba(161,128,45,0.42), rgba(113,86,28,0.55))", border: "1px solid rgba(250,204,21,0.55)", fontSize: "12px", fontWeight: "bold", color: "#fde047" }}><CrownIcon color="#fde047" size={14} /><span>مستخدم مميز</span></div>)}
+            {Number(localStorage.getItem("veloura_verified_until") || 0) > Date.now() && (<div style={{ display: "inline-flex", alignItems: "center", gap: "6px", marginTop: "10px", padding: "5px 14px", borderRadius: "20px", background: "linear-gradient(90deg, rgba(161,128,45,0.42), rgba(113,86,28,0.55))", border: "1px solid rgba(250,204,21,0.55)", fontSize: "12px", fontWeight: "bold", color: "#fde047" }}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fde047" strokeWidth="2.2"><path d="M2 18h20L19 6l-5 5-2-6-2 6-5-5-3 12z"/></svg><span>مستخدم مميز</span></div>)}
           </div>
         </div>
 
