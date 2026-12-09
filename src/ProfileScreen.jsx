@@ -99,6 +99,7 @@ const IconLogout = () => (
 );
 
 export default function ProfileScreen(props) {
+  const [verifyModalOpen, setVerifyModalOpen] = useState(false);
   const {
     username = "Veloura",
     setUsername = () => {},
