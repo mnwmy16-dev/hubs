@@ -159,7 +159,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
           <div style={{ fontSize: "11px", fontWeight: "bold", color: "#fff", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}><span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
     <span>{name}</span>
     {(Boolean(room?.verified) || Number(localStorage.getItem("veloura_verified_until") || 0) > Date.now()) && (
-      <span style={{ direction: "ltr", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "15px", height: "15px", borderRadius: "50%", background: "linear-gradient(135deg, #38bdf8, #0284c7)", boxShadow: "0 0 8px rgba(56,189,248,0.8)", flexShrink: 0 }}><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg></span>
+      <span style={{ direction: "ltr", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "15px", height: "15px", borderRadius: "50%", background: "#38bdf8", flexShrink: 0 }}><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg></span>
     )}
   </span></div>
           <div style={{ fontSize: "9px", color: "#4ade80", fontWeight: "bold", marginTop: "2px" }}>{room?.online || room?.players || 0} • {followers}</div>
