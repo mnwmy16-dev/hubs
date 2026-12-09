@@ -86,6 +86,12 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
       setGemsBalance(next);
       try { localStorage.setItem("veloura_gems", String(next)); } catch {}
       setJoinedMember(true);
+  setMembersCount((m) => m + 1);
+  try {
+    const fl = JSON.parse(localStorage.getItem("veloura_followed_rooms") || "[]");
+    const nextFl = fl.map((r) => String(r.id) === String(room?.id) ? { ...r, membersCount: (r.membersCount || 0) + 1 } : r);
+    localStorage.setItem("veloura_followed_rooms", JSON.stringify(nextFl));
+  } catch {}
   setShowJoinedBadge(true);
   setTimeout(() => setShowJoinedBadge(false), 1000);
       setTimeout(() => setHideJoinBtn(true), 5000);
