@@ -121,7 +121,7 @@ export function syncLuxuryVilla(scene, loader, roomType, groundRef, playerRef) {
   if (playerRef?.current) playerRef.current.position.set(0, 0.5, 34);
 
   // حلقة حركة الماء + قفل الحاجز الزجاجي الصارم 60fps
-    window.__worldCtrl = { waveSpeed: 1, waveHeight: 0.35, waveShape: "choppy", waterY: 0.02, barrierActive: true };
+    window.__worldCtrl = { waveSpeed: 2.2, waveHeight: 0.85, waveShape: "smooth", waterY: 0.02, barrierActive: true };
   cancelAnimationFrame(window.__domeRaf);
   let tClock = 0;
   const tick = () => {
