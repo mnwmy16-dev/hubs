@@ -102,6 +102,9 @@ export default function ProfileScreen(props) {
   if (!sessionStorage.getItem("v_reset_once")) {  sessionStorage.setItem("v_reset_once", "1"); }
   const [verifyModalOpen, setVerifyModalOpen] = useState(false);
   const [verifyAlert, setVerifyAlert] = useState("");
+  const [editProfileOpen, setEditProfileOpen] = useState(false);
+  const [draftName, setDraftName] = useState("");
+  const [draftPic, setDraftPic] = useState("");
   const [gemsBal, setGemsBal] = useState(() => Number(localStorage.getItem("veloura_gems") ?? 0));
   React.useEffect(() => { const syncG = () => setGemsBal(Number(localStorage.getItem("veloura_gems") ?? 0)); window.addEventListener("veloura_gems_updated", syncG); return () => window.removeEventListener("veloura_gems_updated", syncG); }, []);
   const [verifySuccessToast, setVerifySuccessToast] = useState("");
@@ -158,6 +161,9 @@ export default function ProfileScreen(props) {
           <IconCrown color="#e879f9" size={28} />
         </div>
         <div style={{ display: "flex", gap: "10px" }}>
+          <button type="button" onClick={() => { setDraftName(username); setDraftPic(pic || ""); setEditProfileOpen(true); }} style={{ width: "38px", height: "38px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", border: "1px solid rgba(216,180,254,0.28)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#e9d5ff" }}>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </button>
           <button type="button" style={{ position: "relative", width: "38px", height: "38px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", border: "1px solid rgba(216,180,254,0.28)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
             <IconBell />
             <span style={{ position: "absolute", top: "-3px", right: "-3px", background: "#ef4444", color: "#fff", fontSize: "10px", fontWeight: "bold", width: "17px", height: "17px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>3</span>
@@ -217,10 +223,7 @@ export default function ProfileScreen(props) {
 
       <div style={{ display: "flex", flexDirection: "column", gap: "11px" }}>
         <button type="button" onClick={() => { setVerifyAlert(""); setVerifyModalOpen(true); }} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "15px 18px", borderRadius: "16px", background: "linear-gradient(90deg, rgba(14,116,144,0.45), rgba(30,27,75,0.85))", border: "1px solid rgba(56,189,248,0.45)", color: "#fff", fontSize: "15px", fontWeight: "bold", cursor: "pointer" }}><div style={{ display: "flex", alignItems: "center", gap: "12px" }}><svg width="20" height="20" viewBox="0 0 24 24" fill="#38bdf8"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg><span>التوثيق الرسمي وتثبيت الغرف</span></div><span style={{ fontSize: "18px", color: "#7dd3fc" }}>‹</span></button>
-        <button type="button" onClick={handleRename} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "15px 18px", borderRadius: "16px", background: "linear-gradient(90deg, rgba(53,24,88,0.82), rgba(29,12,52,0.95))", border: "1px solid rgba(216,180,254,0.3)", color: "#fff", fontSize: "15px", fontWeight: "bold", cursor: "pointer" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}><IconCrown color="#fde047" size={21} /><span>تعديل الاسم</span></div>
-          <span style={{ fontSize: "18px", color: "#c084fc" }}>‹</span>
-        </button>
+        
 
         <button type="button" onClick={onEditAvatar} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "15px 18px", borderRadius: "16px", background: "linear-gradient(90deg, rgba(53,24,88,0.82), rgba(29,12,52,0.95))", border: "1px solid rgba(216,180,254,0.3)", color: "#fff", fontSize: "15px", fontWeight: "bold", cursor: "pointer" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}><IconShirt /><span>تعديل الشخصية والملابس</span></div>
@@ -239,6 +242,25 @@ export default function ProfileScreen(props) {
       </div>
           <SecretAdminModal pinOpen={secretPinOpen} onClosePin={() => setSecretPinOpen(false)} />
     {verifySuccessToast && (<div style={{ position: "fixed", top: "22px", left: "50%", transform: "translateX(-50%)", zIndex: 10020, padding: "12px 20px", borderRadius: "16px", background: "linear-gradient(90deg, rgba(5,150,105,0.95), rgba(16,185,129,0.95))", border: "1.5px solid #6ee7b7", boxShadow: "0 10px 28px rgba(16,185,129,0.45)", color: "#fff", fontSize: "13.5px", fontWeight: "900", whiteSpace: "nowrap" }}>{verifySuccessToast}</div>)}
+      {editProfileOpen && (
+        <div onClick={() => setEditProfileOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 10008, background: "rgba(10,4,22,0.85)", backdropFilter: "blur(12px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl" }}>
+          <div onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: "350px", borderRadius: "24px", padding: "20px", background: "linear-gradient(180deg, #2d114d, #160829)", border: "1.5px solid rgba(216,180,254,0.45)", boxShadow: "0 18px 44px rgba(0,0,0,0.65)", color: "#fff", display: "flex", flexDirection: "column", alignItems: "center", gap: "14px" }}>
+            <div style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span style={{ fontSize: "16px", fontWeight: "900", color: "#f5d0fe" }}>تعديل الملف الشخصي</span>
+              <button type="button" onClick={() => setEditProfileOpen(false)} style={{ width: "28px", height: "28px", borderRadius: "50%", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(216,180,254,0.3)", color: "#fff", cursor: "pointer" }}>✕</button>
+            </div>
+            <label style={{ width: "86px", height: "86px", borderRadius: "50%", border: "2px solid #d946ef", background: "rgba(255,255,255,0.08)", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", cursor: "pointer", position: "relative" }}>
+              {draftPic ? <img src={draftPic} alt="avatar" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <span style={{ fontSize: "11px", color: "#e9d5ff", textAlign: "center" }}>اختر صورة</span>}
+              <input type="file" accept="image/*" onChange={(e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => setDraftPic(r.result); r.readAsDataURL(f); }} style={{ display: "none" }} />
+            </label>
+            <input type="text" value={draftName} onChange={(e) => setDraftName(e.target.value)} placeholder="اكتب اسمك الجديد..." style={{ width: "100%", padding: "12px 14px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.38)", background: "rgba(255,255,255,0.08)", color: "#fff", fontSize: "14px", outline: "none", textAlign: "center" }} />
+            <div style={{ width: "100%", display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: "8px" }}>
+              <button type="button" onClick={() => setEditProfileOpen(false)} style={{ padding: "11px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.35)", background: "rgba(255,255,255,0.08)", color: "#e9d5ff", fontSize: "13px", cursor: "pointer" }}>إلغاء</button>
+              <button type="button" onClick={() => { if (draftName.trim()) { setUsername(draftName.trim()); try { localStorage.setItem("veloura_name", draftName.trim()); } catch {} } if (draftPic) { setPic(draftPic); try { localStorage.setItem("veloura_pic", draftPic); } catch {} } setEditProfileOpen(false); }} style={{ padding: "11px", borderRadius: "14px", border: "none", background: "linear-gradient(90deg,#9333ea,#c026d3)", color: "#fff", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>حفظ التعديلات ✓</button>
+            </div>
+          </div>
+        </div>
+      )}
       {verifyModalOpen && (() => {
   const isV = Number(localStorage.getItem("veloura_verified_until") || 0) > Date.now();
   const daysLeft = isV ? Math.max(1, Math.ceil((Number(localStorage.getItem("veloura_verified_until")) - Date.now()) / 86400000)) : 0;
