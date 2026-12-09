@@ -40,7 +40,12 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
     } catch { return false; }
   });
   const [showJoinedBadge, setShowJoinedBadge] = useState(false);
-  const [joinedMember, setJoinedMember] = useState(false);
+  const [joinedMember, setJoinedMember] = useState(() => {
+    try {
+      const jr = JSON.parse(localStorage.getItem("veloura_joined_rooms") || "[]");
+      return jr.includes(String(room?.id || room?.name));
+    } catch { return false; }
+  });
   const [hideJoinBtn, setHideJoinBtn] = useState(false);
   const [followers, setFollowers] = useState(Number(room?.followers || 1450));
   const [gemsBalance, setGemsBalance] = useState(() => Number(localStorage.getItem("veloura_gems") || 450));
@@ -68,7 +73,16 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
     e.stopPropagation();
     if (followed) return;
     setFollowed(true);
-    setFollowers((f) => f + 1);
+    setFollowers((f) => {
+    const next = f + 1;
+    try {
+      const stats = JSON.parse(localStorage.getItem("veloura_room_stats") || "{}");
+      const k = String(room?.id || room?.name);
+      stats[k] = { ...(stats[k] || {}), followers: next };
+      localStorage.setItem("veloura_room_stats", JSON.stringify(stats));
+    } catch {}
+    return next;
+  });
     try {
       const list = JSON.parse(localStorage.getItem("veloura_followed_rooms") || "[]");
       if (!list.some((r) => String(r.id) === String(room?.id))) {
@@ -86,6 +100,17 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
       setGemsBalance(next);
       try { localStorage.setItem("veloura_gems", String(next)); } catch {}
       setJoinedMember(true);
+  try {
+    const k = String(room?.id || room?.name);
+    const jr = JSON.parse(localStorage.getItem("veloura_joined_rooms") || "[]");
+    if (!jr.includes(k)) { jr.push(k); localStorage.setItem("veloura_joined_rooms", JSON.stringify(jr)); }
+    const stats = JSON.parse(localStorage.getItem("veloura_room_stats") || "{}");
+    const nextM = Number(stats[k]?.members || 0) + 1;
+    stats[k] = { ...(stats[k] || {}), members: nextM };
+    localStorage.setItem("veloura_room_stats", JSON.stringify(stats));
+    if (typeof setMembers === "function") setMembers(nextM);
+    if (typeof setMembersCount === "function") setMembersCount(nextM);
+  } catch {}
   setMembersCount((m) => m + 1);
   try {
     const fl = JSON.parse(localStorage.getItem("veloura_followed_rooms") || "[]");
