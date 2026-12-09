@@ -100,6 +100,7 @@ const IconLogout = () => (
 
 export default function ProfileScreen(props) {
   const [verifyModalOpen, setVerifyModalOpen] = useState(false);
+  const [, setForceTick] = useState(0);
   const {
     username = "Veloura",
     setUsername = () => {},
@@ -244,4 +245,60 @@ export default function ProfileScreen(props) {
         </button>
       </div>
           <SecretAdminModal pinOpen={secretPinOpen} onClosePin={() => setSecretPinOpen(false)} />
-    {verifyModalOpen && (<div onClick={() => setVerifyModalOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 10006, background: "rgba(10,4,22,0.85)", backdropFilter: "blur(10px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl" }}><div onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: "350px", borderRadius: "24px", padding: "20px", background: "linear-gradient(180deg, rgba(24,48,88,0.96), rgba(18,7,36,0.98))", border: "1.5px solid rgba(56,189,248,0.5)", color: "#fff", textAlign: "center", display: "flex", flexDirection: "column", gap: "12px" }}><div style={{ fontSize: "17px", fontWeight: "900", color: "#7dd3fc" }}>التوثيق الرسمي VIP</div><div style={{ fontSize: "13px", color: "#e0f2fe", lineHeight: 1.6 }}>احصل على الشارة الزرقاء وتثبيت غرفك في أعلى القائمة لمدة 30 يوماً.</div><div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}><button type="button" onClick={() => setVerifyModalOpen(false)} style={{ padding: "11px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.35)", background: "rgba(255,255,255,0.08)", color: "#e9d5ff", fontSize: "13px", cursor: "pointer" }}>إغلاق</button><button type="button" onClick={() => { const g = Number(localStorage.getItem("veloura_gems") || 450); if (g >= 200) { localStorage.setItem("veloura_gems", String(g - 200)); localStorage.setItem("veloura_verified_until", String(Date.now() + 30 * 86400000)); window.dispatchEvent(new Event("veloura_gems_updated")); window.dispatchEvent(new Event("veloura_rooms_updated")); setVerifyModalOpen(false); } }} style={{ padding: "11px", borderRadius: "14px", border: "none", background: "linear-gradient(90deg,#0284c7,#7c3aed)", color: "#fff", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>تفعيل (200 جوهرة)</button></div></div></div>)}</div>);}
+    {verifyModalOpen && (() => {
+  const isV = Number(localStorage.getItem("veloura_verified_until") || 0) > Date.now();
+  const daysLeft = isV ? Math.max(1, Math.ceil((Number(localStorage.getItem("veloura_verified_until")) - Date.now()) / 86400000)) : 0;
+  const perks = [
+    { title: "شارة التوثيق الرسمية", desc: "ظهور علامة التوثيق بجانب اسمك في كل مكان", color: "#38bdf8" },
+    { title: "تثبيت غرفك في الأعلى", desc: "أولوية الظهور في قمة قائمة الغرف مع وسم مثبت", color: "#facc15" },
+    { title: "تمييز ملكي في الدردشة", desc: "إطار وشارة خاصة تميّزك بين جميع اللاعبين", color: "#e879f9" },
+    { title: "مكافأة دخول VIP", desc: "إشعار دخول مميز عند انضمامك لأي عالم 3D", color: "#34d399" }
+  ];
+  return (
+    <div onClick={() => setVerifyModalOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 10006, background: "rgba(10,4,22,0.86)", backdropFilter: "blur(12px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl" }}>
+      <div onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: "365px", borderRadius: "24px", padding: "20px", background: "linear-gradient(180deg, #271347 0%, #130726 100%)", border: "1.5px solid rgba(56,189,248,0.5)", boxShadow: "0 18px 44px rgba(0,0,0,0.65)", color: "#fff", display: "flex", flexDirection: "column", gap: "12px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <span style={{ fontSize: "17px", fontWeight: "900", color: "#7dd3fc" }}>عضوية التوثيق الرسمي VIP</span>
+          <button type="button" onClick={() => setVerifyModalOpen(false)} style={{ width: "28px", height: "28px", borderRadius: "50%", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(216,180,254,0.3)", color: "#fff", cursor: "pointer" }}>✕</button>
+        </div>
+        <div style={{ padding: "12px", borderRadius: "16px", background: "rgba(56,189,248,0.1)", border: "1px solid rgba(56,189,248,0.35)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <span style={{ fontSize: "12px", color: "#bae6fd" }}>معاينة الاسم:</span>
+          <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            <span style={{ fontSize: "14px", fontWeight: "bold", color: "#fff" }}>{localStorage.getItem("veloura_name") || "مستخدم Veloura"}</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#38bdf8"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          </div>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+          {perks.map((pk, idx) => (
+            <div key={idx} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "9px 11px", borderRadius: "14px", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(216,180,254,0.18)" }}>
+              <div style={{ width: "30px", height: "30px", borderRadius: "10px", background: "rgba(56,189,248,0.15)", border: "1px solid " + pk.color, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke={pk.color} strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <div style={{ fontSize: "12.5px", fontWeight: "bold", color: "#fff" }}>{pk.title}</div>
+                <div style={{ fontSize: "11px", color: "#c4b5fd" }}>{pk.desc}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: "8px", marginTop: "4px" }}>
+          <button type="button" onClick={() => setVerifyModalOpen(false)} style={{ padding: "11px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.35)", background: "rgba(255,255,255,0.08)", color: "#e9d5ff", fontSize: "13px", cursor: "pointer" }}>إغلاق</button>
+          <button type="button" onClick={() => {
+            const g = Number(localStorage.getItem("veloura_gems") || 450);
+            if (g >= 200) {
+              localStorage.setItem("veloura_gems", String(g - 200));
+              localStorage.setItem("veloura_verified_until", String(Date.now() + 30 * 86400000));
+              window.dispatchEvent(new Event("veloura_gems_updated"));
+              window.dispatchEvent(new Event("veloura_rooms_updated"));
+              setForceTick(t => t + 1);
+              setVerifyModalOpen(false);
+            }
+          }} style={{ padding: "11px", borderRadius: "14px", border: "none", background: isV ? "linear-gradient(90deg,#059669,#10b981)" : "linear-gradient(90deg,#0284c7,#7c3aed)", color: "#fff", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>
+            {isV ? `موثّق الآن (${daysLeft} يوم)` : "تفعيل التوثيق (200 جوهرة)"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+})()}
+</div>);}
