@@ -57,7 +57,7 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
       r.shadowMap.type = THREE.PCFSoftShadowMap;
       r.shadowMap.needsUpdate = true;
       r.toneMapping = THREE.ACESFilmicToneMapping;
-      r.toneMappingExposure = 0.94;
+      r.toneMappingExposure = 1.22;
       if (sceneRef.current) {
         sceneRef.current.traverse((obj) => {
           if (obj.isMesh) {
@@ -74,12 +74,12 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
       r.setPixelRatio(1);
       r.shadowMap.enabled = false;
       r.toneMapping = THREE.ACESFilmicToneMapping;
-      r.toneMappingExposure = 0.82;
+      r.toneMappingExposure = 1.22;
     } else {
       r.setPixelRatio(0.65);
       r.shadowMap.enabled = false;
       r.toneMapping = THREE.ACESFilmicToneMapping;
-      r.toneMappingExposure = 0.78;
+      r.toneMappingExposure = 1.22;
     }
     r.setSize(w, h, false);
   }, [settings.quality]);
@@ -129,15 +129,15 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     if (window.__globalRealisticSky) scene.environment = window.__globalRealisticSky;
     const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 15000);
 
-    const renderer = window.__vRenderer || (window.__vRenderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "default" }));
+    const renderer = window.__vRenderer || (window.__vRenderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "default" }));
     renderer.setSize(window.innerWidth, window.innerHeight);
     rendererRef.current = renderer;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio === 'high' ? 2 : 1));
-    renderer.shadowMap.enabled = settings.quality === "high";
-    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.autoUpdate = true;
     renderer.shadowMap.needsUpdate = true;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.62;
+    renderer.toneMappingExposure = 1.22;
     container.innerHTML = '';
     container.innerHTML = ""; container.appendChild(renderer.domElement);
 
