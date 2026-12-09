@@ -57,7 +57,7 @@ export function syncLuxuryVilla(scene, loader, roomType, groundRef, playerRef) {
   const oceanGeo = new THREE.PlaneGeometry(3200, 3200, 64, 64);
   oceanGeo.rotateX(-Math.PI / 2);
   const ocean = new THREE.Mesh(oceanGeo, oceanMat);
-  ocean.position.y = 0.02;
+  ocean.position.y = -0.38;
   world.add(ocean);
 
   const gCv = document.createElement("canvas"); gCv.width = 512; gCv.height = 512;
@@ -123,14 +123,14 @@ export function syncLuxuryVilla(scene, loader, roomType, groundRef, playerRef) {
   let tClock = 0;
   const tick = () => {
     window.__domeRaf = requestAnimationFrame(tick);
-    tClock += 0.03 * 2.2;
-    waveTex.offset.x = (waveTex.offset.x + 0.0008 * 2.2) % 1;
-    waveTex.offset.y = (waveTex.offset.y + 0.0005 * 2.2) % 1;
+    tClock += 0.03 * 1.0;
+    waveTex.offset.x = (waveTex.offset.x + 0.0008) % 1;
+    waveTex.offset.y = (waveTex.offset.y + 0.0005) % 1;
     const pos = oceanGeo.attributes.position;
     for (let i = 0; i < pos.count; i++) {
       const vx = pos.getX(i), vz = pos.getZ(i);
       if (Math.hypot(vx, vz) < 450) {
-        pos.setY(i, Math.sin(vx * 0.03 + vz * 0.03 + tClock) * 0.85);
+        pos.setY(i, Math.sin(vx * 0.03 + vz * 0.03 + tClock) * 0.35);
       }
     }
     pos.needsUpdate = true;
