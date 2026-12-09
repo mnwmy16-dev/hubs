@@ -34,10 +34,7 @@ export default function MainAppScreens({ onJoinRoom }) {
   const [userName, setUserName] = useState("مستخدم Veloura");
   const [profilePic, setProfilePic] = useState(null);
   const [coins, setCoins] = useState(1500);
-  const [rooms, setRooms] = useState([{ id: "beach", title: "البيت الشاطئي الاستوائي 🏖️", typeLabel: "شاطئ", glbModel: "beach_house.glb", online: "2.4K متواجد", bg: "linear-gradient(135deg, #0284c7, #06b6d4)" }, 
-    { id: "night_cafe", title: "المقهى الليلي", typeLabel: "مقهى", glbModel: "night_cafe.glb", online: "1.2K متصل", bg: "linear-gradient(135deg, #1e1b4b, #4c1d95)" },
-    { id: "party_villa", image: "/villa_thumb.jpg", image: "/villa_thumb.jpg", title: "فيلا الحفلات", typeLabel: "حفلات", glbModel: "party_villa.glb", online: "850 متصل", bg: "linear-gradient(135deg, #311042, #86198f)" }
-  ]);
+  const [rooms, setRooms] = useState([{ id: "night_cafe", type: "night_cafe", name: "مقهى ليلي", title: "مقهى ليلي", players: 1, maxPlayers: 40, verified: true }]);
 
   const handleRoomCreated = (newRoom) => {
     setRooms((prev) => [newRoom, ...prev]);
