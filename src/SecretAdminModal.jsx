@@ -115,14 +115,6 @@ export default function SecretAdminModal({ pinOpen, onClosePin }) {
           )}
           {section === "verify" && (
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                <div style={{ fontSize: "12px", color: "#7dd3fc" }}>السعر الحالي: {localStorage.getItem("veloura_verify_price") || 200} جوهرة</div>
-                <input type="number" placeholder="سعر التوثيق بالجواهر..." value={vPrice} onChange={(e) => setVPrice(e.target.value)} style={inp} />
-                <button type="button" onClick={() => { const val = Math.max(0, Number(vPrice) || 0); localStorage.setItem("veloura_verify_price", String(val)); setStatusMsg("تم حفظ سعر التوثيق: " + val + " جوهرة"); }} style={{ padding: "10px", borderRadius: "12px", border: "none", background: "linear-gradient(90deg, #0284c7, #7c3aed)", color: "#fff", fontWeight: "bold", cursor: "pointer" }}>حفظ سعر التوثيق</button>
-                <button type="button" onClick={() => { localStorage.removeItem("veloura_verified_until"); window.dispatchEvent(new Event("veloura_rooms_updated")); setStatusMsg("تم إلغاء توثيق حسابك للتجربة"); }} style={{ padding: "9px", borderRadius: "12px", border: "1px solid rgba(248,113,113,0.45)", background: "rgba(239,68,68,0.18)", color: "#fca5a5", fontSize: "12px", fontWeight: "bold", cursor: "pointer" }}>إلغاء التوثيق الحالي (للتجربة)</button>
-              </div>
-            )}
-            {section === "verify" && (
-              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                 <div style={{ fontSize: "12px", color: "#7dd3fc" }}>السعر الحالي للتوثيق: {localStorage.getItem("veloura_verify_price") || 200} جوهرة</div>
                 <input type="number" placeholder="اكتب سعر التوثيق بالجواهر..." value={vPrice} onChange={(e) => setVPrice(e.target.value)} style={inp} />
                 <button type="button" onClick={() => { const val = Math.max(0, Number(vPrice) || 0); localStorage.setItem("veloura_verify_price", String(val)); setStatusMsg("تم تحديث سعر التوثيق إلى: " + val + " جوهرة"); }} style={{ padding: "10px", borderRadius: "12px", border: "none", background: "linear-gradient(90deg, #0284c7, #7c3aed)", color: "#fff", fontWeight: "bold", cursor: "pointer" }}>حفظ سعر التوثيق</button>
