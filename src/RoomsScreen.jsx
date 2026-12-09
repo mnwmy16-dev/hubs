@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
 const BadgeIcon = ({ type }) => {
@@ -79,6 +79,31 @@ function Diorama3D({ type }) {
 }
 
 export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchId, setSearchId] = useState("");
+  const [searchRes, setSearchRes] = useState(null);
+  const [roomTab, setRoomTab] = useState("active");
+  const [followedRooms, setFollowedRooms] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("veloura_followed_rooms") || "[]"); } catch { return []; }
+  });
+  useEffect(() => {
+    const syncF = () => { try { setFollowedRooms(JSON.parse(localStorage.getItem("veloura_followed_rooms") || "[]")); } catch {} };
+    window.addEventListener("veloura_rooms_updated", syncF);
+    return () => window.removeEventListener("veloura_rooms_updated", syncF);
+  }, []);
+  const runSearch = () => {
+    const q = searchId.trim();
+    if (!q) return;
+    const myName = localStorage.getItem("veloura_name") || "Veloura";
+    const ownerRoom = rooms.find((r) => String(r.ownerId || "") === q) || (q === "849201" ? rooms[0] : null);
+    setSearchRes({ id: q, name: q === "849201" ? myName : "لاعب #" + q, room: ownerRoom || null });
+  };
+  const isMeVer = Number(localStorage.getItem("veloura_verified_until") || 0) > Date.now();
+  const displayList = (roomTab === "active" ? rooms : followedRooms).slice().sort((a, b) => {
+    const aV = Boolean(a.verified) || (isMeVer && String(a.ownerId) === "849201");
+    const bV = Boolean(b.verified) || (isMeVer && String(b.ownerId) === "849201");
+    return (bV ? 1 : 0) - (aV ? 1 : 0);
+  });
   const getStyle = (type) => {
     if (type === "beach_house") return { badge: "شاطئ استوائي", border: "rgba(56, 189, 248, 0.65)", glow: "0 0 22px rgba(56, 189, 248, 0.25)", bg: "linear-gradient(135deg, rgba(14, 116, 144, 0.45), rgba(29, 12, 54, 0.92))" };
     if (type === "night_cafe") return { badge: "مقهى ليلي", border: "rgba(217, 70, 239, 0.65)", glow: "0 0 22px rgba(217, 70, 239, 0.25)", bg: "linear-gradient(135deg, rgba(88, 28, 135, 0.55), rgba(24, 10, 46, 0.94))" };
@@ -93,15 +118,38 @@ export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
           <div style={{ fontSize: "24px", fontWeight: "900", textShadow: "0 0 14px rgba(216,180,254,0.65)" }}>الغرف المتاحة</div>
           <div style={{ fontSize: "12px", color: "#cbd5e1", marginTop: "2px" }}>اختر عالماً ثلاثي الأبعاد للدخول</div>
         </div>
-        <button type="button" onClick={onOpenCreate} style={{ padding: "10px 16px", borderRadius: "24px", background: "linear-gradient(90deg, #a855f7, #7e22ce)", border: "1.5px solid rgba(240,171,252,0.65)", boxShadow: "0 0 18px rgba(168,85,247,0.55)", color: "#fff", fontSize: "13px", fontWeight: "bold", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <button type="button" onClick={() => setSearchOpen(!searchOpen)} style={{ width: "42px", height: "42px", borderRadius: "50%", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(216,180,254,0.35)", color: "#e9d5ff", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+          <button type="button" onClick={onOpenCreate} style={{ padding: "10px 16px", borderRadius: "24px", background: "linear-gradient(90deg, #a855f7, #7e22ce)", border: "1.5px solid rgba(240,171,252,0.65)", boxShadow: "0 0 18px rgba(168,85,247,0.55)", color: "#fff", fontSize: "13px", fontWeight: "bold", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}>
           <span>إنشاء غرفة</span>
           <span style={{ fontSize: "17px", lineHeight: 1 }}>+</span>
         </button>
+        </div>
       </div>
 
+      {searchOpen && (
+        <div style={{ marginBottom: "14px", padding: "12px", borderRadius: "18px", background: "rgba(32,13,62,0.9)", border: "1px solid rgba(216,180,254,0.35)", display: "flex", flexDirection: "column", gap: "10px" }}>
+          <div style={{ display: "flex", gap: "8px" }}>
+            <input value={searchId} onChange={(e) => setSearchId(e.target.value)} placeholder="اكتب رقم ID اللاعب..." style={{ flex: 1, padding: "10px 12px", borderRadius: "12px", border: "1px solid rgba(216,180,254,0.35)", background: "rgba(255,255,255,0.08)", color: "#fff", fontSize: "13px", outline: "none" }} />
+            <button type="button" onClick={runSearch} style={{ padding: "0 16px", borderRadius: "12px", border: "none", background: "#9333ea", color: "#fff", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>بحث</button>
+          </div>
+          {searchRes && (
+            <div style={{ padding: "10px 12px", borderRadius: "14px", background: "rgba(255,255,255,0.06)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div><div style={{ fontSize: "13.5px", fontWeight: "bold" }}>{searchRes.name}</div><div style={{ fontSize: "11px", color: "#c084fc" }}>ID: {searchRes.id}</div></div>
+              {searchRes.room && <button type="button" onClick={() => onJoinRoom(searchRes.room)} style={{ padding: "7px 14px", borderRadius: "12px", border: "none", background: "linear-gradient(90deg,#9333ea,#c026d3)", color: "#fff", fontSize: "12px", fontWeight: "bold", cursor: "pointer" }}>دخول غرفته</button>}
+            </div>
+          )}
+        </div>
+      )}
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px", marginBottom: "18px", padding: "5px", borderRadius: "24px", background: "rgba(25,10,48,0.85)", border: "1px solid rgba(216,180,254,0.25)" }}>
+        <button type="button" onClick={() => setRoomTab("active")} style={{ padding: "11px", borderRadius: "20px", border: "none", background: roomTab === "active" ? "linear-gradient(90deg,#a855f7,#c026d3)" : "transparent", color: roomTab === "active" ? "#fff" : "#c084fc", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>الغرف النشطة</button>
+        <button type="button" onClick={() => setRoomTab("following")} style={{ padding: "11px", borderRadius: "20px", border: "none", background: roomTab === "following" ? "linear-gradient(90deg,#a855f7,#c026d3)" : "transparent", color: roomTab === "following" ? "#fff" : "#c084fc", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>المتابَعة ({followedRooms.length})</button>
+      </div>
       {/* Horizontal 3D Diorama Cards */}
       <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-        {rooms.map((r) => {
+        {displayList.map((r) => { const isRoomVerified = Boolean(r.verified) || (isMeVer && String(r.ownerId) === "849201");
           const st = getStyle(r.type);
           const cleanName = String(r.name || "").replace(/[\u{1F300}-\u{1FAFF}]/gu, "").trim();
           return (
@@ -120,7 +168,7 @@ export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
 
 
                 <div style={{ fontSize: "16px", fontWeight: "900", color: "#fff", textAlign: "right", width: "100%", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                  {cleanName}
+                  {cleanName} {isRoomVerified && (<span style={{ display: "inline-flex", alignItems: "center", gap: "4px", marginRight: "6px" }}><svg width="15" height="15" viewBox="0 0 24 24" fill="#38bdf8"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg><span style={{ fontSize: "10px", padding: "2px 7px", borderRadius: "8px", background: "rgba(56,189,248,0.22)", border: "1px solid rgba(56,189,248,0.45)", color: "#7dd3fc" }}>مثبت</span></span>)}
                 </div>
                 <div style={{ width: "100%", padding: "8px 0", borderRadius: "18px", background: "linear-gradient(90deg, #9333ea, #6b21a8)", border: "1px solid rgba(232,121,249,0.55)", boxShadow: "0 4px 14px rgba(147,51,234,0.45)", textAlign: "center", fontSize: "13px", fontWeight: "bold", color: "#fff" }}>
                   ‹ دخول
