@@ -40,19 +40,19 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
     } catch { return false; }
   });
   const [showJoinedBadge, setShowJoinedBadge] = useState(false);
-  const roomKey = String(room?.id || room?.name || "veloura_main_room");
+  const memberKey = String(room?.id || room?.name || "veloura_main_room");
   const [joinedMember, setJoinedMember] = useState(() => {
     try {
       const expMap = JSON.parse(localStorage.getItem("veloura_joined_rooms_exp") || "{}");
-      return Number(expMap[roomKey] || 0) > Date.now();
+      return Number(expMap[memberKey] || 0) > Date.now();
     } catch { return false; }
   });
   useEffect(() => {
     try {
       const expMap = JSON.parse(localStorage.getItem("veloura_joined_rooms_exp") || "{}");
-      if (Number(expMap[roomKey] || 0) > Date.now()) setJoinedMember(true);
+      if (Number(expMap[memberKey] || 0) > Date.now()) setJoinedMember(true);
     } catch {}
-  }, [roomKey]);
+  }, [memberKey]);
   const [hideJoinBtn, setHideJoinBtn] = useState(false);
   const [followers, setFollowers] = useState(() => {
     try {
@@ -89,7 +89,7 @@ export default function RoomOwnerSystem({ room, onUpdateRoomName, onFurnitureAct
     const next = f + 1;
     try {
       const stats = JSON.parse(localStorage.getItem("veloura_room_stats") || "{}");
-      const k = roomKey;
+      const k = memberKey;
       stats[k] = { ...(stats[k] || {}), followers: next };
       localStorage.setItem("veloura_room_stats", JSON.stringify(stats));
     } catch {}
