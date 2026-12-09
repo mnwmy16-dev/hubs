@@ -20,7 +20,8 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
         const vScale = 55 / (Math.max(vs.x, vs.z) || 1);
         villa.scale.setScalar(vScale);
         villa.position.set(-vc.x * vScale, -vb.min.y * vScale - 1.5, -vc.z * vScale - 12);
-        scene.add(villa);
+        villa.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; if (o.material) o.material.envMapIntensity = 1.35; } });
+    scene.add(villa);
         villa.traverse((c) => { if (c.isMesh) groundRef.current.push(c); });
         if (playerRef.current) playerRef.current.position.set(0, 1.5, 6);
       });
@@ -55,7 +56,19 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
       r.shadowMap.type = THREE.PCFSoftShadowMap;
       r.shadowMap.needsUpdate = true;
       r.toneMapping = THREE.ACESFilmicToneMapping;
-      r.toneMappingExposure = 0.88;
+      r.toneMappingExposure = 0.94;
+      if (sceneRef.current) {
+        sceneRef.current.traverse((obj) => {
+          if (obj.isMesh) {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+            if (obj.material) {
+              obj.material.envMapIntensity = 1.4;
+              obj.material.needsUpdate = true;
+            }
+          }
+        });
+      }
     } else if (settings.quality === "med") {
       r.setPixelRatio(1);
       r.shadowMap.enabled = false;
@@ -131,7 +144,17 @@ export default function World3DScene({ roomType = 'island', gender = 'male', act
     sunLight.position.set(-25, 35, -30);
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.set(2048, 2048);
-    sunLight.shadow.bias = -0.0005;
+    sunLight.shadow.bias = -0.0004;
+    sunLight.shadow.normalBias = 0.02;
+    sunLight.shadow.camera.near = 1;
+    sunLight.shadow.camera.far = 250;
+    sunLight.shadow.camera.left = -65;
+    sunLight.shadow.camera.right = 65;
+    sunLight.shadow.camera.top = 65;
+    sunLight.shadow.camera.bottom = -65;
+    const fillLight = new THREE.PointLight(0xe9d5ff, 0.9, 60);
+    fillLight.position.set(0, 8, 0);
+    scene.add(fillLight);
     scene.add(sunLight);
     
 
