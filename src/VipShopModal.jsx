@@ -131,10 +131,6 @@ export default function VipShopModal({ onClose, onApplyLook }) {
             </div>
           </div>
 
-          <div style={{ padding: "6px 22px", borderRadius: "20px", background: "rgba(34,14,64,0.88)", border: "1.5px solid rgba(232,121,249,0.6)", boxShadow: "0 0 16px rgba(217,70,239,0.4)", color: "#fff", fontSize: "13px", fontWeight: "900" }}>
-            <span style={{display:"inline-flex",alignItems:"center",gap:"6px"}}><SvgIcon id={tab} size={15} glow={true} /><span>{active?.name || "حذاء النيون"}</span></span>
-          </div>
-
           <button type="button" onClick={onClose} style={{ pointerEvents: "auto", width: "36px", height: "36px", borderRadius: "50%", background: "rgba(34,14,64,0.88)", border: "1.5px solid rgba(232,121,249,0.55)", boxShadow: "0 0 14px rgba(217,70,239,0.35)", color: "#fff", fontSize: "18px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>×</button>
         </div>
 

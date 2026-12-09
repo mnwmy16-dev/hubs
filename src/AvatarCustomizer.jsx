@@ -59,7 +59,8 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
     const el = mountRef.current; if (!el) return;
     const scene = new THREE.Scene(), w = el.clientWidth || 340, h = el.clientHeight || 340;
     const camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);
-    camera.position.set(0, 1.12, 3.15); camera.lookAt(0, 0.9, 0);
+    camera.position.set(0, shopOpen ? 0.55 : 1.12, shopOpen ? 4.8 : 3.15);
+    camera.lookAt(0, shopOpen ? 0.1 : 0.9, 0);
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setSize(w, h); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping; el.innerHTML = ""; el.appendChild(renderer.domElement);
@@ -132,14 +133,14 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
 
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 9999, background: "radial-gradient(circle at 50% 24%, #361757 0%, #1b0b30 58%, #10061e 100%)", color: "#fff", display: "flex", flexDirection: "column", justifyContent: "space-between", fontFamily: "sans-serif", direction: "rtl" }}>
-      {!shopOpen && (<div style={{ padding: "16px 16px 0", display: "flex", justifyContent: "space-between", alignItems: "center", zIndex: 10 }}>
+      <div style={{ display: shopOpen ? "none" : "flex", padding: "16px 16px 0", justifyContent: "space-between", alignItems: "center", zIndex: 10 }}>
         <button type="button" onClick={onClose} style={{ width: "38px", height: "38px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", border: "1px solid rgba(216,180,254,0.28)", color: "#fff", fontSize: "20px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>‹</button>
         <span style={{ fontSize: "22px", fontWeight: "900", color: "#fff", textShadow: "0 0 12px rgba(216,180,254,0.55)" }}>تخصيص شخصيتك</span>
         <button type="button" onClick={() => setShopOpen(true)} style={{ padding: "8px 13px", borderRadius: "20px", background: "linear-gradient(135deg, rgba(88,28,135,0.75), rgba(45,20,78,0.9))", border: "1px solid rgba(232,121,249,0.5)", boxShadow: "0 0 14px rgba(217,70,239,0.35)", color: "#f0abfc", fontSize: "12px", fontWeight: "bold", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f0abfc" strokeWidth="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>المتجر</span></button>
       </div>
 
-      {/* Compact Gender Pill on Left */}
-      <div style={{ padding: "8px 16px 0", display: "flex", justifyContent: "flex-end", zIndex: 10 }}>
+      {/* Compact Gender Pill */}
+      <div style={{ display: shopOpen ? "none" : "flex", padding: "8px 16px 0", justifyContent: "flex-end", zIndex: 10 }}>
         <div style={{ display: "flex", background: "rgba(45, 20, 78, 0.72)", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "24px", padding: "3px", width: "136px" }}>
           <button type="button" onClick={() => setGender("male")} style={{ flex: 1, padding: "5px 0", borderRadius: "20px", border: gender === "male" ? "1px solid rgba(232,121,249,0.55)" : "none", fontWeight: "bold", fontSize: "12px", cursor: "pointer", background: gender === "male" ? "rgba(168,85,247,0.4)" : "transparent", color: gender === "male" ? "#f0abfc" : "#cbd5e1" }}>ذكر</button>
           <button type="button" onClick={() => setGender("female")} style={{ flex: 1, padding: "5px 0", borderRadius: "20px", border: gender === "female" ? "1px solid rgba(232,121,249,0.55)" : "none", fontWeight: "bold", fontSize: "12px", cursor: "pointer", background: gender === "female" ? "rgba(168,85,247,0.4)" : "transparent", color: gender === "female" ? "#f0abfc" : "#cbd5e1" }}>أنثى</button>
