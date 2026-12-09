@@ -101,7 +101,9 @@ const IconLogout = () => (
 export default function ProfileScreen(props) {
   if (!sessionStorage.getItem("v_reset_once")) {  sessionStorage.setItem("v_reset_once", "1"); }
   const [verifyModalOpen, setVerifyModalOpen] = useState(false);
+  localStorage.removeItem("veloura_verified_until");
   const [verifyAlert, setVerifyAlert] = useState("");
+  const [verifySuccessToast, setVerifySuccessToast] = useState("");
   const [, setForceTick] = useState(0);
   const {
     username = "Veloura",
@@ -244,7 +246,8 @@ export default function ProfileScreen(props) {
         </button>
       </div>
           <SecretAdminModal pinOpen={secretPinOpen} onClosePin={() => setSecretPinOpen(false)} />
-    {verifyModalOpen && (() => {
+    {verifySuccessToast && (<div style={{ position: "fixed", top: "22px", left: "50%", transform: "translateX(-50%)", zIndex: 10020, padding: "12px 20px", borderRadius: "16px", background: "linear-gradient(90deg, rgba(5,150,105,0.95), rgba(16,185,129,0.95))", border: "1.5px solid #6ee7b7", boxShadow: "0 10px 28px rgba(16,185,129,0.45)", color: "#fff", fontSize: "13.5px", fontWeight: "900", whiteSpace: "nowrap" }}>{verifySuccessToast}</div>)}
+      {verifyModalOpen && (() => {
   const isV = Number(localStorage.getItem("veloura_verified_until") || 0) > Date.now();
   const daysLeft = isV ? Math.max(1, Math.ceil((Number(localStorage.getItem("veloura_verified_until")) - Date.now()) / 86400000)) : 0;
   const perks = [
@@ -298,6 +301,8 @@ export default function ProfileScreen(props) {
             window.dispatchEvent(new Event("veloura_gems_updated"));
             window.dispatchEvent(new Event("veloura_rooms_updated"));
             setVerifyAlert("");
+            setVerifySuccessToast("تم الاشتراك في التوثيق الرسمي بنجاح ✓");
+            setTimeout(() => setVerifySuccessToast(""), 3500);
             setForceTick(t => t + 1);
             setVerifyModalOpen(false);
           }} style={{ padding: "11px", borderRadius: "14px", border: "none", background: isV ? "linear-gradient(90deg,#059669,#10b981)" : "linear-gradient(90deg,#0284c7,#7c3aed)", color: "#fff", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>
