@@ -73,7 +73,19 @@ function Diorama3D({ type }) {
     let id;
     const loop = () => { id = requestAnimationFrame(loop); g.rotation.y += 0.008; renderer.render(scene, camera); };
     loop();
-    return () => { cancelAnimationFrame(id); renderer.dispose(); };
+    const renderReplaceModal = () => confirmReplace ? (
+    <div onClick={() => setConfirmReplace(false)} style={{ position: "fixed", inset: 0, zIndex: 99999, background: "rgba(10,4,22,0.86)", backdropFilter: "blur(10px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", direction: "rtl" }}>
+      <div onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: "340px", borderRadius: "24px", padding: "22px", background: "linear-gradient(180deg, rgba(56,25,98,0.98), rgba(18,7,36,0.99))", border: "1.5px solid #e879f9", boxShadow: "0 0 28px rgba(217,70,239,0.5)", color: "#fff", textAlign: "center", display: "flex", flexDirection: "column", gap: "12px" }}>
+        <div style={{ fontSize: "17px", fontWeight: "900", color: "#f5d0fe" }}>استبدال الغرفة الحالية؟</div>
+        <div style={{ fontSize: "13px", color: "#e9d5ff", lineHeight: 1.6 }}>لديك غرفة نشطة حالياً! عند الاستبدال سيتم حذف غرفتك القديمة وإنشاء الجديدة مع بقاء نفس المتابعين والمنضمين فيها.</div>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginTop: "6px" }}>
+          <button type="button" onClick={() => setConfirmReplace(false)} style={{ padding: "11px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.35)", background: "rgba(255,255,255,0.08)", color: "#e9d5ff", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>إلغاء</button>
+          <button type="button" onClick={() => { setConfirmReplace(false); if (onOpenCreate) onOpenCreate(); }} style={{ padding: "11px", borderRadius: "14px", border: "none", background: "linear-gradient(90deg, #9333ea, #c026d3)", color: "#fff", fontSize: "13px", fontWeight: "900", cursor: "pointer" }}>نعم، استبدال</button>
+        </div>
+      </div>
+    </div>
+  ) : null;
+  return () => { cancelAnimationFrame(id); renderer.dispose(); };
   }, [type]);
 
   return <div ref={ref} style={{ width: "160px", height: "168px", flexShrink: 0 }} />;
@@ -81,6 +93,7 @@ function Diorama3D({ type }) {
 
 export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
   const [searchOpen, setSearchOpen] = useState(false);
+  const [confirmReplace, setConfirmReplace] = useState(false);
   const [searchId, setSearchId] = useState("");
   const [searchRes, setSearchRes] = useState(null);
   const [viewingPlayer, setViewingPlayer] = useState(null);
@@ -116,6 +129,7 @@ export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
 
   return (
     <div style={{ flex: 1, overflowY: "auto", padding: "18px 14px 95px", background: "radial-gradient(circle at 50% 14%, #361757 0%, #1b0b30 55%, #10061e 100%)", color: "#fff", fontFamily: "sans-serif", direction: "rtl" }}>
+      {renderReplaceModal()}
       {/* Top Header */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "18px", padding: "0 4px" }}>
         <div>
@@ -126,7 +140,14 @@ export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
           <button type="button" onClick={() => setSearchOpen(!searchOpen)} style={{ width: "42px", height: "42px", borderRadius: "50%", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(216,180,254,0.35)", color: "#e9d5ff", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </button>
-          <button type="button" onClick={onOpenCreate} style={{ padding: "10px 16px", borderRadius: "24px", background: "linear-gradient(90deg, #a855f7, #7e22ce)", border: "1.5px solid rgba(240,171,252,0.65)", boxShadow: "0 0 18px rgba(168,85,247,0.55)", color: "#fff", fontSize: "13px", fontWeight: "bold", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}>
+          <button type="button" onClick={() => {
+    const myId = localStorage.getItem("veloura_id") || "849201";
+    const myName = localStorage.getItem("veloura_name") || "";
+    const savedId = localStorage.getItem("veloura_my_room_id");
+    const isMine = (r) => (savedId && String(r?.id) === String(savedId)) || String(r?.ownerId || "") === String(myId) || (myName && String(r?.ownerName || "") === String(myName));
+    if (rooms.some(isMine) || followedRooms.some(isMine)) setConfirmReplace(true);
+    else if (onOpenCreate) onOpenCreate();
+  }} style={{ padding: "10px 16px", borderRadius: "24px", background: "linear-gradient(90deg, #a855f7, #7e22ce)", border: "1.5px solid rgba(240,171,252,0.65)", boxShadow: "0 0 18px rgba(168,85,247,0.55)", color: "#fff", fontSize: "13px", fontWeight: "bold", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}>
           <span>إنشاء غرفة</span>
           <span style={{ fontSize: "17px", lineHeight: 1 }}>+</span>
         </button>
