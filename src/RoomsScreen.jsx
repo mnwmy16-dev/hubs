@@ -106,7 +106,6 @@ export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
       localStorage.setItem("veloura_followed_rooms", JSON.stringify(uniq));
       return uniq;
     } catch { return []; }
-  }); } catch { return []; }
   });
   useEffect(() => {
     const syncF = () => {
