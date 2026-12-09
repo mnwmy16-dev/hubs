@@ -202,7 +202,6 @@ export default function ProfileScreen(props) {
 
         <div style={{ background: "linear-gradient(180deg, rgba(53,24,88,0.8), rgba(29,12,52,0.92))", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "16px", padding: "14px 8px", display: "flex", flexDirection: "column", alignItems: "center" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-            <IconDiamond />
             <span style={{ fontSize: "16px", fontWeight: "900" }}>450</span>
           </div>
           <div style={{ fontSize: "12px", color: "#cbd5e1", marginTop: "6px" }}>المتابعين ‹</div>
