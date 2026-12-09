@@ -175,10 +175,7 @@ export default function ProfileScreen(props) {
 
           </div>
           <div>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", marginTop: "10px", padding: "5px 14px", borderRadius: "20px", background: "linear-gradient(90deg, rgba(161,128,48,0.42), rgba(113,86,28,0.55))", border: "1px solid rgba(250,204,21,0.55)", fontSize: "12px", fontWeight: "bold", color: "#fde047" }}>
-              <IconCrown color="#fde047" size={14} />
-              <span>مستخدم مميز</span>
-            </div>
+            {Number(localStorage.getItem("veloura_verified_until") || 0) > Date.now() && (<div style={{ display: "inline-flex", alignItems: "center", gap: "6px", marginTop: "10px", padding: "5px 14px", borderRadius: "20px", background: "linear-gradient(90deg, rgba(161,128,45,0.42), rgba(113,86,28,0.55))", border: "1px solid rgba(250,204,21,0.55)", fontSize: "12px", fontWeight: "bold", color: "#fde047" }}><CrownIcon color="#fde047" size={14} /><span>مستخدم مميز</span></div>)}
           </div>
         </div>
 
@@ -284,9 +281,10 @@ export default function ProfileScreen(props) {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: "8px", marginTop: "4px" }}>
           <button type="button" onClick={() => setVerifyModalOpen(false)} style={{ padding: "11px", borderRadius: "14px", border: "1px solid rgba(216,180,254,0.35)", background: "rgba(255,255,255,0.08)", color: "#e9d5ff", fontSize: "13px", cursor: "pointer" }}>إغلاق</button>
           <button type="button" onClick={() => {
+            const vCost = Number(localStorage.getItem("veloura_verify_price") || 200);
             const g = Number(localStorage.getItem("veloura_gems") || 450);
-            if (g >= 200) {
-              localStorage.setItem("veloura_gems", String(g - 200));
+            if (g >= vCost) {
+              localStorage.setItem("veloura_gems", String(g - vCost));
               localStorage.setItem("veloura_verified_until", String(Date.now() + 30 * 86400000));
               window.dispatchEvent(new Event("veloura_gems_updated"));
               window.dispatchEvent(new Event("veloura_rooms_updated"));
@@ -294,7 +292,7 @@ export default function ProfileScreen(props) {
               setVerifyModalOpen(false);
             }
           }} style={{ padding: "11px", borderRadius: "14px", border: "none", background: isV ? "linear-gradient(90deg,#059669,#10b981)" : "linear-gradient(90deg,#0284c7,#7c3aed)", color: "#fff", fontSize: "13px", fontWeight: "bold", cursor: "pointer" }}>
-            {isV ? `موثّق الآن (${daysLeft} يوم)` : "تفعيل التوثيق (200 جوهرة)"}
+            {isV ? `موثّق الآن (${daysLeft} يوم)` : `تفعيل التوثيق (${Number(localStorage.getItem("veloura_verify_price") || 200)} جوهرة)`}
           </button>
         </div>
       </div>

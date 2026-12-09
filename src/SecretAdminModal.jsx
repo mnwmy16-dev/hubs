@@ -12,6 +12,7 @@ export default function SecretAdminModal({ pinOpen, onClosePin }) {
   const [glbFile, setGlbFile] = useState(null);
   const [targetId, setTargetId] = useState("");
   const [chargeAmt, setChargeAmt] = useState("500");
+  const [vPrice, setVPrice] = useState(() => localStorage.getItem("veloura_verify_price") || "200");
   const [statusMsg, setStatusMsg] = useState("");
   const [gifts, setGifts] = useState(() => { try { return JSON.parse(localStorage.getItem("veloura_custom_gifts") || "[]"); } catch { return []; } });
   const [shopItems, setShopItems] = useState(() => { try { return JSON.parse(localStorage.getItem("veloura_custom_shop") || "[]"); } catch { return []; } });
@@ -110,7 +111,15 @@ export default function SecretAdminModal({ pinOpen, onClosePin }) {
               <button style={tile("#f472b6")} onClick={() => resetForm("chars")}><span style={{ color: "#fbcfe8" }}>الشخصيات</span><span style={{ fontSize: "11px", color: "#cbd5e1", fontWeight: "normal" }}>إضافة شخصية للمتجر</span></button>
             </div>
           )}
-          {section === "charge" && (
+          {section === "verify" && (
+              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                <div style={{ fontSize: "12px", color: "#7dd3fc" }}>السعر الحالي: {localStorage.getItem("veloura_verify_price") || 200} جوهرة</div>
+                <input type="number" placeholder="سعر التوثيق بالجواهر..." value={vPrice} onChange={(e) => setVPrice(e.target.value)} style={inp} />
+                <button type="button" onClick={() => { const val = Math.max(0, Number(vPrice) || 0); localStorage.setItem("veloura_verify_price", String(val)); setStatusMsg("تم حفظ سعر التوثيق: " + val + " جوهرة"); }} style={{ padding: "10px", borderRadius: "12px", border: "none", background: "linear-gradient(90deg, #0284c7, #7c3aed)", color: "#fff", fontWeight: "bold", cursor: "pointer" }}>حفظ سعر التوثيق</button>
+                <button type="button" onClick={() => { localStorage.removeItem("veloura_verified_until"); window.dispatchEvent(new Event("veloura_rooms_updated")); setStatusMsg("تم إلغاء توثيق حسابك للتجربة"); }} style={{ padding: "9px", borderRadius: "12px", border: "1px solid rgba(248,113,113,0.45)", background: "rgba(239,68,68,0.18)", color: "#fca5a5", fontSize: "12px", fontWeight: "bold", cursor: "pointer" }}>إلغاء التوثيق الحالي (للتجربة)</button>
+              </div>
+            )}
+            {section === "charge" && (
             <div style={{ display: "flex", flexDirection: "column", gap: "9px" }}>
               <input inputMode="numeric" placeholder="أدخل ID اللاعب (مثال: 849201)" value={targetId} onChange={(e) => setTargetId(e.target.value)} style={inp} />
               <input type="number" placeholder="كمية الجواهر للشحن" value={chargeAmt} onChange={(e) => setChargeAmt(e.target.value)} style={inp} />
