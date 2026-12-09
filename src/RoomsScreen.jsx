@@ -100,10 +100,23 @@ export default function RoomsScreen({ rooms = [], onJoinRoom, onOpenCreate }) {
   const [viewingPlayer, setViewingPlayer] = useState(null);
   const [roomTab, setRoomTab] = useState("active");
   const [followedRooms, setFollowedRooms] = useState(() => {
-    try { return JSON.parse(localStorage.getItem("veloura_followed_rooms") || "[]"); } catch { return []; }
+    try {
+      const arr = JSON.parse(localStorage.getItem("veloura_followed_rooms") || "[]");
+      const uniq = arr.length > 0 ? [arr[0]] : [];
+      localStorage.setItem("veloura_followed_rooms", JSON.stringify(uniq));
+      return uniq;
+    } catch { return []; }
+  }); } catch { return []; }
   });
   useEffect(() => {
-    const syncF = () => { try { const arr = JSON.parse(localStorage.getItem("veloura_followed_rooms") || "[]"); const seen = new Set(); const uniq = arr.filter((r) => { const k = String(r.ownerId || r.id); if (seen.has(k)) return false; seen.add(k); return true; }); if (uniq.length !== arr.length) localStorage.setItem("veloura_followed_rooms", JSON.stringify(uniq)); setFollowedRooms(uniq); } catch {} };
+    const syncF = () => {
+    try {
+      const arr = JSON.parse(localStorage.getItem("veloura_followed_rooms") || "[]");
+      const uniq = arr.length > 0 ? [arr[0]] : [];
+      localStorage.setItem("veloura_followed_rooms", JSON.stringify(uniq));
+      setFollowedRooms(uniq);
+    } catch {}
+  }; const seen = new Set(); const uniq = arr.filter((r) => { const k = String(r.ownerId || r.id); if (seen.has(k)) return false; seen.add(k); return true; }); if (uniq.length !== arr.length) localStorage.setItem("veloura_followed_rooms", JSON.stringify(uniq)); setFollowedRooms(uniq); } catch {} };
     window.addEventListener("veloura_rooms_updated", syncF);
     return () => window.removeEventListener("veloura_rooms_updated", syncF);
   }, []);
