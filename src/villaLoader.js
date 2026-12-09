@@ -32,18 +32,18 @@ export function syncLuxuryVilla(scene, loader, roomType, groundRef, playerRef) {
   sc.add(world);
   if (window.__vrenderer) applyCinematicRealism(window.__vrenderer, sc);
 
-      const wCv = document.createElement("canvas"); wCv.width = 512; wCv.height = 512;
+        const wCv = document.createElement("canvas"); wCv.width = 512; wCv.height = 512;
   const wCtx = wCv.getContext("2d");
   const img = wCtx.createImageData(512, 512);
   for (let y = 0; y < 512; y++) {
     for (let x = 0; x < 512; x++) {
       const u = (x / 512) * Math.PI * 2, v = (y / 512) * Math.PI * 2;
-      const nx = Math.cos(u * 6 + Math.sin(v * 5) * 1.8) * 0.85 + Math.sin((u - v) * 11) * 0.45;
-      const ny = Math.sin(v * 6 + Math.cos(u * 5) * 1.8) * 0.85 + Math.cos((u + v) * 11) * 0.45;
+      const nx = Math.sin(u * 2 + Math.cos(v * 2) * 0.8) * 0.28 + Math.cos((u + v) * 4) * 0.15;
+      const ny = Math.cos(v * 2 + Math.sin(u * 2) * 0.8) * 0.28 + Math.sin((u - v) * 4) * 0.15;
       const idx = (y * 512 + x) * 4;
-      img.data[idx] = Math.max(0, Math.min(255, Math.floor((nx * 0.5 + 0.5) * 255)));
-      img.data[idx + 1] = Math.max(0, Math.min(255, Math.floor((ny * 0.5 + 0.5) * 255)));
-      img.data[idx + 2] = 220;
+      img.data[idx] = Math.floor((nx * 0.5 + 0.5) * 255);
+      img.data[idx + 1] = Math.floor((ny * 0.5 + 0.5) * 255);
+      img.data[idx + 2] = 255;
       img.data[idx + 3] = 255;
     }
   }
@@ -55,16 +55,16 @@ export function syncLuxuryVilla(scene, loader, roomType, groundRef, playerRef) {
     textureWidth: 512,
     textureHeight: 512,
     waterNormals,
-    sunDirection: new THREE.Vector3(-0.4, 0.35, -0.7).normalize(),
-    sunColor: 0xffe49e,
-    waterColor: 0x062f87,
-    distortionScale: 8.5,
+    sunDirection: new THREE.Vector3(-0.3, 0.88, -0.4).normalize(),
+    sunColor: 0xffe8b3,
+    waterColor: 0x063594,
+    distortionScale: 1.8,
     fog: false
   });
   ocean.rotation.x = -Math.PI / 2;
   ocean.position.y = -0.22;
-  if (ocean.material?.uniforms?.size) ocean.material.uniforms.size.value = 6.0;
-  if (ocean.material?.uniforms?.rf0) ocean.material.uniforms.rf0.value = 0.04;
+  if (ocean.material?.uniforms?.size) ocean.material.uniforms.size.value = 1.4;
+  if (ocean.material?.uniforms?.rf0) ocean.material.uniforms.rf0.value = 0.02;
   world.add(ocean);
 
   const gCv = document.createElement("canvas"); gCv.width = 512; gCv.height = 512;
@@ -130,7 +130,7 @@ export function syncLuxuryVilla(scene, loader, roomType, groundRef, playerRef) {
   let tClock = 0;
   const tick = () => {
     window.__domeRaf = requestAnimationFrame(tick);
-    if (ocean?.material?.uniforms?.time) ocean.material.uniforms.time.value += 0.035;
+    if (ocean?.material?.uniforms?.time) ocean.material.uniforms.time.value += 0.025;
     tClock += 0.03 * 1.0;
     
 
