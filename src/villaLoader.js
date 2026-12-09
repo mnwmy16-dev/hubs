@@ -1,3 +1,4 @@
+import { Water } from "three/examples/jsm/objects/Water.js";
 import * as THREE from "three";
 import { applyCinematicRealism } from "./cinematicBoost";
 
@@ -129,9 +130,8 @@ export function syncLuxuryVilla(scene, loader, roomType, groundRef, playerRef) {
   let tClock = 0;
   const tick = () => {
     window.__domeRaf = requestAnimationFrame(tick);
+    if (ocean?.material?.uniforms?.time) ocean.material.uniforms.time.value += 0.035;
     tClock += 0.03 * 1.0;
-    waveTex.offset.x = (waveTex.offset.x + 0.00045) % 1;
-    waveTex.offset.y = (waveTex.offset.y - 0.0003) % 1;
     
 
     const p = playerRef?.current;
