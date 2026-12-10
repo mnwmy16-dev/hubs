@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
+import { VRMLoaderPlugin } from "@pixiv/three-vrm";
 
 const CatIcon = ({ id, active }) => {
   const stroke = active ? "#f0abfc" : "#cbd5e1";
@@ -14,8 +15,8 @@ const CatIcon = ({ id, active }) => {
   return <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={st}><circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/><path d="M10 14h4M2 14l2-5M22 14l-2-5"/></svg>;
 };
 
-export default function AvatarCustomizer({ initialGender = "male", onConfirm, onClose }) {
-  const [gender, setGender] = useState(initialGender);
+const CHAR_MODELS={male:["/models/Vivi.vrm","/models/Avatar_Orion.vrm","/models/Sendagaya_Shino.vrm","/models/AvatarSample_C.vrm","/models/HairSample_Male.vrm","/models/masc_vroid.vrm","/models/male_1.glb"],female:["/models/Vita.vrm","/models/Victoria_Rubin.vrm","/models/Sendagaya_Shibu.vrm","/models/Sakurada_Fumiriya.vrm","/models/Darkness_Shibu.vrm","/models/AvatarSample_A.vrm","/models/AvatarSample_B.vrm","/models/HairSample_Female.vrm","/models/fem_vroid.vrm"]};export default function AvatarCustomizer({ initialGender = "male", onConfirm, onClose }) {
+  const [gender, setGender] = useState(initialGender);const [charIdx,setCharIdx]=useState(0);
   const [category, setCategory] = useState("clothes");
   const [shopOpen, setShopOpen] = useState(() => {
     const auto = sessionStorage.getItem("veloura_auto_open_shop");
@@ -53,7 +54,7 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
   };
 
   const list = items[category], idx = selections[category];
-  const step = (d) => setSelections({ ...selections, [category]: (idx + d + list.length) % list.length });
+  const step=(dir)=>{const l=CHAR_MODELS[gender]||[];if(l.length)setCharIdx(c=>(c+dir+l.length)%l.length);};
 
   useEffect(() => {
     const el = mountRef.current; if (!el) return;
@@ -82,7 +83,7 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
 
     const draco = new DRACOLoader(); draco.setDecoderPath("/draco/");
     const loader = new GLTFLoader(); loader.setDRACOLoader(draco);
-    loader.load(gender === "female" ? "/models/female_1.glb" : "/models/male_1.glb", (gltf) => {
+    loader.register(p=>new VRMLoaderPlugin(p));const l=CHAR_MODELS[gender]||["/models/male_1.glb"];loader.load(l[charIdx%l.length],(gltf)=>{if(gltf.userData?.vrm){gltf.scene=gltf.userData.vrm.scene;gltf.scene.userData.isVRM=true;}
       const m = gltf.scene, box = new THREE.Box3().setFromObject(m), sz = box.getSize(new THREE.Vector3());
       m.scale.setScalar(1.75 / (sz.y || 1.75));
       const nb = new THREE.Box3().setFromObject(m); m.position.y = -nb.min.y + 0.02;
@@ -119,7 +120,7 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
     };
     loop();
     return () => { cancelAnimationFrame(id); renderer.dispose(); };
-  }, [gender, shopOpen]);
+  }, [gender, charIdx, shopOpen]);
 
   useEffect(() => {
     const hex = items.clothes[selections.clothes].color;
@@ -142,8 +143,8 @@ export default function AvatarCustomizer({ initialGender = "male", onConfirm, on
       {/* Compact Gender Pill */}
       <div style={{ display: shopOpen ? "none" : "flex", padding: "8px 16px 0", justifyContent: "flex-end", zIndex: 10 }}>
         <div style={{ display: "flex", background: "rgba(45, 20, 78, 0.72)", border: "1px solid rgba(216,180,254,0.28)", borderRadius: "24px", padding: "3px", width: "136px" }}>
-          <button type="button" onClick={() => setGender("male")} style={{ flex: 1, padding: "5px 0", borderRadius: "20px", border: gender === "male" ? "1px solid rgba(232,121,249,0.55)" : "none", fontWeight: "bold", fontSize: "12px", cursor: "pointer", background: gender === "male" ? "rgba(168,85,247,0.4)" : "transparent", color: gender === "male" ? "#f0abfc" : "#cbd5e1" }}>ذكر</button>
-          <button type="button" onClick={() => setGender("female")} style={{ flex: 1, padding: "5px 0", borderRadius: "20px", border: gender === "female" ? "1px solid rgba(232,121,249,0.55)" : "none", fontWeight: "bold", fontSize: "12px", cursor: "pointer", background: gender === "female" ? "rgba(168,85,247,0.4)" : "transparent", color: gender === "female" ? "#f0abfc" : "#cbd5e1" }}>أنثى</button>
+          <button type="button" onClick={() => {setGender("male");setCharIdx(0)}} style={{ flex: 1, padding: "5px 0", borderRadius: "20px", border: gender === "male" ? "1px solid rgba(232,121,249,0.55)" : "none", fontWeight: "bold", fontSize: "12px", cursor: "pointer", background: gender === "male" ? "rgba(168,85,247,0.4)" : "transparent", color: gender === "male" ? "#f0abfc" : "#cbd5e1" }}>ذكر</button>
+          <button type="button" onClick={() => {setGender("female");setCharIdx(0)}} style={{ flex: 1, padding: "5px 0", borderRadius: "20px", border: gender === "female" ? "1px solid rgba(232,121,249,0.55)" : "none", fontWeight: "bold", fontSize: "12px", cursor: "pointer", background: gender === "female" ? "rgba(168,85,247,0.4)" : "transparent", color: gender === "female" ? "#f0abfc" : "#cbd5e1" }}>أنثى</button>
         </div>
       </div>
 
