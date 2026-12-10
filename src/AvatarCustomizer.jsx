@@ -15,7 +15,7 @@ const CatIcon = ({ id, active }) => {
   return <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={st}><circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/><path d="M10 14h4M2 14l2-5M22 14l-2-5"/></svg>;
 };
 
-const CHAR_MODELS={male:["/models/Vivi.vrm","/models/Avatar_Orion.vrm","/models/Sendagaya_Shino.vrm","/models/AvatarSample_C.vrm","/models/HairSample_Male.vrm","/models/masc_vroid.vrm","/models/male_1.glb"],female:["/models/Vita.vrm","/models/Victoria_Rubin.vrm","/models/Sendagaya_Shibu.vrm","/models/Sakurada_Fumiriya.vrm","/models/Darkness_Shibu.vrm","/models/AvatarSample_A.vrm","/models/AvatarSample_B.vrm","/models/HairSample_Female.vrm","/models/fem_vroid.vrm"]};export default function AvatarCustomizer({ initialGender = "male", onConfirm, onClose }) {
+const models={male:["/models/Vivi.vrm","/models/Avatar_Orion.vrm","/models/Sendagaya_Shino.vrm","/models/AvatarSample_C.vrm","/models/HairSample_Male.vrm","/models/masc_vroid.vrm","/models/male_1.glb"],female:["/models/Vita.vrm","/models/Victoria_Rubin.vrm","/models/Sendagaya_Shibu.vrm","/models/Sakurada_Fumiriya.vrm","/models/Darkness_Shibu.vrm","/models/AvatarSample_A.vrm","/models/AvatarSample_B.vrm","/models/HairSample_Female.vrm","/models/fem_vroid.vrm"]};export default function AvatarCustomizer({ initialGender = "male", onConfirm, onClose }) {
   const [gender, setGender] = useState(initialGender);const [charIdx,setCharIdx]=useState(0);
   const [category, setCategory] = useState("clothes");
   const [shopOpen, setShopOpen] = useState(() => {
@@ -34,100 +34,162 @@ const CHAR_MODELS={male:["/models/Vivi.vrm","/models/Avatar_Orion.vrm","/models/
   }, []);
   const [coins, setCoins] = useState(() => Number(localStorage.getItem("veloura_coins") || 1500));
   const [selections, setSelections] = useState({ clothes: 0, hair: 0, face: 0, shoes: 0, accessories: 0 });
-  const mountRef = useRef(null), modelRef = useRef(null), outfitMeshesRef = useRef([]);
-
+  const mountRef = useRef(null), sceneRef = useRef(null), camRef = useRef(null), poolRef = useRef({}), activeRef = useRef(null), slideDirRef = useRef(1), outfitMeshesRef = useRef([]);
   const categories = [
     { id: "clothes", label: "ملابس" }, { id: "hair", label: "شعر" },
     { id: "face", label: "وجه" }, { id: "shoes", label: "حذاء" }, { id: "accessories", label: "إكسسوارات" }
   ];
   const items = {
-    clothes: [
-      { name: "هودي أسود ملكي", color: "#14141f" },
-      { name: "هودي أبيض ناصع", color: "#f8fafc" },
-      { name: "هودي أحمر وأسود", color: "#991b1b" },
-      { name: "جاكيت جينز", color: "#2563eb" }
-    ],
-    hair: [{ name: "تسريحة كلاسيك", color: "#0f172a" }, { name: "بني دافئ", color: "#451a03" }, { name: "تموجات عصرية", color: "#78350f" }, { name: "أسود لامع", color: "#18181b" }],
-    face: [{ name: "ملامح طبيعية", color: "#f1c27d" }, { name: "بشرة دافئة", color: "#e0ac69" }, { name: "بشرة فاتحة", color: "#ffdbac" }, { name: "بشرة برونزية", color: "#c68642" }],
-    shoes: [{ name: "حذاء أبيض", color: "#ffffff" }, { name: "حذاء أسود", color: "#1e293b" }, { name: "حذاء بنفسجي", color: "#7e22ce" }, { name: "حذاء رمادي", color: "#64748b" }],
-    accessories: [{ name: "نظارة شمسية", color: "#09090b" }, { name: "سماعة نيون", color: "#9333ea" }, { name: "ساعة VIP", color: "#eab308" }, { name: "قناع ليلي", color: "#312e81" }]
+    clothes: [{ name: "هودي أسود ملكي", color: "#1a1a1f" }, { name: "هودي أبيض ناصع", color: "#f8fafc" }, { name: "هودي أحمر وأسود", color: "#991b1b" }, { name: "جاكيت جينز", color: "#2563eb" }],
+    hair: [{ name: "أسود ليلي", color: "#0f172a" }, { name: "بني كستنائي", color: "#451a03" }, { name: "أشقر بلاتيني", color: "#facc15" }, { name: "أحمر ناري", color: "#dc2626" }],
+    face: [{ name: "بشرة فاتحة", color: "#ffedd5" }, { name: "بشرة حنطية", color: "#fed7aa" }, { name: "بشرة برونزية", color: "#d97706" }, { name: "بشرة سمراء", color: "#78350f" }],
+    shoes: [{ name: "حذاء رياضي أبيض", color: "#ffffff" }, { name: "حذاء أسود أنيق", color: "#1e293b" }, { name: "حذاء أحمر رياضي", color: "#ef4444" }, { name: "حذاء ذهبي", color: "#eab308" }],
+    accessories: [{ name: "نظارة شمسية سوداء", color: "#09090b" }, { name: "سماعة رأس نيون", color: "#a855f7" }, { name: "قناع VIP", color: "#eab308" }, { name: "بدون إكسسوار", color: "#64748b" }]
   };
+  const list = items[category], sel = selections[category];
+  const step = (dir) => { slideDirRef.current = dir; const l = models[gender] || []; if (l.length) setCharIdx(c => (c + dir + l.length) % l.length); };
 
-  const list = items[category], idx = selections[category];
-  const step=(dir)=>{const l=CHAR_MODELS[gender]||[];if(l.length)setCharIdx(c=>(c+dir+l.length)%l.length);};
-
+  // 1. Setup 60FPS Renderer & Scene ONCE
   useEffect(() => {
     const el = mountRef.current; if (!el) return;
-    const scene = new THREE.Scene(), w = el.clientWidth || 340, h = el.clientHeight || 340;
-    const camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);
-    camera.position.set(0, shopOpen ? 0.85 : 1.12, shopOpen ? 5.45 : 3.15);
-    camera.lookAt(0, shopOpen ? 0.35 : 0.9, 0);
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    const w = el.clientWidth || 340, h = el.clientHeight || 340;
+    const camera = new THREE.PerspectiveCamera(35, w / h, 0.1, 100);
+    camera.position.set(0, 1.12, 3.15); camera.lookAt(0, 0.9, 0);
+    camRef.current = camera;
+
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
     renderer.setSize(w, h); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping; el.innerHTML = ""; el.appendChild(renderer.domElement);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    el.innerHTML = ""; el.appendChild(renderer.domElement);
 
-    scene.add(new THREE.HemisphereLight(0xf3e8ff, 0x2e1065, 1.55));
+    const scene = new THREE.Scene(); sceneRef.current = scene;
+    scene.add(new THREE.HemisphereLight(0xf5e8ff, 0x2e1065, 1.55));
     const dir = new THREE.DirectionalLight(0xffffff, 1.45); dir.position.set(2, 4, 3); scene.add(dir);
-    const purpLight = new THREE.PointLight(0xc084fc, 1.3, 3.2); purpLight.position.set(0, 0.25, 0.4); scene.add(purpLight);
+    const purpLight = new THREE.PointLight(0xc084fc, 1.5, 5.2); purpLight.position.set(0, 0.25, 0.4); scene.add(purpLight);
 
-    // Sleek Dark Purple Pedestal with Twin Lavender Neon Rings
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 1.05, 0.07, 64), new THREE.MeshStandardMaterial({ color: 0x160928, roughness: 0.25, metalness: 0.8 }));
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 1.05, 0.07, 48), new THREE.MeshStandardMaterial({ color: 0x160928, roughness: 0.25, metalness: 0.8 }));
     base.position.y = -0.055; scene.add(base);
-    const topDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.86, 0.05, 64), new THREE.MeshStandardMaterial({ color: 0x220e3b, roughness: 0.2, metalness: 0.75 }));
-    topDisc.position.y = -0.01; scene.add(topDisc);
+    const topDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.86, 0.05, 48), new THREE.MeshStandardMaterial({ color: 0x220d3e, roughness: 0.2, metalness: 0.75 }));
+    topDisc.position.y = -0.03; scene.add(topDisc);
 
-    const outerRing = new THREE.Mesh(new THREE.TorusGeometry(0.96, 0.013, 16, 80), new THREE.MeshBasicMaterial({ color: 0xc084fc }));
+    const outerRing = new THREE.Mesh(new THREE.TorusGeometry(0.96, 0.015, 12, 64), new THREE.MeshBasicMaterial({ color: 0xc084fc }));
     outerRing.rotation.x = Math.PI / 2; outerRing.position.y = -0.02; scene.add(outerRing);
-    const innerRing = new THREE.Mesh(new THREE.TorusGeometry(0.81, 0.015, 16, 80), new THREE.MeshBasicMaterial({ color: 0xf3e8ff }));
-    innerRing.rotation.x = Math.PI / 2; innerRing.position.y = 0.018; scene.add(innerRing);
+    const innerRing = new THREE.Mesh(new THREE.TorusGeometry(0.81, 0.015, 12, 64), new THREE.MeshBasicMaterial({ color: 0xf5e8ff }));
+    innerRing.rotation.x = Math.PI / 2; innerRing.position.y = -0.018; scene.add(innerRing);
 
-    const draco = new DRACOLoader(); draco.setDecoderPath("/draco/");
-    const loader = new GLTFLoader(); loader.setDRACOLoader(draco);
-    loader.register(p=>new VRMLoaderPlugin(p));const l=CHAR_MODELS[gender]||["/models/male_1.glb"];loader.load(l[charIdx%l.length],(gltf)=>{if(gltf.userData?.vrm){gltf.scene=gltf.userData.vrm.scene;gltf.scene.userData.isVRM=true;}
-      const m = gltf.scene, box = new THREE.Box3().setFromObject(m), sz = box.getSize(new THREE.Vector3());
-      m.scale.setScalar(1.75 / (sz.y || 1.75));
-      const nb = new THREE.Box3().setFromObject(m); m.position.y = -nb.min.y + 0.02;
-
-      const outfitMeshes = [];
-      outfitMeshesRef.current = outfitMeshes;
-      m.traverse((obj) => {
-        if (obj.isBone) {
-          const bn = obj.name.toLowerCase();
-          if ((bn.includes("arm") || bn.includes("upperarm")) && !bn.includes("fore") && !bn.includes("hand")) {
-            if (bn.includes("l_") || bn.includes("left") || bn.endsWith("_l")) obj.rotation.z = 1.25;
-            if (bn.includes("r_") || bn.includes("right") || bn.endsWith("_r")) obj.rotation.z = -1.25;
-          }
-        }
-        if (obj.isMesh && obj.material) {
-          outfitMeshes.push(obj);
-        }
-      });
-      scene.add(m); modelRef.current = m;
-    });
-
-    let roty = 0, drag = false, lx = 0;
+    let drag = false, lx = 0;
     const down = (e) => { drag = true; lx = e.touches ? e.touches[0].clientX : e.clientX; };
-    const move = (e) => { if (!drag) return; const cx = e.touches ? e.touches[0].clientX : e.clientX; roty += (cx - lx) * 0.015; lx = cx; };
+    const move = (e) => { if (!drag || !activeRef.current) return; const cx = e.touches ? e.touches[0].clientX : e.clientX; activeRef.current.m.rotation.y += (cx - lx) * 0.015; lx = cx; };
     const up = () => { drag = false; };
-    el.addEventListener("touchstart", down); el.addEventListener("touchmove", move); el.addEventListener("touchend", up);
+    el.addEventListener("touchstart", down, { passive: true });
+    el.addEventListener("touchmove", move, { passive: true });
+    el.addEventListener("touchend", up);
 
     let id, clk = new THREE.Clock();
     const loop = () => {
-      id = requestAnimationFrame(loop); const t = clk.getElapsedTime();
-      if (modelRef.current) { if (!drag) roty += 0.004; modelRef.current.rotation.y = roty; }
+      id = requestAnimationFrame(loop);
+      const dt = Math.min(clk.getDelta(), 0.05);
+      const t = clk.getElapsedTime();
+      const cur = activeRef.current;
+      if (cur && cur.m) {
+        // Ultra-smooth 60FPS slide-in from left or right
+        cur.m.position.x += (0 - cur.m.position.x) * Math.min(1, dt * 12.0);
+        cur.m.rotation.z += (0 - cur.m.rotation.z) * Math.min(1, dt * 10.0);
+        if (!drag && Math.abs(cur.m.position.x) < 0.05) cur.m.rotation.y += 0.004;
+        if (cur.vrm) cur.vrm.update(dt);
+      }
       innerRing.scale.setScalar(1 + Math.sin(t * 2.5) * 0.02);
       renderer.render(scene, camera);
     };
     loop();
+
     return () => { cancelAnimationFrame(id); renderer.dispose(); };
-  }, [gender, charIdx, shopOpen]);
+  }, []);
+
+  // 2. Camera position on shop toggle
+  useEffect(() => {
+    if (!camRef.current) return;
+    camRef.current.position.set(0, shopOpen ? 0.85 : 1.12, shopOpen ? 5.45 : 3.15);
+    camRef.current.lookAt(0, shopOpen ? 0.35 : 0.9, 0);
+  }, [shopOpen]);
+
+  // 3. Instant Swap + Preload next character in background (Zero stutter)
+  useEffect(() => {
+    const scene = sceneRef.current; if (!scene) return;
+    const l = models[gender] || ["/models/male_1.glb"];
+    const url = l[charIdx % l.length];
+    const nextUrl = l[(charIdx + 1) % l.length];
+    const prevUrl = l[(charIdx - 1 + l.length) % l.length];
+
+    const draco = new DRACOLoader(); draco.setDecoderPath("/draco/");
+    const loader = new GLTFLoader(); loader.setDRACOLoader(draco);
+    loader.register((parser) => new VRMLoaderPlugin(parser));
+
+    const showEntry = (entry) => {
+      if (activeRef.current && activeRef.current !== entry) {
+        activeRef.current.m.visible = false;
+      }
+      entry.m.visible = true;
+      entry.m.position.x = slideDirRef.current * 2.3;
+      entry.m.rotation.z = -slideDirRef.current * 0.14;
+      entry.m.rotation.y = 0;
+      activeRef.current = entry;
+      outfitMeshesRef.current = entry.meshes;
+    };
+
+    const loadModel = (targetUrl, isCurrent) => {
+      if (poolRef.current[targetUrl]) {
+        if (poolRef.current[targetUrl] !== "loading" && isCurrent) showEntry(poolRef.current[targetUrl]);
+        return;
+      }
+      poolRef.current[targetUrl] = "loading";
+      loader.load(targetUrl, (gltf) => {
+        const vrm = gltf.userData?.vrm || null;
+        if (vrm) {
+          
+          
+          vrm.scene.rotation.y = Math.PI;
+          gltf.scene.userData.isVrm = true;
+        }
+        const m = gltf.scene;
+        const box = new THREE.Box3().setFromObject(m);
+        const sz = box.getSize(new THREE.Vector3());
+        const sc = 1.75 / (sz.y || 1.5);
+        m.scale.setScalar(sc);
+        m.position.y = -box.min.y * sc + 0.02;
+
+        const meshes = [];
+        m.traverse((obj) => {
+          if (obj.isBone) {
+            const bn = obj.name.toLowerCase();
+            if ((bn.includes("arm") || bn.includes("upperarm")) && !bn.includes("fore") && !bn.includes("lower") && !bn.includes("hand")) {
+              if (bn.includes("l_") || bn.includes("left") || bn.endsWith("_l")) obj.rotation.z = 1.25;
+              if (bn.includes("r_") || bn.includes("right") || bn.endsWith("_r")) obj.rotation.z = -1.25;
+            }
+          }
+          if (obj.isMesh && obj.material) meshes.push(obj);
+        });
+
+        m.visible = false;
+        scene.add(m);
+        const entry = { m, vrm, meshes };
+        poolRef.current[targetUrl] = entry;
+        if (isCurrent) showEntry(entry);
+      });
+    };
+
+    loadModel(url, true);
+    loadModel(nextUrl, false);
+    loadModel(prevUrl, false);
+  }, [gender, charIdx]);
 
   useEffect(() => {
     const hex = items.clothes[selections.clothes].color;
-    outfitMeshesRef.current.forEach((mesh) => {
-      const n = (mesh.name + (mesh.material?.name || "")).toLowerCase();
-      if (!n.includes("eye") && !n.includes("teeth") && !n.includes("hair") && !n.includes("head") && !n.includes("face")) {
-        mesh.material.color = new THREE.Color(hex);
+    outfitMeshesRef.current.forEach((m) => {
+      if (m.parent?.userData?.isVrm || m.userData?.isVrm) return;
+      const n = (m.name + (m.material?.name || "")).toLowerCase();
+      if (!n.includes("eye") && !n.includes("tooth") && !n.includes("hair") && !n.includes("head") && !n.includes("face")) {
+        m.material.color = new THREE.Color(hex);
       }
     });
   }, [selections]);
@@ -168,7 +230,7 @@ const CHAR_MODELS={male:["/models/Vivi.vrm","/models/Avatar_Orion.vrm","/models/
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "8px", marginBottom: "12px" }}>
-          {list.map((it, i) => {
+          {list.map((it, idx) => { const i = idx;
             const sel = idx === i;
             return (
               <button key={i} type="button" onClick={() => setSelections({ ...selections, [category]: i })} style={{ position: "relative", padding: "8px 4px", borderRadius: "14px", border: sel ? "1.5px solid rgba(232,121,249,0.85)" : "1px solid rgba(216,180,254,0.24)", background: sel ? "rgba(168,85,247,0.28)" : "rgba(45, 20, 78, 0.65)", display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", cursor: "pointer" }}>
