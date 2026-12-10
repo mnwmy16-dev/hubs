@@ -65,8 +65,8 @@ const models = { male: ['/models/AvatarSample_C.vrm', '/models/avatar_d.vrm', '/
     camera.position.set(0, 1.12, 3.15); camera.lookAt(0, 0.9, 0);
     camRef.current = camera;
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: "high-performance" });
-    renderer.setSize(w, h); renderer.setPixelRatio(1);
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+    renderer.setSize(w, h); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08; 
     el.innerHTML = ""; el.appendChild(renderer.domElement);
 
