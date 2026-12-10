@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { VRMLoaderPlugin } from "@pixiv/three-vrm";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 const CatIcon = ({ id, active }) => {
   const stroke = active ? "#f0abfc" : "#cbd5e1";
@@ -15,7 +16,7 @@ const CatIcon = ({ id, active }) => {
   return <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={st}><circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/><path d="M10 14h4M2 14l2-5M22 14l-2-5"/></svg>;
 };
 
-const models={male:["/models/Vivi.vrm","/models/Avatar_Orion.vrm","/models/Sendagaya_Shino.vrm","/models/AvatarSample_C.vrm","/models/HairSample_Male.vrm","/models/masc_vroid.vrm","/models/male_1.glb"],female:["/models/Vita.vrm","/models/Victoria_Rubin.vrm","/models/Sendagaya_Shibu.vrm","/models/Sakurada_Fumiriya.vrm","/models/Darkness_Shibu.vrm","/models/AvatarSample_A.vrm","/models/AvatarSample_B.vrm","/models/HairSample_Female.vrm","/models/fem_vroid.vrm"]};export default function AvatarCustomizer({ initialGender = "male", onConfirm, onClose }) {
+const models={male:["/models/Vivi.vrm","/models/Avatar_Orion.vrm","/models/Sendagaya_Shino.vrm","/models/AvatarSample_C.vrm","/models/HairSample_Male.vrm","/models/masc_vroid.vrm","/models/male_1.glb"],female:["/models/realistic_female.glb", "/models/Vita.vrm","/models/Victoria_Rubin.vrm","/models/Sendagaya_Shibu.vrm","/models/Sakurada_Fumiriya.vrm","/models/Darkness_Shibu.vrm","/models/AvatarSample_A.vrm","/models/AvatarSample_B.vrm","/models/HairSample_Female.vrm","/models/fem_vroid.vrm"]};export default function AvatarCustomizer({ initialGender = "male", onConfirm, onClose }) {
   const [gender, setGender] = useState(initialGender);const [charIdx,setCharIdx]=useState(0);
   const [category, setCategory] = useState("clothes");
   const [shopOpen, setShopOpen] = useState(() => {
@@ -59,18 +60,18 @@ const models={male:["/models/Vivi.vrm","/models/Avatar_Orion.vrm","/models/Senda
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
     renderer.setSize(w, h); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     el.innerHTML = ""; el.appendChild(renderer.domElement);
 
-    const scene = new THREE.Scene(); sceneRef.current = scene;
-    scene.add(new THREE.HemisphereLight(0xf5e8ff, 0x2e1065, 1.55));
-    const dir = new THREE.DirectionalLight(0xffffff, 1.45); dir.position.set(2, 4, 3); scene.add(dir);
+    const scene = new THREE.Scene(); sceneRef.current = scene; const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.65;
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x3b2654, 0.9));
+    const dir = new THREE.DirectionalLight(0xfff6eb, 1.15); dir.position.set(1.8, 3.5, 2.8); dir.castShadow = true; dir.shadow.bias = -0.0005; scene.add(dir); const rim = new THREE.DirectionalLight(0xd8b4fe, 0.55); rim.position.set(-2, 2.5, -2.5); scene.add(rim);
     const purpLight = new THREE.PointLight(0xc084fc, 1.5, 5.2); purpLight.position.set(0, 0.25, 0.4); scene.add(purpLight);
 
     const base = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 1.05, 0.07, 48), new THREE.MeshStandardMaterial({ color: 0x160928, roughness: 0.25, metalness: 0.8 }));
     base.position.y = -0.055; scene.add(base);
     const topDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.86, 0.05, 48), new THREE.MeshStandardMaterial({ color: 0x220d3e, roughness: 0.2, metalness: 0.75 }));
-    topDisc.position.y = -0.03; scene.add(topDisc);
+    topDisc.position.y = -0.03; topDisc.receiveShadow = true; scene.add(topDisc);
 
     const outerRing = new THREE.Mesh(new THREE.TorusGeometry(0.96, 0.015, 12, 64), new THREE.MeshBasicMaterial({ color: 0xc084fc }));
     outerRing.rotation.x = Math.PI / 2; outerRing.position.y = -0.02; scene.add(outerRing);
@@ -132,7 +133,7 @@ const models={male:["/models/Vivi.vrm","/models/Avatar_Orion.vrm","/models/Senda
       entry.m.visible = true;
       entry.m.position.x = slideDirRef.current * 2.3;
       entry.m.rotation.z = -slideDirRef.current * 0.14;
-      entry.m.rotation.y = 0;
+      entry.m.rotation.y = entry.m.userData.isRealisticF ? (Math.PI / 2) : (entry.vrm ? Math.PI : 0);
       activeRef.current = entry;
       outfitMeshesRef.current = entry.meshes;
     };
@@ -149,7 +150,7 @@ const models={male:["/models/Vivi.vrm","/models/Avatar_Orion.vrm","/models/Senda
           
           
           vrm.scene.rotation.y = Math.PI;
-          gltf.scene.userData.isVrm = true;
+          gltf.scene.userData.isVrm = true; } if (targetUrl.includes("realistic_female")) { gltf.scene.userData.isVrm = true; gltf.scene.userData.isRealisticF = true;
         }
         const m = gltf.scene;
         const box = new THREE.Box3().setFromObject(m);
@@ -158,21 +159,33 @@ const models={male:["/models/Vivi.vrm","/models/Avatar_Orion.vrm","/models/Senda
         m.scale.setScalar(sc);
         m.position.y = -box.min.y * sc + 0.02;
 
+        if (vrm?.humanoid) {
+          const lArm = vrm.humanoid.getNormalizedBoneNode("leftUpperArm");
+          const rArm = vrm.humanoid.getNormalizedBoneNode("rightUpperArm");
+          if (lArm) lArm.rotation.z = 1.25;
+          if (rArm) rArm.rotation.z = -1.25;
+        }
         const meshes = [];
         m.traverse((obj) => {
           if (obj.isBone) {
             const bn = obj.name.toLowerCase();
             if ((bn.includes("arm") || bn.includes("upperarm")) && !bn.includes("fore") && !bn.includes("lower") && !bn.includes("hand")) {
-              if (bn.includes("l_") || bn.includes("left") || bn.endsWith("_l")) obj.rotation.z = 1.25;
-              if (bn.includes("r_") || bn.includes("right") || bn.endsWith("_r")) obj.rotation.z = -1.25;
+              if (!targetUrl.includes("realistic_female") && (bn.includes("l_") || bn.includes("left") || bn.endsWith("_l"))) obj.rotation.z = 1.25;
+              if (!targetUrl.includes("realistic_female") && (bn.includes("r_") || bn.includes("right") || bn.endsWith("_r"))) obj.rotation.z = -1.25;
             }
           }
-          if (obj.isMesh && obj.material) meshes.push(obj);
+          if (obj.isMesh && obj.material) { obj.castShadow = true; obj.receiveShadow = true;
+            if (targetUrl.includes("realistic_female")) {
+              const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+              mats.forEach(mt => { if (mt.metalness !== undefined) mt.metalness = Math.min(mt.metalness, 0.1); if (mt.roughness !== undefined) mt.roughness = Math.max(mt.roughness, 0.65); mt.needsUpdate = true; });
+            }
+            meshes.push(obj);
+          }
         });
 
         m.visible = false;
         scene.add(m);
-        const entry = { m, vrm, meshes };
+        let mixer = null; if (targetUrl.includes("realistic_female") && gltf.animations?.length) { mixer = new THREE.AnimationMixer(m); const act = mixer.clipAction(gltf.animations[0]); act.play(); mixer.update(0.35); act.paused = true; } const entry = { m, vrm, meshes, mixer };
         poolRef.current[targetUrl] = entry;
         if (isCurrent) showEntry(entry);
       });
