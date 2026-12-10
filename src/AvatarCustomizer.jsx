@@ -17,8 +17,8 @@ const CatIcon = ({ id, active }) => {
 };
 
 const models = {
-    male: ["/models/avatar_d.vrm", "/models/AvatarSample_C.vrm"],
-    female: ["/models/realistic_female.glb", "/models/Vita.vrm", "/models/Vivi.vrm", "/models/Avatar_Orion.vrm", "/models/Sendagaya_Shino.vrm", "/models/Victoria_Rubin.vrm", "/models/Sendagaya_Shibu.vrm", "/models/Sakurada_Fumiriya.vrm", "/models/Darkness_Shibu.vrm", "/models/AvatarSample_A.vrm", "/models/AvatarSample_B.vrm", "/models/nasc_vroid.vrm", "/models/HairSample_Male.vrm", "/models/HairSample_Female.vrm", "/models/fen_vroid.vrm"]
+    male: ["/models/AvatarSample_C.vrm", "/models/male_1.glb"],
+    female: ["/models/realistic_female.glb", "/models/Vita.vrm", "/models/Vivi.vrm", "/models/Avatar_Orion.vrm", "/models/Sendagaya_Shino.vrm", "/models/Victoria_Rubin.vrm", "/models/Sendagaya_Shibu.vrm", "/models/Sakurada_Fumiriya.vrm", "/models/Darkness_Shibu.vrm", "/models/AvatarSample_A.vrm", "/models/AvatarSample_B.vrm", "/models/avatar_d.vrm", "/models/nasc_vroid.vrm", "/models/HairSample_Male.vrm", "/models/HairSample_Female.vrm", "/models/fen_vroid.vrm"]
   };export default function AvatarCustomizer({ initialGender = "male", onConfirm, onClose }) {
   const [gender, setGender] = useState(initialGender);const [charIdx,setCharIdx]=useState(0);
   const [category, setCategory] = useState("clothes");
@@ -38,7 +38,7 @@ const models = {
   }, []);
   const [coins, setCoins] = useState(() => Number(localStorage.getItem("veloura_coins") || 1500));
   const [selections, setSelections] = useState({ clothes: 0, hair: 0, face: 0, shoes: 0, accessories: 0 });
-  const mountRef = useRef(null), sceneRef = useRef(null), camRef = useRef(null), poolRef = { current: (window.__velouraAvatarCache = window.__velouraAvatarCache || {}) }, activeRef = useRef(null), slideDirRef = useRef(1), reqRef = useRef(0), outfitMeshesRef = useRef([]);
+  const mountRef = useRef(null), sceneRef = useRef(null), camRef = useRef(null), poolRef = useRef({}), activeRef = useRef(null), slideDirRef = useRef(1), reqRef = useRef(0), outfitMeshesRef = useRef([]);
   const categories = [
     { id: "clothes", label: "ملابس" }, { id: "hair", label: "شعر" },
     { id: "face", label: "وجه" }, { id: "shoes", label: "حذاء" }, { id: "accessories", label: "إكسسوارات" }
