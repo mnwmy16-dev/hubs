@@ -16,7 +16,7 @@ const CatIcon = ({ id, active }) => {
   return <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={st}><circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/><path d="M10 14h4M2 14l2-5M22 14l-2-5"/></svg>;
 };
 
-const models = { male: ['/models/AvatarSample_C.vrm', '/models/avatar_d.vrm', '/models/male_1.glb'], female: ['/models/realistic_female.glb', '/models/Vita.vrm', '/models/Vivi.vrm', '/models/Avatar_Orion.vrm', '/models/Sendagaya_Shino.vrm', '/models/Victoria_Rubin.vrm', '/models/Sendagaya_Shibu.vrm', '/models/Sakurada_Fumiriya.vrm', '/models/Darkness_Shibu.vrm', '/models/AvatarSample_A.vrm', '/models/AvatarSample_B.vrm', '/models/HairSample_Male.vrm', '/models/HairSample_Female.vrm', '/models/female_1.glb'] };export default function AvatarCustomizer({ initialGender = "male", onConfirm, onClose }) {
+const models = { male: ['/models/AvatarSample_C.vrm', '/models/avatar_d.vrm', '/models/AvatarSample_B.vrm', '/models/HairSample_Male.vrm'], female: ['/models/realistic_female.glb', '/models/Vita.vrm', '/models/Vivi.vrm', '/models/Avatar_Orion.vrm', '/models/Sendagaya_Shino.vrm', '/models/Victoria_Rubin.vrm', '/models/Sendagaya_Shibu.vrm', '/models/Sakurada_Fumiriya.vrm', '/models/Darkness_Shibu.vrm', '/models/AvatarSample_A.vrm', '/models/HairSample_Female.vrm'] };export default function AvatarCustomizer({ initialGender = "male", onConfirm, onClose }) {
   const [gender, setGender] = useState(initialGender);const [charIdx,setCharIdx]=useState(0);
   const [category, setCategory] = useState("clothes");
   const [shopOpen, setShopOpen] = useState(() => {
