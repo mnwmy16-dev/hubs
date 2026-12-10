@@ -15,7 +15,7 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-      - run: npm install && npx gltf-transform optimize public/models/realistic_female.glb public/models/realistic_female.glb --compress draco --texture-compress webp --texture-size 512 && npx gltf-transform optimize public/beach_house.glb public/beach_house.glb --compress draco --texture-compress webp --texture-size 512 && npx gltf-transform optimize public/luxury_villa.glb public/luxury_villa.glb --compress draco --texture-compress webp --texture-size 512 && npx vite build && npx cap sync android
+      - run: npm install && npx -y @gltf-transform/cli optimize public/models/realistic_female.glb public/models/realistic_female.glb --compress draco --texture-compress webp --texture-size 512 && npx -y @gltf-transform/cli optimize public/beach_house.glb public/beach_house.glb --compress draco --texture-compress webp --texture-size 512 && npx -y @gltf-transform/cli optimize public/luxury_villa.glb public/luxury_villa.glb --compress draco --texture-compress webp --texture-size 512 && npx vite build && npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
