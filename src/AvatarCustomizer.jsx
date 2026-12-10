@@ -55,7 +55,7 @@ const models = { male: ['/models/AvatarSample_C.vrm', '/models/avatar_d.vrm', '/
   });
 }
   const list = items[category], sel = selections[category];
-  const step = (dir) => { slideDirRef.current = dir; const l = models[gender] || []; if (l.length) setCharIdx(c => (c + dir + l.length) % l.length); };
+  const step = (dir) => { slideDirRef.current = dir; const l = models[gender] || []; if (l.length > 0) setCharIdx(c => (c + dir + l.length) % l.length); };
 
   // 1. Setup 60FPS Renderer & Scene ONCE
   useEffect(() => {
@@ -238,8 +238,8 @@ const models = { male: ['/models/AvatarSample_C.vrm', '/models/avatar_d.vrm', '/
 
       <div style={{ position: "relative", flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
         <div ref={mountRef} style={{ width: "100%", height: "100%", minHeight: "260px" }} />
-        <button type="button" onClick={() => step(1)} style={{ position: "absolute", right: "18px", zIndex: 10, width: "38px", height: "38px", borderRadius: "50%", background: "rgba(53,24,88,0.75)", border: "1px solid rgba(216,180,254,0.28)", color: "#fff", fontSize: "18px", cursor: "pointer", touchAction: "manipulation", display: "flex", alignItems: "center", justifyContent: "center" }}>›</button>
-        <button type="button" onClick={() => step(-1)} style={{ position: "absolute", left: "18px", zIndex: 10, width: "38px", height: "38px", borderRadius: "50%", background: "rgba(53,24,88,0.75)", border: "1px solid rgba(216,180,254,0.28)", color: "#fff", fontSize: "18px", cursor: "pointer", touchAction: "manipulation", display: "flex", alignItems: "center", justifyContent: "center" }}>‹</button>
+        <button type="button" onClick={() => step(1)} style={{ position: "absolute", right: "18px", zIndex: 60, width: "38px", height: "38px", borderRadius: "50%", background: "rgba(53,24,88,0.75)", border: "1px solid rgba(216,180,254,0.28)", color: "#fff", fontSize: "18px", cursor: "pointer", touchAction: "manipulation", display: "flex", alignItems: "center", justifyContent: "center" }}>›</button>
+        <button type="button" onClick={() => step(-1)} style={{ position: "absolute", left: "18px", zIndex: 60, width: "38px", height: "38px", borderRadius: "50%", background: "rgba(53,24,88,0.75)", border: "1px solid rgba(216,180,254,0.28)", color: "#fff", fontSize: "18px", cursor: "pointer", touchAction: "manipulation", display: "flex", alignItems: "center", justifyContent: "center" }}>‹</button>
       </div>
 
       <div style={{ margin: "0 14px 14px", background: "linear-gradient(135deg, rgba(65,30,105,0.68), rgba(29,12,52,0.95))", border: "1px solid rgba(216,180,254,0.3)", borderRadius: "22px", padding: "12px", zIndex: 10, boxShadow: "0 10px 28px rgba(0,0,0,0.48)" }}>
