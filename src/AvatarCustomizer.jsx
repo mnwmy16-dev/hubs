@@ -67,7 +67,7 @@ const models = { male: ['/models/AvatarSample_C.vrm', '/models/avatar_d.vrm', '/
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
     renderer.setSize(w, h); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08; 
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15; 
     el.innerHTML = ""; el.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene(); sceneRef.current = scene; 
@@ -181,7 +181,13 @@ const models = { male: ['/models/AvatarSample_C.vrm', '/models/avatar_d.vrm', '/
               if (!targetUrl.includes("realistic_female") && (bn.includes("r_") || bn.includes("right") || bn.endsWith("_r"))) obj.rotation.z = -1.25;
             }
           }
-          if (obj.isMesh && obj.material) { 
+          if (obj.isMesh && obj.material) {
+            const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+            mats.forEach(mt => {
+              if (mt.map) { mt.map.anisotropy = 8; mt.map.colorSpace = THREE.SRGBColorSpace; mt.map.needsUpdate = true; }
+              if (mt.emissiveMap) { mt.emissiveMap.anisotropy = 8; mt.emissiveMap.needsUpdate = true; }
+              mt.needsUpdate = true;
+            }); 
             if (targetUrl.includes("realistic_female")) {
               const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
               mats.forEach(mt => { if (mt.metalness !== undefined) mt.metalness = Math.min(mt.metalness, 0.1); if (mt.roughness !== undefined) mt.roughness = Math.max(mt.roughness, 0.65); mt.needsUpdate = true; });
