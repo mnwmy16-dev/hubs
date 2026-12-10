@@ -66,13 +66,13 @@ const models = { male: ['/models/AvatarSample_C.vrm', '/models/avatar_d.vrm', '/
     camRef.current = camera;
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
-    renderer.setSize(w, h); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15; 
+    renderer.setSize(w, h); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95; 
     el.innerHTML = ""; el.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene(); sceneRef.current = scene; 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x6b4c9a, 1.85));
-    const dir = new THREE.DirectionalLight(0xffffff, 1.55); dir.position.set(1.8, 3.5, 2.8);  scene.add(dir); const rim = new THREE.DirectionalLight(0xd8b4fe, 0.55); rim.position.set(-2, 2.5, -2.5); scene.add(rim);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x3b2654, 0.95));
+    const dir = new THREE.DirectionalLight(0xffffff, 0.75); dir.position.set(1.8, 3.5, 2.8);  scene.add(dir); const rim = new THREE.DirectionalLight(0xd8b4fe, 0.55); rim.position.set(-2, 2.5, -2.5); scene.add(rim);
     const purpLight = new THREE.PointLight(0xc084fc, 1.5, 5.2); purpLight.position.set(0, 0.25, 0.4); scene.add(purpLight);
 
     const base = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 1.05, 0.07, 48), new THREE.MeshStandardMaterial({ color: 0x160928, roughness: 0.25, metalness: 0.8 }));
@@ -133,7 +133,7 @@ const models = { male: ['/models/AvatarSample_C.vrm', '/models/avatar_d.vrm', '/
     const loader = new GLTFLoader(); loader.setDRACOLoader(draco);
     loader.register((parser) => new VRMLoaderPlugin(parser));
 
-    const myReq = ++reqRef.current; const showEntry = (entry) => { if (myReq !== reqRef.current) return;
+    const myReq = ++reqRef.current; const showEntry = (entry) => { if (sceneRef.current) { sceneRef.current.children.forEach(c => { if (c.isDirectionalLight) c.intensity = entry.vrm ? 0.65 : 1.55; if (c.isHemisphereLight) c.intensity = entry.vrm ? 0.85 : 1.75; }); } if (myReq !== reqRef.current) return;
       if (activeRef.current && activeRef.current !== entry) {
         activeRef.current.m.visible = false;
       }
